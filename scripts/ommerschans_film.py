@@ -1,14 +1,10 @@
-"""Ommerschans GLB inspection and (later) cinematic camera path renderer.
+"""Headless geometry inspection of the Ommerschans GLB.
 
-Run in Blender:
-  blender --background --python scripts/ommerschans_film.py -- --inspect
-
-The inspection deliberately precedes animation: the gate and traversable interior
-must be located from the actual mesh before a camera path is committed.
+The inspection is intentionally CPU-only: it records mesh bounds and names
+without invoking Blender's OpenGL renderer. Camera-path rendering is a later step.
 """
 import bpy
 import json
-import math
 import os
 import sys
 from mathutils import Vector
@@ -40,6 +36,7 @@ def inspect():
     if not os.path.isfile(MODEL):
         raise FileNotFoundError("Expected repository GLB not found: " + MODEL)
     bpy.ops.import_scene.gltf(filepath=MODEL)
+    bpy.context.view_layer.update()
     meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
     if not meshes:
         raise RuntimeError("GLB imported but no mesh objects were found")
@@ -67,43 +64,19 @@ def inspect():
         "bounds": {"min": minimum, "max": maximum, "center": center},
         "objects": rows
     }
-    with open(os.path.join(OUT, "modelinspectie.json"), "w", encoding="utf-8") as f:
+    target = os.path.join(OUT, "modelinspectie.json")
+    with open(target, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
-
-    # Render a true top-down overview with the complete model in frame.
-    bpy.ops.object.camera_add(location=(center[0], maximum[1] + max(maximum[0]-minimum[0], maximum[2]-minimum[2]) * 1.8, center[2]))
-    camera = bpy.context.object
-    camera.name = "Inspectiecamera_bovenaanzicht"
-    camera.rotation_euler = (math.radians(90), 0, 0)
-    # Blender camera looks along local -Z; use a top view looking down -Y.
-    camera.rotation_euler = (math.radians(90), 0, 0)
-    scene = bpy.context.scene
-    scene.camera = camera
-    scene.render.engine = "BLENDER_EEVEE_NEXT" if hasattr(bpy.types, "BLENDER_EEVEE_NEXT") else "BLENDER_EEVEE"
-    scene.render.resolution_x = 1920
-    scene.render.resolution_y = 1080
-    scene.render.resolution_percentage = 60
-    scene.render.image_settings.file_format = "PNG"
-    scene.render.filepath = os.path.join(OUT, "bovenaanzicht.png")
-    scene.render.film_transparent = False
-    scene.world.color = (0.12, 0.12, 0.12)
-    # Aim camera at the geometric center.
-    direction = Vector(center) - camera.location
-    camera.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
-    camera.data.type = "ORTHO"
-    camera.data.ortho_scale = max(maximum[0]-minimum[0], maximum[2]-minimum[2]) * 1.18
-    scene.render.image_settings.color_mode = "RGBA"
-    bpy.ops.render.render(write_still=True)
     print("MODEL_INSPECTION_REPORT=" + json.dumps({
         "mesh_count": report["mesh_count"],
+        "total_vertices": report["total_vertices"],
+        "total_polygons": report["total_polygons"],
         "bounds": report["bounds"],
-        "report": os.path.join(OUT, "modelinspectie.json"),
-        "overview": scene.render.filepath
+        "report": target
     }))
-    
+
 if __name__ == "__main__":
-    args = args_after_double_dash()
-    if "--inspect" in args:
+    if "--inspect" in args_after_double_dash():
         inspect()
     else:
-        raise SystemExit("Specify -- --inspect. Camera path rendering is added after mesh inspection.")
+        raise SystemExit("Specify -- --inspect.")
