@@ -24,22 +24,10 @@ for obj in scene.objects:
 rows.sort(key=lambda r:r["name"].lower())
 with open(os.path.join(OUT,"mesh_bounds.json"),"w") as f:
     json.dump({"global_min":list(mins),"global_max":list(maxs),"objects":rows},f,indent=2,ensure_ascii=False)
-# Top-down overview of the courtyard building, Blender Z-up.
-center=(mins+maxs)/2
-cam_data=bpy.data.cameras.new("Inspection top camera")
-cam=bpy.data.objects.new("Inspection top camera",cam_data)
-scene.collection.objects.link(cam)
-cam.location=(center.x,center.y,maxs.z+100)
-cam.rotation_euler=(0,0,0)
-# camera local -Z points down, local Y points up
-cam.rotation_euler=(0,0,0)
-cam_data.type="ORTHO"
-cam_data.ortho_scale=max(maxs.x-mins.x,maxs.y-mins.y)*1.12
-scene.camera=cam
+
 scene.render.engine="BLENDER_EEVEE_NEXT" if hasattr(bpy.types,"BLENDER_EEVEE_NEXT") else "BLENDER_EEVEE"
-scene.render.resolution_x=1800; scene.render.resolution_y=1800; scene.render.resolution_percentage=100
+scene.render.resolution_x=1280; scene.render.resolution_y=720; scene.render.resolution_percentage=100
 scene.render.image_settings.file_format="PNG"
-scene.render.filepath=os.path.join(OUT,"bovenaanzicht.png")
 scene.render.film_transparent=False
 scene.view_settings.view_transform="Standard"
 scene.view_settings.look="Medium High Contrast"
@@ -50,7 +38,38 @@ world.node_tree.nodes["Background"].inputs["Strength"].default_value=0.8
 sun_data=bpy.data.lights.new("Inspection sun","SUN")
 sun=bpy.data.objects.new("Inspection sun",sun_data); scene.collection.objects.link(sun)
 sun.rotation_euler=(math.radians(25),math.radians(-18),math.radians(-25)); sun_data.energy=2
-bpy.ops.render.render(write_still=True)
-print("MODEL_INSPECTION_READY",len(rows),list(mins),list(maxs))
 
-# Trigger inspection after installing Blender's NumPy dependency.
+# Top-down overview
+center=(mins+maxs)/2
+cam_data=bpy.data.cameras.new("Inspection top camera")
+cam=bpy.data.objects.new("Inspection top camera",cam_data); scene.collection.objects.link(cam)
+cam.location=(center.x,center.y,maxs.z+100)
+cam.rotation_euler=(0,0,0)
+cam_data.type="ORTHO"
+cam_data.ortho_scale=max(maxs.x-mins.x,maxs.y-mins.y)*1.12
+scene.camera=cam
+scene.render.resolution_x=1800; scene.render.resolution_y=1800
+scene.render.filepath=os.path.join(OUT,"bovenaanzicht.png")
+bpy.ops.render.render(write_still=True)
+
+# Four courtyard-corner views, camera kept inside the courtyard.
+scene.render.resolution_x=1280; scene.render.resolution_y=720
+scene.camera.data.type="PERSP"
+scene.camera.data.lens=42
+views=[
+ ("hoek_noordwest",( -39.5, 39.5, 1.65),(-47.5,47.5,1.65)),
+ ("hoek_noordoost",( 39.5, 39.5, 1.65),(47.5,47.5,1.65)),
+ ("hoek_zuidoost",( 39.5,-39.5, 1.65),(47.5,-47.5,1.65)),
+ ("hoek_zuidwest",(-39.5,-39.5, 1.65),(-47.5,-47.5,1.65)),
+]
+for name,loc,target in views:
+    direction=Vector(target)-Vector(loc)
+    data=bpy.data.cameras.new(name); camera=bpy.data.objects.new(name,data)
+    scene.collection.objects.link(camera)
+    camera.location=loc
+    camera.rotation_euler=direction.to_track_quat("-Z","Y").to_euler()
+    data.lens=42
+    scene.camera=camera
+    scene.render.filepath=os.path.join(OUT,name+".png")
+    bpy.ops.render.render(write_still=True)
+print("MODEL_INSPECTION_READY",len(rows),list(mins),list(maxs))
