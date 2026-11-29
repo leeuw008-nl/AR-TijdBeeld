@@ -52,3 +52,5 @@ sun=bpy.data.objects.new("Inspection sun",sun_data); scene.collection.objects.li
 sun.rotation_euler=(math.radians(25),math.radians(-18),math.radians(-25)); sun_data.energy=2
 bpy.ops.render.render(write_still=True)
 print("MODEL_INSPECTION_READY",len(rows),list(mins),list(maxs))
+
+# Trigger inspection after installing Blender's NumPy dependency.
