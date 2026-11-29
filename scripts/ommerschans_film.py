@@ -1,4 +1,4 @@
-"""Render a 30-second continuation from the original Ommerschans film into the building."""
+"""Render a 30-second continuation from the exact last frame of the original Ommerschans film."""
 import sys, os, math
 sys.path.insert(0, "/tmp/blender-site-packages")
 import bpy
@@ -15,12 +15,12 @@ if not os.path.isfile(MODEL):
     raise FileNotFoundError(MODEL)
 bpy.ops.import_scene.gltf(filepath=MODEL)
 scene = bpy.context.scene
-scene.frame_start = 1
+scene.frame_start = 2
 scene.frame_end = 750
 scene.render.fps = 25
 scene.render.resolution_x = 1920
 scene.render.resolution_y = 1080
-scene.render.resolution_percentage = 50
+scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGB"
 scene.render.film_transparent = False
@@ -32,16 +32,16 @@ scene.render.threads_mode = "FIXED"
 scene.render.threads = 2
 scene.view_settings.view_transform = "Standard"
 scene.view_settings.look = "Medium High Contrast"
-scene.view_settings.exposure = 1.25
+scene.view_settings.exposure = 0.0
 scene.view_settings.gamma = 1.0
 
+# Retain the restrained daylight of the original film; no camera fill or room fill.
 world = scene.world or bpy.data.worlds.new("Ommerschans World")
 scene.world = world
 world.use_nodes = True
 bg = world.node_tree.nodes.get("Background")
 bg.inputs["Color"].default_value = (0.48, 0.52, 0.60, 1)
-bg.inputs["Strength"].default_value = 0.9
-
+bg.inputs["Strength"].default_value = 0.65
 sun_data = bpy.data.lights.new("Daylight", type="SUN")
 sun = bpy.data.objects.new("Daylight", sun_data)
 scene.collection.objects.link(sun)
@@ -56,7 +56,6 @@ scene.camera = cam
 cam_data.lens = 32
 cam_data.sensor_width = 36
 cam_data.dof.use_dof = False
-
 aim = bpy.data.objects.new("Camera aim", None)
 scene.collection.objects.link(aim)
 track = cam.constraints.new(type="TRACK_TO")
@@ -64,71 +63,58 @@ track.target = aim
 track.track_axis = "TRACK_NEGATIVE_Z"
 track.up_axis = "UP_Y"
 
-# Soft forward fill light follows the camera into the dark interior.
-fill_data = bpy.data.lights.new("Camera interior fill", type="AREA")
-fill_data.energy = 1800
-fill_data.shape = "DISK"
-fill_data.size = 9.0
-fill = bpy.data.objects.new("Camera interior fill", fill_data)
-scene.collection.objects.link(fill)
-fill.parent = cam
-fill.location = (0.0, 0.0, -1.0)
-fill.rotation_euler = (0.0, 0.0, 0.0)
-
-# Additional broad, soft fill lights in the rooms along the route.
-# Their positions follow the documented room centres in diversen/ruimtes.json.
-for idx, (x, y) in enumerate([
-    (4.0, -49.0), (8.0, -47.0), (14.0, -46.0),
-    (17.0, -48.0), (24.0, -48.0), (29.3, -47.2),
-    (40.5, -46.5), (48.0, -46.0)
-]):
-    data = bpy.data.lights.new("Interior fill %02d" % idx, type="AREA")
-    data.energy = 900
-    data.shape = "DISK"
-    data.size = 6.0
-    obj = bpy.data.objects.new("Interior fill %02d" % idx, data)
-    scene.collection.objects.link(obj)
-    obj.location = (x, y, 2.8)
-    obj.rotation_euler = (0.0, 0.0, 0.0)
-
-# The first keyframe is exactly the final camera position and view direction
-# of the original 30-second film (frame 750 of commit 6cf5b1a).
-# From the courtyard, approach the courtyard-side rear doorway (Achteruitgang),
-# then proceed through the south/east interior rooms towards the stables.
-# Waypoints are based on room centres in diversen/ruimtes.json; short,
-# straight segments avoid the previous diagonal camera cuts through walls.
-keys = [
-    (1,   (5.0, -9.0, 5.2),   (0.0, 0.0, 2.5)),
-    (65,  (4.5, -17.0, 2.2), (4.0, -24.0, 2.1)),
-    (130, (4.0, -31.0, 2.1), (4.0, -38.0, 2.1)),
-    (190, (4.0, -42.0, 2.1), (4.0, -47.0, 2.1)),
-    (235, (4.0, -47.0, 2.0), (4.0, -51.0, 2.0)),  # courtyard-side doorway
-    (285, (8.0, -47.0, 2.0), (12.0, -46.0, 2.0)),
-    (350, (14.0, -46.0, 2.0), (18.0, -46.0, 2.0)),
-    (415, (18.0, -49.0, 2.0), (23.0, -48.0, 2.0)),
-    (480, (24.0, -48.0, 2.0), (29.0, -47.2, 2.0)),
-    (565, (29.3, -47.2, 2.0), (35.0, -46.8, 2.0)),
-    (660, (40.5, -46.5, 2.0), (46.0, -46.0, 2.0)),
-    (750, (48.0, -46.0, 2.0), (54.0, -46.0, 2.0)),
+# The elevation drawing and the door-mesh components identify the second
+# ordinary courtyard door from the passage as the opening at approximately
+# (x=21.92, y=19.44). The wall runs along Y; enter from the courtyard (x<21.92)
+# and continue inside, about 2 m from the wall, parallel to it.
+# Frame 2 repeats the original camera pose; frame 1 is supplied separately
+# from the exact final decoded frame of original video #13.
+waypoints = [
+    (2,   (5.0, -9.0, 5.2),   (0.0, 0.0, 2.5)),
+    (75,  (9.0,  1.0, 4.5),   (15.0, 12.0, 2.0)),
+    (130, (16.0, 14.0, 2.8),  (21.92, 19.44, 1.5)),
+    (165, (19.8, 19.44, 2.0), (23.5, 19.44, 2.0)),
+    (195, (23.8, 19.44, 2.0),(27.5, 19.44, 2.0)),
+    (235, (24.2, 15.0, 2.0), (27.5, 14.0, 2.0)),
+    (310, (24.2,  8.0, 2.0), (27.5,  7.0, 2.0)),
+    (405, (24.2,  0.0, 2.0), (27.5, -1.0, 2.0)),
+    (500, (24.2, -8.0, 2.0), (27.5, -9.0, 2.0)),
+    (600, (24.2,-16.0, 2.0), (27.5,-17.0, 2.0)),
+    (690, (24.2,-23.0, 2.0), (27.5,-24.0, 2.0)),
+    (750, (24.2,-28.0, 2.0), (27.5,-29.0, 2.0)),
 ]
-for frame, pos, target in keys:
-    cam.location = Vector(pos)
-    cam.keyframe_insert(data_path="location", frame=frame, group="Camera path")
-    aim.location = Vector(target)
-    aim.keyframe_insert(data_path="location", frame=frame, group="Camera aim")
 
-# Blender 5 uses layered Actions; avoid the legacy Action.fcurves API.
-# Closely spaced waypoints keep the default interpolation from cutting corners.
+def sample_path(frame, column):
+    if frame <= waypoints[0][0]:
+        return Vector(waypoints[0][column])
+    for i in range(len(waypoints)-1):
+        f0, p0, a0 = waypoints[i]
+        f1, p1, a1 = waypoints[i+1]
+        if f0 <= frame <= f1:
+            t = (frame-f0)/(f1-f0)
+            v0 = p0 if column == 1 else a0
+            v1 = p1 if column == 1 else a1
+            return Vector(v0).lerp(Vector(v1), t)
+    return Vector(waypoints[-1][column])
+
+def update_camera(scene):
+    frame = scene.frame_current
+    cam.location = sample_path(frame, 1)
+    aim.location = sample_path(frame, 2)
+
+scene.frame_set(2)
+update_camera(scene)
+if update_camera not in bpy.app.handlers.frame_change_pre:
+    bpy.app.handlers.frame_change_pre.append(update_camera)
 
 frames_dir = os.path.join(OUT, "frames", "vervolg-binnen")
 os.makedirs(frames_dir, exist_ok=True)
-scene.frame_set(1)
 scene.render.filepath = os.path.join(frames_dir, "frame_")
-print("STARTING OMMERSCHANS INTERIOR CONTINUATION: 750 frames at 25 fps")
+print("STARTING OMMERSCHANS INTERIOR CONTINUATION: frames 2-750, 1920x1080, 25 fps")
 bpy.ops.render.render(animation=True)
-print("FRAMES_READY vervolg-binnen", frames_dir)
 
-scene.frame_set(1)
-scene.render.filepath = os.path.join(OUT, "controlebeeld-vervolg.png")
+scene.frame_set(195)
+update_camera(scene)
+scene.render.filepath = os.path.join(OUT, "controlebeeld-bij-deur.png")
 bpy.ops.render.render(write_still=True)
 print("OMMERSCHANS_INTERIOR_CONTINUATION_READY", OUT)
