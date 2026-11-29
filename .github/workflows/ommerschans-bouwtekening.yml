@@ -1,0 +1,35 @@
+name: Ommerschans bouwtekening inspecteren
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/ommerschans-film]
+    paths:
+      - 'historische-bronnen/ommerschans/Hoofdgebouw-Ommerschans.pdf'
+      - '.github/workflows/ommerschans-bouwtekening.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Install PDF tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+      - name: Render drawing pages and extract text
+        run: |
+          mkdir -p output/bouwtekening
+          pdfinfo historische-bronnen/ommerschans/Hoofdgebouw-Ommerschans.pdf | tee output/bouwtekening/pdfinfo.txt
+          pdftotext -layout historische-bronnen/ommerschans/Hoofdgebouw-Ommerschans.pdf output/bouwtekening/tekening.txt
+          pdftoppm -jpeg -r 120 -jpegopt quality=88 historische-bronnen/ommerschans/Hoofdgebouw-Ommerschans.pdf output/bouwtekening/pagina
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ommerschans-bouwtekening-paginas
+          path: output/bouwtekening/
+          retention-days: 14
