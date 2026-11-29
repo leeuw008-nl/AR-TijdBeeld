@@ -28,3 +28,5 @@ jobs:
           name: Ommerschans-tweede-deur-links-controlebeeld
           path: output/deurcontrole/tweede-deur-links.png
           retention-days: 14
+
+# Door-only inspection workflow; no full-film render is started.
