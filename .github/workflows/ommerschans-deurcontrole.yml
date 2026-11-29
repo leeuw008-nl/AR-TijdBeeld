@@ -1,0 +1,30 @@
+name: Ommerschans deurcontrolebeeld
+on:
+  push:
+    branches: [feature/ommerschans-film]
+    paths:
+      - '.github/workflows/ommerschans-deurcontrole.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render-door-still:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+      - name: Render one door control image
+        run: |
+          mkdir -p output/deurcontrole
+          blender -b --python tools/ommerschans_deurcontrole.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ommerschans-tweede-deur-links-controlebeeld
+          path: output/deurcontrole/tweede-deur-links.png
+          retention-days: 14
