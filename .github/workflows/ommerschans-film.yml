@@ -1,0 +1,38 @@
+name: Ommerschans film - modelinspectie
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/ommerschans-film
+    paths:
+      - 'diversen/**'
+      - 'scripts/ommerschans_film.py'
+      - '.github/workflows/ommerschans-film.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout model
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+      - name: Inspect GLB and render overview
+        run: |
+          mkdir -p output/ommerschans-film
+          blender --background --python scripts/ommerschans_film.py -- --inspect
+      - name: Upload model inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: ommerschans-modelinspectie
+          path: output/ommerschans-film/
+          if-no-files-found: error
+          retention-days: 14
