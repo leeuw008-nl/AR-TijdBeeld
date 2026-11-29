@@ -1,4 +1,4 @@
-name: Ommerschans film - Full HD render
+name: Ommerschans film - Two-part Full HD render
 on:
   workflow_dispatch:
   push:
@@ -28,7 +28,6 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y blender ffmpeg python3-pip
           blender --version
-          blender --background --python-expr "import sys; print('BLENDER_PYTHON', sys.version); print('BLENDER_PATHS', sys.path)"
           python3 -m pip install --break-system-packages --target /tmp/blender-site-packages numpy
       - name: Verify model and script
         run: |
@@ -37,21 +36,24 @@ jobs:
           test -s scripts/ommerschans_film.py
           mkdir -p output/ommerschans-film
           ls -lh diversen/hoofdgebouw_ommerschans_1895.glb
-      - name: Render Full HD film (CPU)
+      - name: Render both film parts (CPU)
         env:
           OMP_NUM_THREADS: 2
         run: |
           set -euxo pipefail
           blender --background --threads 2 --python-expr "import sys; sys.path.insert(0, '/tmp/blender-site-packages'); import numpy; print('BLENDER_NUMPY_OK', numpy.__version__)" --python scripts/ommerschans_film.py
-          ffmpeg -y -framerate 25 -i output/ommerschans-film/frames/frame_%04d.png -vf scale=1920:1080:flags=lanczos -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -movflags +faststart output/ommerschans-film/Ommerschans-Full-HD.mp4
-          test -s output/ommerschans-film/Ommerschans-Full-HD.mp4
-          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration,size -of json output/ommerschans-film/Ommerschans-Full-HD.mp4
-      - name: Upload Full HD film and control image
+          for part in deel1-stallen deel2-binnenplein; do
+            ffmpeg -y -framerate 25 -i "output/ommerschans-film/frames/$part/frame_%04d.png" -vf scale=1920:1080:flags=lanczos -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -movflags +faststart "output/ommerschans-film/Ommerschans-$part-Full-HD.mp4"
+            test -s "output/ommerschans-film/Ommerschans-$part-Full-HD.mp4"
+            ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration,size -of json "output/ommerschans-film/Ommerschans-$part-Full-HD.mp4"
+          done
+      - name: Upload both Full HD film parts
         uses: actions/upload-artifact@v4
         with:
-          name: Ommerschans-Full-HD-film
+          name: Ommerschans-tweedelige-Full-HD-film
           path: |
-            output/ommerschans-film/Ommerschans-Full-HD.mp4
+            output/ommerschans-film/Ommerschans-deel1-stallen-Full-HD.mp4
+            output/ommerschans-film/Ommerschans-deel2-binnenplein-Full-HD.mp4
             output/ommerschans-film/controlebeeld.png
           if-no-files-found: error
           retention-days: 14
