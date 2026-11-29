@@ -1,0 +1,38 @@
+name: Ommerschans deurgeometrie analyseren
+on:
+  push:
+    branches:
+      - feature/ommerschans-film
+    paths:
+      - 'scripts/analyse_ommerschans_deuren.py'
+      - '.github/workflows/ommerschans-deurcomponenten.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/ommerschans-film
+          lfs: true
+      - name: Install Blender runtime libraries and NumPy
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y blender python3-pip libegl1 libgl1 libx11-6 libxrender1 libxi6 libxfixes3 libsm6 libxext6
+          python3 -m pip install --break-system-packages --target /tmp/blender-site-packages numpy
+      - name: Analyse separate door mesh components
+        run: |
+          set -euxo pipefail
+          test -s diversen/hoofdgebouw_ommerschans_1895.glb
+          blender --background --threads 2 --python-expr "import sys; sys.path.insert(0, '/tmp/blender-site-packages'); import numpy; print('BLENDER_NUMPY_OK', numpy.__version__)" --python scripts/analyse_ommerschans_deuren.py
+          test -s output/inspectie_deuren/deur_componenten.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ommerschans-deurcomponenten
+          path: output/inspectie_deuren/deur_componenten.json
+          if-no-files-found: error
+          retention-days: 14
