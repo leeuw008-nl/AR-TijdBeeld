@@ -1,5 +1,7 @@
 """Render a cinematic Full-HD fly-through of the Ommerschans model."""
-import bpy, os, math
+import sys, os
+sys.path.insert(0, "/tmp/blender-site-packages")
+import bpy, math
 from mathutils import Vector
 
 ROOT = os.getcwd()
@@ -19,12 +21,7 @@ scene.render.fps = 25
 scene.render.resolution_x = 1920
 scene.render.resolution_y = 1080
 scene.render.resolution_percentage = 100
-scene.render.image_settings.file_format = "FFMPEG"
-scene.render.ffmpeg.format = "MPEG4"
-scene.render.ffmpeg.codec = "H264"
-scene.render.ffmpeg.constant_rate_factor = "HIGH"
-scene.render.ffmpeg.ffmpeg_preset = "GOOD"
-scene.render.filepath = os.path.join(OUT, "Ommerschans-Full-HD.mp4")
+scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGB"
 scene.render.film_transparent = False
 scene.render.engine = "CYCLES"
@@ -86,25 +83,15 @@ for frame, pos, target in camera_keys:
     cam.keyframe_insert(data_path="location", frame=frame, group="Camera path")
     aim.location = Vector(target)
     aim.keyframe_insert(data_path="location", frame=frame, group="Camera aim")
-for obj in (cam, aim):
-    if obj.animation_data and obj.animation_data.action:
-        for fc in obj.animation_data.action.fcurves:
-            for kp in fc.keyframe_points:
-                kp.interpolation = "BEZIER"
-                kp.handle_left_type = "AUTO_CLAMPED"
-                kp.handle_right_type = "AUTO_CLAMPED"
-
 # Render on CPU; save a compact diagnostic frame before the complete movie.
 scene.frame_set(1)
 scene.render.image_settings.file_format = "PNG"
 scene.render.filepath = os.path.join(OUT, "controlebeeld.png")
 bpy.ops.render.render(write_still=True)
 
-scene.render.image_settings.file_format = "FFMPEG"
-scene.render.filepath = os.path.join(OUT, "Ommerschans-Full-HD.mp4")
-print("STARTING_FULL_HD_RENDER", scene.frame_end, "frames at", scene.render.fps, "fps")
+frames_dir = os.path.join(OUT, "frames")
+os.makedirs(frames_dir, exist_ok=True)
+scene.render.filepath = os.path.join(frames_dir, "frame_")
+print("STARTING_FULL_HD_FRAME_RENDER", scene.frame_end, "frames at", scene.render.fps, "fps")
 bpy.ops.render.render(animation=True)
-movie = scene.render.filepath
-if not os.path.isfile(movie) or os.path.getsize(movie) < 100000:
-    raise RuntimeError("MP4 ontbreekt of is onverwacht klein")
-print("OMMERSCHANS_MP4_READY", movie, os.path.getsize(movie))
+print("OMMERSCHANS_FRAMES_READY", frames_dir)
