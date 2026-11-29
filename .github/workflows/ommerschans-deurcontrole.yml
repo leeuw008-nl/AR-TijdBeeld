@@ -7,7 +7,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
 jobs:
   render-door-still:
     runs-on: ubuntu-latest
@@ -15,18 +14,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           lfs: true
-      - name: Install Blender
+      - name: Install Blender and compatible NumPy
         run: |
+          set -euxo pipefail
           sudo apt-get update
-          sudo apt-get install -y blender
+          sudo apt-get install -y blender python3-pip
+          python3 -m pip install --break-system-packages --target /tmp/blender-site-packages numpy
       - name: Render one door control image
         run: |
-          mkdir -p output/deurcontrole
-          blender -b --python tools/ommerschans_deurcontrole.py
+          set -euxo pipefail
+          test -s diversen/hoofdgebouw_ommerschans_1895.glb
+          blender --background --python-expr "import sys; sys.path.insert(0, '/tmp/blender-site-packages'); import numpy; print('BLENDER_NUMPY_OK', numpy.__version__)" --python tools/ommerschans_deurcontrole.py
+          test -s output/deurcontrole/tweede-deur-links.png
       - uses: actions/upload-artifact@v4
         with:
           name: Ommerschans-tweede-deur-links-controlebeeld
           path: output/deurcontrole/tweede-deur-links.png
+          if-no-files-found: error
           retention-days: 14
-
-# Door-only inspection workflow; no full-film render is started.
