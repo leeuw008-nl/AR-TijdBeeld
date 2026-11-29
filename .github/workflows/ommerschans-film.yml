@@ -34,16 +34,15 @@ jobs:
           test -s diversen/hoofdgebouw_ommerschans_1895.glb
           test -s scripts/ommerschans_film.py
           mkdir -p output/ommerschans-film
-      - name: Inspect GLB and render overview
+      - name: Inspect GLB geometry (headless, no GPU)
         run: |
           set -euxo pipefail
           blender --background --python scripts/ommerschans_film.py -- --inspect
           test -s output/ommerschans-film/modelinspectie.json
-          test -s output/ommerschans-film/bovenaanzicht.png
       - name: Upload model inspection
         uses: actions/upload-artifact@v4
         with:
           name: ommerschans-modelinspectie
-          path: output/ommerschans-film/
+          path: output/ommerschans-film/modelinspectie.json
           if-no-files-found: error
           retention-days: 14
