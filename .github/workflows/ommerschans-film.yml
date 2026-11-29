@@ -17,18 +17,29 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Checkout model
+      - name: Checkout model and inspection script
         uses: actions/checkout@v4
         with:
+          ref: feature/ommerschans-film
           lfs: true
-      - name: Install Blender
+      - name: Install Blender and Python dependencies
         run: |
+          set -euxo pipefail
           sudo apt-get update
-          sudo apt-get install -y blender
+          sudo apt-get install -y blender python3-numpy
+          blender --background --python-expr "import numpy; print('NUMPY_OK', numpy.__version__)"
+      - name: Verify inputs
+        run: |
+          set -euxo pipefail
+          test -s diversen/hoofdgebouw_ommerschans_1895.glb
+          test -s scripts/ommerschans_film.py
+          mkdir -p output/ommerschans-film
       - name: Inspect GLB and render overview
         run: |
-          mkdir -p output/ommerschans-film
+          set -euxo pipefail
           blender --background --python scripts/ommerschans_film.py -- --inspect
+          test -s output/ommerschans-film/modelinspectie.json
+          test -s output/ommerschans-film/bovenaanzicht.png
       - name: Upload model inspection
         uses: actions/upload-artifact@v4
         with:
