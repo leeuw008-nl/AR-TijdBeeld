@@ -4,6 +4,7 @@ on:
     branches: [feature/ommerschans-film]
     paths:
       - '.github/workflows/ommerschans-deurcontrole.yml'
+      - 'tools/ommerschans_deurcontrole.py'
   workflow_dispatch:
 permissions:
   contents: read
