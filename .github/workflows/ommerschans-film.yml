@@ -43,7 +43,7 @@ jobs:
         run: |
           set -euxo pipefail
           blender --background --threads 2 --python-expr "import sys; sys.path.insert(0, '/tmp/blender-site-packages'); import numpy; print('BLENDER_NUMPY_OK', numpy.__version__)" --python scripts/ommerschans_film.py
-          ffmpeg -y -framerate 25 -i output/ommerschans-film/frames/frame_%04d.png -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -movflags +faststart output/ommerschans-film/Ommerschans-Full-HD.mp4
+          ffmpeg -y -framerate 25 -i output/ommerschans-film/frames/frame_%04d.png -vf scale=1920:1080:flags=lanczos -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -movflags +faststart output/ommerschans-film/Ommerschans-Full-HD.mp4
           test -s output/ommerschans-film/Ommerschans-Full-HD.mp4
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration,size -of json output/ommerschans-film/Ommerschans-Full-HD.mp4
       - name: Upload Full HD film and control image
