@@ -1,4 +1,4 @@
-name: Ommerschans film - modelinspectie
+name: Ommerschans film - Full HD render
 on:
   workflow_dispatch:
   push:
@@ -13,36 +13,43 @@ permissions:
   contents: read
 
 jobs:
-  inspect-model:
+  render-film:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 360
     steps:
-      - name: Checkout model and inspection script
+      - name: Checkout model and render script
         uses: actions/checkout@v4
         with:
           ref: feature/ommerschans-film
           lfs: true
-      - name: Install Blender and Python dependencies
+      - name: Install Blender and FFmpeg
         run: |
           set -euxo pipefail
           sudo apt-get update
-          sudo apt-get install -y blender python3-numpy
-          blender --background --python-expr "import numpy; print('NUMPY_OK', numpy.__version__)"
-      - name: Verify inputs
+          sudo apt-get install -y blender ffmpeg
+          blender --version
+          ffmpeg -version | head -n 2
+      - name: Verify model and script
         run: |
           set -euxo pipefail
           test -s diversen/hoofdgebouw_ommerschans_1895.glb
           test -s scripts/ommerschans_film.py
           mkdir -p output/ommerschans-film
-      - name: Inspect GLB geometry (headless, no GPU)
+          ls -lh diversen/hoofdgebouw_ommerschans_1895.glb
+      - name: Render Full HD film (CPU)
+        env:
+          OMP_NUM_THREADS: 2
         run: |
           set -euxo pipefail
-          blender --background --python scripts/ommerschans_film.py -- --inspect
-          test -s output/ommerschans-film/modelinspectie.json
-      - name: Upload model inspection
+          blender --background --threads 2 --python scripts/ommerschans_film.py
+          test -s output/ommerschans-film/Ommerschans-Full-HD.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration,size -of json output/ommerschans-film/Ommerschans-Full-HD.mp4
+      - name: Upload Full HD film and control image
         uses: actions/upload-artifact@v4
         with:
-          name: ommerschans-modelinspectie
-          path: output/ommerschans-film/modelinspectie.json
+          name: Ommerschans-Full-HD-film
+          path: |
+            output/ommerschans-film/Ommerschans-Full-HD.mp4
+            output/ommerschans-film/controlebeeld.png
           if-no-files-found: error
           retention-days: 14
