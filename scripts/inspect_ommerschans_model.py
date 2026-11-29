@@ -26,7 +26,7 @@ with open(os.path.join(OUT,"mesh_bounds.json"),"w") as f:
     json.dump({"global_min":list(mins),"global_max":list(maxs),"objects":rows},f,indent=2,ensure_ascii=False)
 
 scene.render.engine="BLENDER_EEVEE_NEXT" if hasattr(bpy.types,"BLENDER_EEVEE_NEXT") else "BLENDER_EEVEE"
-scene.render.resolution_x=1280; scene.render.resolution_y=720; scene.render.resolution_percentage=100
+scene.render.resolution_x=800; scene.render.resolution_y=450; scene.render.resolution_percentage=100
 scene.render.image_settings.file_format="PNG"
 scene.render.film_transparent=False
 scene.view_settings.view_transform="Standard"
@@ -39,37 +39,22 @@ sun_data=bpy.data.lights.new("Inspection sun","SUN")
 sun=bpy.data.objects.new("Inspection sun",sun_data); scene.collection.objects.link(sun)
 sun.rotation_euler=(math.radians(25),math.radians(-18),math.radians(-25)); sun_data.energy=2
 
-# Top-down overview
-center=(mins+maxs)/2
-cam_data=bpy.data.cameras.new("Inspection top camera")
-cam=bpy.data.objects.new("Inspection top camera",cam_data); scene.collection.objects.link(cam)
-cam.location=(center.x,center.y,maxs.z+100)
-cam.rotation_euler=(0,0,0)
-cam_data.type="ORTHO"
-cam_data.ortho_scale=max(maxs.x-mins.x,maxs.y-mins.y)*1.12
-scene.camera=cam
-scene.render.resolution_x=1800; scene.render.resolution_y=1800
-scene.render.filepath=os.path.join(OUT,"bovenaanzicht.png")
+views={
+ "hoek_noordwest":((-39.5,39.5,1.65),(-47.5,47.5,1.65)),
+ "hoek_noordoost":((39.5,39.5,1.65),(47.5,47.5,1.65)),
+ "hoek_zuidoost":((39.5,-39.5,1.65),(47.5,-47.5,1.65)),
+ "hoek_zuidwest":((-39.5,-39.5,1.65),(-47.5,-47.5,1.65)),
+}
+name=os.environ.get("INSPECT_VIEW","")
+if name not in views:
+    raise RuntimeError("INSPECT_VIEW must be one of: "+", ".join(views))
+loc,target=views[name]
+data=bpy.data.cameras.new(name); camera=bpy.data.objects.new(name,data)
+scene.collection.objects.link(camera)
+camera.location=loc
+camera.rotation_euler=(Vector(target)-Vector(loc)).to_track_quat("-Z","Y").to_euler()
+data.lens=42
+scene.camera=camera
+scene.render.filepath=os.path.join(OUT,name+".png")
 bpy.ops.render.render(write_still=True)
-
-# Four courtyard-corner views, camera kept inside the courtyard.
-scene.render.resolution_x=1280; scene.render.resolution_y=720
-scene.camera.data.type="PERSP"
-scene.camera.data.lens=42
-views=[
- ("hoek_noordwest",( -39.5, 39.5, 1.65),(-47.5,47.5,1.65)),
- ("hoek_noordoost",( 39.5, 39.5, 1.65),(47.5,47.5,1.65)),
- ("hoek_zuidoost",( 39.5,-39.5, 1.65),(47.5,-47.5,1.65)),
- ("hoek_zuidwest",(-39.5,-39.5, 1.65),(-47.5,-47.5,1.65)),
-]
-for name,loc,target in views:
-    direction=Vector(target)-Vector(loc)
-    data=bpy.data.cameras.new(name); camera=bpy.data.objects.new(name,data)
-    scene.collection.objects.link(camera)
-    camera.location=loc
-    camera.rotation_euler=direction.to_track_quat("-Z","Y").to_euler()
-    data.lens=42
-    scene.camera=camera
-    scene.render.filepath=os.path.join(OUT,name+".png")
-    bpy.ops.render.render(write_still=True)
-print("MODEL_INSPECTION_READY",len(rows),list(mins),list(maxs))
+print("MODEL_CORNER_READY",name,len(rows),list(mins),list(maxs))
