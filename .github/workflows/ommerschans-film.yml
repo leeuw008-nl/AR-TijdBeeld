@@ -1,4 +1,4 @@
-name: Ommerschans film - Two-part Full HD render
+name: Ommerschans film - courtyard door into interior
 on:
   workflow_dispatch:
   push:
@@ -36,24 +36,26 @@ jobs:
           test -s scripts/ommerschans_film.py
           mkdir -p output/ommerschans-film
           ls -lh diversen/hoofdgebouw_ommerschans_1895.glb
-      - name: Render both film parts (CPU)
+      - name: Render interior continuation (CPU)
         env:
           OMP_NUM_THREADS: 2
         run: |
           set -euxo pipefail
           blender --background --threads 2 --python-expr "import sys; sys.path.insert(0, '/tmp/blender-site-packages'); import numpy; print('BLENDER_NUMPY_OK', numpy.__version__)" --python scripts/ommerschans_film.py
-          for part in deel1-stallen deel2-binnenplein; do
-            ffmpeg -y -framerate 25 -i "output/ommerschans-film/frames/$part/frame_%04d.png" -vf scale=1920:1080:flags=lanczos -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -movflags +faststart "output/ommerschans-film/Ommerschans-$part-Full-HD.mp4"
-            test -s "output/ommerschans-film/Ommerschans-$part-Full-HD.mp4"
-            ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration,size -of json "output/ommerschans-film/Ommerschans-$part-Full-HD.mp4"
+          ffmpeg -y -framerate 25 -i "output/ommerschans-film/frames/vervolg-binnen/frame_%04d.png" -vf scale=1920:1080:flags=lanczos -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -movflags +faststart "output/ommerschans-film/Ommerschans-vervolg-binnen-Full-HD.mp4"
+          test -s "output/ommerschans-film/Ommerschans-vervolg-binnen-Full-HD.mp4"
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration,size -of json "output/ommerschans-film/Ommerschans-vervolg-binnen-Full-HD.mp4"
+          mkdir -p output/ommerschans-film/preview
+          for t in 0 8 16 24 29; do
+            ffmpeg -y -ss "$t" -i "output/ommerschans-film/Ommerschans-vervolg-binnen-Full-HD.mp4" -frames:v 1 -q:v 2 "output/ommerschans-film/preview/frame-$t.jpg"
           done
-      - name: Upload both Full HD film parts
+      - name: Upload Full HD interior continuation and preview frames
         uses: actions/upload-artifact@v4
         with:
-          name: Ommerschans-tweedelige-Full-HD-film
+          name: Ommerschans-vervolg-binnen-Full-HD
           path: |
-            output/ommerschans-film/Ommerschans-deel1-stallen-Full-HD.mp4
-            output/ommerschans-film/Ommerschans-deel2-binnenplein-Full-HD.mp4
-            output/ommerschans-film/controlebeeld.png
+            output/ommerschans-film/Ommerschans-vervolg-binnen-Full-HD.mp4
+            output/ommerschans-film/controlebeeld-vervolg.png
+            output/ommerschans-film/preview/*.jpg
           if-no-files-found: error
           retention-days: 14
