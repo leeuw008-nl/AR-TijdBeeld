@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   render-film:
@@ -26,9 +27,26 @@ jobs:
         run: |
           set -euxo pipefail
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg python3-pip
+          sudo apt-get install -y blender ffmpeg python3-pip unzip
           blender --version
           python3 -m pip install --break-system-packages --target /tmp/blender-site-packages numpy
+      - name: Recover original film and extract its exact last frame
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          mkdir -p output/ommerschans-film/original
+          curl -fL \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15310729330/zip" \
+            -o /tmp/original-film.zip
+          unzip -q /tmp/original-film.zip -d output/ommerschans-film/original
+          ORIGINAL_MP4="$(find output/ommerschans-film/original -type f -name '*.mp4' -print -quit)"
+          test -n "$ORIGINAL_MP4"
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_frames -of json "$ORIGINAL_MP4"
+          ffmpeg -y -i "$ORIGINAL_MP4" -vf "select=eq(n\\,749)" -vsync 0 -frames:v 1 output/ommerschans-film/laatste-frame-origineel.png
+          test -s output/ommerschans-film/laatste-frame-origineel.png
       - name: Verify model and script
         run: |
           set -euxo pipefail
@@ -36,17 +54,19 @@ jobs:
           test -s scripts/ommerschans_film.py
           mkdir -p output/ommerschans-film
           ls -lh diversen/hoofdgebouw_ommerschans_1895.glb
-      - name: Render interior continuation (CPU)
+      - name: Render interior continuation (native Full HD)
         env:
           OMP_NUM_THREADS: 2
         run: |
           set -euxo pipefail
           blender --background --threads 2 --python-expr "import sys; sys.path.insert(0, '/tmp/blender-site-packages'); import numpy; print('BLENDER_NUMPY_OK', numpy.__version__)" --python scripts/ommerschans_film.py
-          ffmpeg -y -framerate 25 -i "output/ommerschans-film/frames/vervolg-binnen/frame_%04d.png" -vf scale=1920:1080:flags=lanczos -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -movflags +faststart "output/ommerschans-film/Ommerschans-vervolg-binnen-Full-HD.mp4"
+          cp output/ommerschans-film/laatste-frame-origineel.png output/ommerschans-film/frames/vervolg-binnen/frame_0001.png
+          test -s output/ommerschans-film/frames/vervolg-binnen/frame_0002.png
+          ffmpeg -y -framerate 25 -start_number 1 -i "output/ommerschans-film/frames/vervolg-binnen/frame_%04d.png" -frames:v 750 -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -movflags +faststart "output/ommerschans-film/Ommerschans-vervolg-binnen-Full-HD.mp4"
           test -s "output/ommerschans-film/Ommerschans-vervolg-binnen-Full-HD.mp4"
-          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration,size -of json "output/ommerschans-film/Ommerschans-vervolg-binnen-Full-HD.mp4"
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames -show_entries format=duration,size -of json "output/ommerschans-film/Ommerschans-vervolg-binnen-Full-HD.mp4"
           mkdir -p output/ommerschans-film/preview
-          for t in 0 8 16 24 29; do
+          for t in 0 5 10 20 29; do
             ffmpeg -y -ss "$t" -i "output/ommerschans-film/Ommerschans-vervolg-binnen-Full-HD.mp4" -frames:v 1 -q:v 2 "output/ommerschans-film/preview/frame-$t.jpg"
           done
       - name: Upload Full HD interior continuation and preview frames
@@ -55,7 +75,8 @@ jobs:
           name: Ommerschans-vervolg-binnen-Full-HD
           path: |
             output/ommerschans-film/Ommerschans-vervolg-binnen-Full-HD.mp4
-            output/ommerschans-film/controlebeeld-vervolg.png
+            output/ommerschans-film/laatste-frame-origineel.png
+            output/ommerschans-film/controlebeeld-bij-deur.png
             output/ommerschans-film/preview/*.jpg
           if-no-files-found: error
           retention-days: 14
