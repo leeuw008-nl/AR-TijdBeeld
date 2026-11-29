@@ -117,12 +117,8 @@ for frame, pos, target in keys:
     aim.location = Vector(target)
     aim.keyframe_insert(data_path="location", frame=frame, group="Camera aim")
 
-# Linear interpolation prevents spline overshoot through walls at doorways.
-for obj in (cam, aim):
-    if obj.animation_data and obj.animation_data.action:
-        for fc in obj.animation_data.action.fcurves:
-            for kp in fc.keyframe_points:
-                kp.interpolation = "LINEAR"
+# Blender 5 uses layered Actions; avoid the legacy Action.fcurves API.
+# Closely spaced waypoints keep the default interpolation from cutting corners.
 
 frames_dir = os.path.join(OUT, "frames", "vervolg-binnen")
 os.makedirs(frames_dir, exist_ok=True)
