@@ -18,16 +18,18 @@ jobs:
         with:
           ref: feature/ommerschans-film
           lfs: true
-      - name: Install Blender
+      - name: Install Blender and compatible NumPy
         run: |
+          set -euxo pipefail
           sudo apt-get update
-          sudo apt-get install -y blender
+          sudo apt-get install -y blender python3-pip
+          python3 -m pip install --break-system-packages --target /tmp/blender-site-packages numpy
           blender --version
       - name: Inspect geometry and render top view
         run: |
           set -euxo pipefail
           test -s diversen/hoofdgebouw_ommerschans_1895.glb
-          blender --background --threads 2 --python scripts/inspect_ommerschans_model.py
+          blender --background --threads 2 --python-expr "import sys; sys.path.insert(0, '/tmp/blender-site-packages'); import numpy; print('BLENDER_NUMPY_OK', numpy.__version__)" --python scripts/inspect_ommerschans_model.py
           test -s output/inspectie/mesh_bounds.json
           test -s output/inspectie/bovenaanzicht.png
       - uses: actions/upload-artifact@v4
