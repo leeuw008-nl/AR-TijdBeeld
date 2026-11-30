@@ -41,7 +41,7 @@ world = scene.world or bpy.data.worlds.new("Ommerschans World")
 scene.world = world
 world.use_nodes = True
 bg = world.node_tree.nodes.get("Background")
-bg.inputs["Color"].default_value = (0.32, 0.38, 0.48, 1)
+bg.inputs["Color"].default_value = (0.48, 0.52, 0.60, 1)  # Match video #21 daylight/world color
 bg.inputs["Strength"].default_value = 0.65
 
 # Broad daylight illumination; a sun light avoids dependence on a GPU/display.
