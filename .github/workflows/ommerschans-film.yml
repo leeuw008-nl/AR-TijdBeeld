@@ -55,7 +55,7 @@ jobs:
           test -s scripts/ommerschans_film.py
           mkdir -p output/ommerschans-film
           ls -lh diversen/hoofdgebouw_ommerschans_1895.glb
-      - name: Render interior continuation (native Full HD)
+      - name: Render interior continuation (optimized frames; Full HD encode)
         env:
           OMP_NUM_THREADS: 2
         run: |
@@ -63,7 +63,7 @@ jobs:
           blender --background --threads 2 --python-expr "import sys; sys.path.insert(0, '/tmp/blender-site-packages'); import numpy; print('BLENDER_NUMPY_OK', numpy.__version__)" --python scripts/ommerschans_film.py
           cp output/ommerschans-film/laatste-frame-origineel.png output/ommerschans-film/frames/vervolg-binnen/frame_0001.png
           test -s output/ommerschans-film/frames/vervolg-binnen/frame_0002.png
-          ffmpeg -y -framerate 25 -start_number 1 -i "output/ommerschans-film/frames/vervolg-binnen/frame_%04d.png" -frames:v 750 -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -movflags +faststart "output/ommerschans-film/Ommerschans-vervolg-binnen-Full-HD.mp4"
+          ffmpeg -y -framerate 25 -start_number 1 -i "output/ommerschans-film/frames/vervolg-binnen/frame_%04d.png" -frames:v 750 -vf "scale=1920:1080:flags=lanczos" -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -movflags +faststart "output/ommerschans-film/Ommerschans-vervolg-binnen-Full-HD.mp4"
           test -s "output/ommerschans-film/Ommerschans-vervolg-binnen-Full-HD.mp4"
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames -show_entries format=duration,size -of json "output/ommerschans-film/Ommerschans-vervolg-binnen-Full-HD.mp4"
           mkdir -p output/ommerschans-film/preview
