@@ -20,13 +20,13 @@ scene.frame_end = 750
 scene.render.fps = 25
 scene.render.resolution_x = 1920
 scene.render.resolution_y = 1080
-scene.render.resolution_percentage = 100
+scene.render.resolution_percentage = 50
 scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGB"
 scene.render.film_transparent = False
 scene.render.engine = "CYCLES"
 scene.cycles.device = "CPU"
-scene.cycles.samples = 8
+scene.cycles.samples = 4
 scene.cycles.use_denoising = True
 scene.render.threads_mode = "FIXED"
 scene.render.threads = 2
@@ -35,7 +35,10 @@ scene.view_settings.look = "Medium High Contrast"
 scene.view_settings.exposure = 0.0
 scene.view_settings.gamma = 1.0
 
-# Retain the restrained daylight of the original film; no camera fill or room fill.
+# Keep courtyard daylight restrained and add low, warm practical light inside.
+# The previous render had almost-black interior frames because enclosed rooms
+# received no direct light. These soft pools reveal brickwork without washing
+# out the historic atmosphere.
 world = scene.world or bpy.data.worlds.new("Ommerschans World")
 scene.world = world
 world.use_nodes = True
@@ -48,6 +51,19 @@ scene.collection.objects.link(sun)
 sun.rotation_euler = (math.radians(25), math.radians(-18), math.radians(-25))
 sun_data.energy = 2.0
 sun_data.angle = math.radians(12)
+
+# Soft, warm interior pools along the camera route, just above eye level.
+# They are local: the courtyard keeps its original daylight.
+for index, y in enumerate((14.0, 4.0, -6.0, -16.0, -26.0), start=1):
+    light_data = bpy.data.lights.new(f"Interior warm light {index}", type="AREA")
+    light = bpy.data.objects.new(f"Interior warm light {index}", light_data)
+    scene.collection.objects.link(light)
+    light.location = (25.8, y, 2.9)
+    light.rotation_euler = (0.0, 0.0, 0.0)
+    light_data.energy = 120.0
+    light_data.shape = "DISK"
+    light_data.size = 2.2
+    light_data.color = (1.0, 0.82, 0.66)
 
 cam_data = bpy.data.cameras.new("Ommerschans continuation camera")
 cam = bpy.data.objects.new("Ommerschans continuation camera", cam_data)
@@ -110,11 +126,11 @@ if update_camera not in bpy.app.handlers.frame_change_pre:
 frames_dir = os.path.join(OUT, "frames", "vervolg-binnen")
 os.makedirs(frames_dir, exist_ok=True)
 scene.render.filepath = os.path.join(frames_dir, "frame_")
-print("STARTING OMMERSCHANS INTERIOR CONTINUATION: frames 2-750, 1920x1080, 25 fps")
+print("STARTING OMMERSCHANS INTERIOR CONTINUATION: frames 2-750, 960x540 working frames, 4 Cycles samples, 25 fps", flush=True)
 bpy.ops.render.render(animation=True)
 
 scene.frame_set(195)
 update_camera(scene)
 scene.render.filepath = os.path.join(OUT, "controlebeeld-bij-deur.png")
 bpy.ops.render.render(write_still=True)
-print("OMMERSCHANS_INTERIOR_CONTINUATION_READY", OUT)
+print("OMMERSCHANS_INTERIOR_CONTINUATION_READY", OUT, flush=True)
