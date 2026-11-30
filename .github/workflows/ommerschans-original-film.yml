@@ -1,0 +1,60 @@
+name: Ommerschans film - original route native Full HD
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/ommerschans-film
+    paths:
+      - 'scripts/ommerschans_film_original_fullhd.py'
+      - '.github/workflows/ommerschans-original-film.yml'
+      - 'diversen/**'
+
+permissions:
+  contents: read
+
+jobs:
+  render-original:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout model and original camera path
+        uses: actions/checkout@v4
+        with:
+          ref: feature/ommerschans-film
+          lfs: true
+      - name: Install Blender, FFmpeg and Blender-compatible NumPy
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg python3-pip
+          blender --version
+          python3 -m pip install --break-system-packages --target /tmp/blender-site-packages numpy
+      - name: Verify model and original film script
+        run: |
+          set -euxo pipefail
+          test -s diversen/hoofdgebouw_ommerschans_1895.glb
+          test -s scripts/ommerschans_film_original_fullhd.py
+          ls -lh diversen/hoofdgebouw_ommerschans_1895.glb
+      - name: Render original camera route at native Full HD quality
+        env:
+          OMP_NUM_THREADS: 2
+        run: |
+          set -euxo pipefail
+          blender --background --threads 2 --python-expr "import sys; sys.path.insert(0, '/tmp/blender-site-packages'); import numpy; print('BLENDER_NUMPY_OK', numpy.__version__)" --python scripts/ommerschans_film_original_fullhd.py
+          ffmpeg -y -framerate 25 -i output/ommerschans-film/original-fullhd/frames/frame_%04d.png -vf "scale=1920:1080:flags=lanczos" -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -movflags +faststart output/ommerschans-film/original-fullhd/Ommerschans-originele-route-Full-HD-native.mp4
+          test -s output/ommerschans-film/original-fullhd/Ommerschans-originele-route-Full-HD-native.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames -show_entries format=duration,size -of json output/ommerschans-film/original-fullhd/Ommerschans-originele-route-Full-HD-native.mp4
+          mkdir -p output/ommerschans-film/original-fullhd/preview
+          for t in 0 5 10 20 29; do
+            ffmpeg -y -ss "$t" -i output/ommerschans-film/original-fullhd/Ommerschans-originele-route-Full-HD-native.mp4 -frames:v 1 -q:v 2 "output/ommerschans-film/original-fullhd/preview/frame-$t.jpg"
+          done
+      - name: Upload original-route Full HD film and previews
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ommerschans-originele-route-Full-HD-native
+          path: |
+            output/ommerschans-film/original-fullhd/Ommerschans-originele-route-Full-HD-native.mp4
+            output/ommerschans-film/original-fullhd/controlebeeld.png
+            output/ommerschans-film/original-fullhd/preview/*.jpg
+          if-no-files-found: error
+          retention-days: 14
