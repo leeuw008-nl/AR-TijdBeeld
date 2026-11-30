@@ -1,4 +1,5 @@
 name: Ommerschans film - courtyard door into interior
+# Doorpositie gecontroleerd en door gebruiker bevestigd op 2026-11-30; render vervolg vanaf laatste frame origineel.
 on:
   workflow_dispatch:
   push:
