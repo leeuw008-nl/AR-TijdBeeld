@@ -15,14 +15,20 @@ mesh=door_obj.data
 bm=None
 import bmesh
 bm=bmesh.new(); bm.from_mesh(mesh)
-# Remove only the lower door-leaf polygons. Keep every selected polygon
-# whose center is in the arched timber above the springline (z ~= 1.985 m).
+# Split the original arched gate mesh exactly at the springline. Delete
+# only the lower side; the original upper arched timber remains continuous.
 selected=[f for f in bm.faces if f.index in remove_ids]
 if len(selected)!=80: raise RuntimeError("Expected 80 inspected main-gate polygons, found %d"%len(selected))
-faces=[f for f in selected if f.calc_center_median().z < 1.985]
-if not faces: raise RuntimeError("No lower main-gate door polygons selected")
-print("MAIN_GATE_POLYGONS",len(selected),"LOWER_REMOVED",len(faces),"ARCH_TIMBER_RETAINED",len(selected)-len(faces),flush=True)
-bmesh.ops.delete(bm,geom=faces,context="FACES")
+cut_geom=set(selected)
+for face in selected:
+    cut_geom.update(face.edges)
+    cut_geom.update(face.verts)
+result=bmesh.ops.bisect_plane(
+    bm, geom=list(cut_geom), dist=0.0001,
+    plane_co=Vector((0.0,0.0,1.985)),
+    plane_no=Vector((0.0,0.0,1.0)),
+    clear_inner=True, clear_outer=False)
+print("MAIN_GATE_POLYGONS",len(selected),"BISECT_GEOMETRY",len(result.get("geom_cut",[])),flush=True)
 bm.to_mesh(mesh); bm.free(); mesh.update()
 # Match the existing green-painted timber material.
 mat=next((m for m in mesh.materials if m),None)
