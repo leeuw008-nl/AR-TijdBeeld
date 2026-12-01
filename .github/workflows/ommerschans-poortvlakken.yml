@@ -1,0 +1,39 @@
+name: Ommerschans hoofdpoort deurvlakken inspectie
+on:
+  push:
+    branches:
+      - feature/ommerschans-film
+    paths:
+      - 'scripts/inspecteer_ommerschans_poortvlakken.py'
+      - '.github/workflows/ommerschans-poortvlakken.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/ommerschans-film
+          lfs: true
+      - name: Install Blender and dependencies
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y blender python3-pip libegl1 libgl1 libx11-6 libxrender1 libxi6 libxfixes3 libsm6 libxext6
+          python3 -m pip install --break-system-packages --target /tmp/blender-site-packages numpy
+      - name: Inspect exact gate polygons and render
+        run: |
+          set -euxo pipefail
+          test -s diversen/hoofdgebouw_ommerschans_1895.glb
+          blender --background --threads 2 --python-expr "import sys; sys.path.insert(0, '/tmp/blender-site-packages'); import numpy" --python scripts/inspecteer_ommerschans_poortvlakken.py
+          test -s output/poort-proef/poort-vlakken.json
+          test -s output/poort-proef/poort-vlakken-controle.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ommerschans-hoofdpoort-vlakken
+          path: output/poort-proef/*
+          if-no-files-found: error
+          retention-days: 14
