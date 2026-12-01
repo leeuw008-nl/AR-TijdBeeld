@@ -30,9 +30,10 @@ jobs:
           test -s diversen/hoofdgebouw_ommerschans_1895.glb
           blender --background --threads 2 --python-expr "import sys; sys.path.insert(0, '/tmp/blender-site-packages'); import numpy; print('BLENDER_NUMPY_OK', numpy.__version__)" --python scripts/analyse_ommerschans_deuren.py
           test -s output/inspectie_deuren/deur_componenten.json
+          test -s output/inspectie_deuren/hoofdpoort-controlebeeld.png
       - uses: actions/upload-artifact@v4
         with:
           name: Ommerschans-deurcomponenten
-          path: output/inspectie_deuren/deur_componenten.json
+          path: output/inspectie_deuren/*
           if-no-files-found: error
           retention-days: 14
