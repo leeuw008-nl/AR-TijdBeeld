@@ -136,3 +136,5 @@ jobs:
           retention-days: 30
 
 # Rebuild proof after correcting the entrance arch crown.
+
+# Rebuild with the arch blocks fully contained below the facade top.
