@@ -22,8 +22,14 @@ for obj in scene.objects:
                  "dims":[round(hi[i]-lo[i],3) for i in range(3)],
                  "materials":[m.name for m in obj.data.materials if m]})
 rows.sort(key=lambda r:r["name"].lower())
+global_dims=[round(maxs[i]-mins[i],3) for i in range(3)]
 with open(os.path.join(OUT,"mesh_bounds.json"),"w") as f:
-    json.dump({"global_min":list(mins),"global_max":list(maxs),"objects":rows},f,indent=2,ensure_ascii=False)
+    json.dump({"source_model":"diversen/hoofdgebouw_ommerschans_1895.glb",
+               "units":"GLB scene units; verify against source scale",
+               "global_min":[round(v,3) for v in mins],
+               "global_max":[round(v,3) for v in maxs],
+               "global_dimensions_xyz":global_dims,
+               "objects":rows},f,indent=2,ensure_ascii=False)
 
 scene.render.engine="BLENDER_EEVEE_NEXT" if hasattr(bpy.types,"BLENDER_EEVEE_NEXT") else "BLENDER_EEVEE"
 scene.render.resolution_x=800; scene.render.resolution_y=450; scene.render.resolution_percentage=100
@@ -57,4 +63,4 @@ data.lens=42
 scene.camera=camera
 scene.render.filepath=os.path.join(OUT,name+".png")
 bpy.ops.render.render(write_still=True)
-print("MODEL_CORNER_READY",name,len(rows),list(mins),list(maxs))
+print("MODEL_CORNER_READY",name,len(rows),global_dims)
