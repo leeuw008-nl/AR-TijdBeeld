@@ -92,7 +92,9 @@ for j in range(13):
     # The arch spring line is 1.8 m; the semicircle rises 2.6 m.
     # Its crown therefore meets, but does not exceed, the 4.4 m facade wall top.
     a=math.pi*j/12
-    radius=2.6
+    # Centreline radius 2.36 m; the 0.48 m radial block thickness
+    # keeps the outer crown at exactly 4.40 m.
+    radius=2.36
     x=radius*math.cos(a)
     z=1.8+radius*math.sin(a)
     block=trimesh.creation.box(extents=(.48,.72,.48))
