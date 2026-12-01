@@ -15,6 +15,83 @@ if not os.path.isfile(MODEL):
     raise FileNotFoundError(MODEL)
 bpy.ops.import_scene.gltf(filepath=MODEL)
 scene = bpy.context.scene
+
+# Main gate: preserve the original fixed arched timber and add two outward-opening
+# green plank leaves. Geometry/materials and hinge directions match approved proof #9.
+import bmesh
+from mathutils import Vector
+door_obj = bpy.data.objects.get("Hoofdgebouw_Deuren")
+if door_obj is None:
+    raise RuntimeError("Hoofdgebouw_Deuren mesh not found")
+remove_ids = set(range(80))
+bm = bmesh.new()
+bm.from_mesh(door_obj.data)
+selected = [face for face in bm.faces if face.index in remove_ids]
+if len(selected) != 80:
+    bm.free()
+    raise RuntimeError("Expected 80 inspected main-gate polygons, found %d" % len(selected))
+cut_geom = set(selected)
+for face in selected:
+    cut_geom.update(face.edges)
+    cut_geom.update(face.verts)
+bmesh.ops.bisect_plane(
+    bm, geom=list(cut_geom), dist=0.0001,
+    plane_co=Vector((0.0, 0.0, 1.985)),
+    plane_no=Vector((0.0, 0.0, 1.0)),
+    clear_inner=True, clear_outer=False)
+bm.to_mesh(door_obj.data)
+bm.free()
+door_obj.data.update()
+
+green_mat = next((material for material in door_obj.data.materials if material), None)
+if green_mat is None:
+    raise RuntimeError("Original green gate material not found")
+dark_mat = bpy.data.materials.get("Donkere ijzeren deurbanden")
+if dark_mat is None:
+    dark_mat = bpy.data.materials.new("Donkere ijzeren deurbanden")
+    dark_mat.diffuse_color = (0.012, 0.014, 0.012, 1)
+
+gate_left, gate_seam, gate_right = -5.5688, -4.1815, -2.7937
+gate_bottom, gate_springline = 0.035, 1.985
+gate_thickness, gate_y = 0.075, 54.47
+
+def make_gate_leaf(name, hinge_x, side):
+    width = abs(gate_seam - hinge_x) - 0.025
+    pivot = bpy.data.objects.new(name + "_scharnier", None)
+    scene.collection.objects.link(pivot)
+    pivot.location = (hinge_x, gate_y, gate_bottom)
+    board_count, gap = 7, 0.008
+    board_width = (width - gap * (board_count - 1)) / board_count
+    for index in range(board_count):
+        x0 = -width / 2 + index * (board_width + gap)
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0))
+        board = bpy.context.object
+        board.name = name + "_verticale_plank_%02d" % (index + 1)
+        board.dimensions = (board_width, gate_thickness, gate_springline - gate_bottom)
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        board.data.materials.append(green_mat)
+        board.parent = pivot
+        board.location = (side * width / 2 + x0 + board_width / 2, 0,
+                          (gate_springline - gate_bottom) / 2)
+    # Black cross-braces are only on the courtyard/interior face.
+    for z in (0.48, 1.42):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0))
+        brace = bpy.context.object
+        brace.name = name + "_binnenzijde_dwarsband"
+        brace.dimensions = (width, 0.025, 0.075)
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        brace.data.materials.append(dark_mat)
+        brace.parent = pivot
+        brace.location = (side * width / 2, -gate_thickness / 2 - 0.014, z)
+    # Stay shut while the camera approaches; swing outward before it reaches the gate.
+    pivot.rotation_euler[2] = 0
+    pivot.keyframe_insert(data_path="rotation_euler", frame=120)
+    pivot.rotation_euler[2] = math.radians(82 * side)
+    pivot.keyframe_insert(data_path="rotation_euler", frame=180)
+    return pivot
+
+make_gate_leaf("Linker_houten_poortdeur", gate_left, 1)
+make_gate_leaf("Rechter_houten_poortdeur", gate_right, -1)
 scene.frame_start = 1
 scene.frame_end = 750
 scene.render.fps = 25
