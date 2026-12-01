@@ -41,12 +41,35 @@ def make_leaf(name,hinge_x,side):
     width=abs(seam-hinge_x)-0.025
     pivot=bpy.data.objects.new(name+"_scharnier",None); scene.collection.objects.link(pivot)
     pivot.location=(hinge_x,y,bottom)
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(0,0,0))
-    leaf=bpy.context.object; leaf.name=name
-    leaf.dimensions=(width,thick,top-bottom); bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
-    leaf.data.materials.append(mat)
-    leaf.parent=pivot
-    leaf.location=(side*width/2,0,(top-bottom)/2)
+    # Build the visible outside from individual full-height vertical boards,
+    # matching the original gate's top-to-bottom plank direction.
+    dark=bpy.data.materials.get("Donkere ijzeren deurbanden")
+    if dark is None:
+        dark=bpy.data.materials.new("Donkere ijzeren deurbanden")
+        dark.diffuse_color=(0.012,0.014,0.012,1)
+    count=7
+    gap=0.008
+    board_w=(width-gap*(count-1))/count
+    for i in range(count):
+        x0=-width/2+i*(board_w+gap)
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0,0,0))
+        board=bpy.context.object
+        board.name=name+"_verticale_plank_%02d"%(i+1)
+        board.dimensions=(board_w,thick,top-bottom)
+        bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+        board.data.materials.append(mat)
+        board.parent=pivot
+        board.location=(side*width/2+x0+board_w/2,0,(top-bottom)/2)
+    # Optional horizontal black braces are on the courtyard/interior face only.
+    for z in (0.48,1.42):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0,0,0))
+        brace=bpy.context.object
+        brace.name=name+"_binnenzijde_dwarsband"
+        brace.dimensions=(width,0.025,0.075)
+        bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+        brace.data.materials.append(dark)
+        brace.parent=pivot
+        brace.location=(side*width/2,-thick/2-0.014,z)
     pivot.rotation_euler[2]=0
     pivot.keyframe_insert(data_path="rotation_euler",frame=1)
     pivot.rotation_euler[2]=math.radians(82*side)
