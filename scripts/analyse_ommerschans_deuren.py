@@ -1,4 +1,4 @@
-import bpy, json, os
+import bpy, json, os, math
 from mathutils import Vector
 
 ROOT=os.getcwd()
@@ -49,3 +49,40 @@ for obj in bpy.context.scene.objects:
 with open(os.path.join(OUT,"deur_componenten.json"),"w") as f:
     json.dump(result,f,indent=2,ensure_ascii=False)
 print("DOOR_COMPONENTS",json.dumps([{ "object":r["object"],"components":r["components"]} for r in result]))
+
+
+# Render a frontal inspection image of the main gate. Diagnostic only.
+scene=bpy.context.scene
+scene.render.engine="BLENDER_EEVEE"
+scene.render.resolution_x=1400
+scene.render.resolution_y=900
+scene.render.resolution_percentage=100
+scene.render.image_settings.file_format="PNG"
+scene.render.film_transparent=False
+scene.view_settings.view_transform="Standard"
+scene.view_settings.look="Medium High Contrast"
+world=scene.world or bpy.data.worlds.new("Inspection World")
+scene.world=world
+world.use_nodes=True
+world.node_tree.nodes["Background"].inputs["Color"].default_value=(0.48,0.52,0.60,1)
+world.node_tree.nodes["Background"].inputs["Strength"].default_value=0.8
+ld=bpy.data.lights.new("Inspection softbox","AREA")
+lo=bpy.data.objects.new("Inspection softbox",ld)
+scene.collection.objects.link(lo)
+lo.location=(-3.7,66,8)
+ld.energy=1800
+ld.shape="DISK"
+ld.size=12
+cd=bpy.data.cameras.new("Gate inspection camera")
+co=bpy.data.objects.new("Gate inspection camera",cd)
+scene.collection.objects.link(co)
+scene.camera=co
+co.location=(-3.7,68,2.0)
+target=Vector((-3.7,54.4,1.7))
+direction=target-Vector(co.location)
+co.rotation_euler=direction.to_track_quat("-Z","Y").to_euler()
+cd.type="ORTHO"
+cd.ortho_scale=8.5
+scene.render.filepath=os.path.join(OUT,"hoofdpoort-controlebeeld.png")
+bpy.ops.render.render(write_still=True)
+print("GATE_INSPECTION_IMAGE_READY",scene.render.filepath,flush=True)
