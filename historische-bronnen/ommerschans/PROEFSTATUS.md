@@ -1,0 +1,1 @@
+De broninspectie wordt uitgebreid met de volledige geometrie-inventaris en een ongewijzigde kopie van het concept-GLB. Deze bestanden blijven uitsluitend in het inspectie-artifact; het bronmodel wordt niet aangepast.
