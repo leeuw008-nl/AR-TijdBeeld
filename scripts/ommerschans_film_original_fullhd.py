@@ -150,8 +150,8 @@ track.up_axis = "UP_Y"
 # near x=-3.74, y=49.34; the courtyard is around the origin.
 camera_keys = [
     (1,   (0.0, 82.0, 2.7), (-2.0, 53.0, 2.4)),       # approach main gate
-    (125, (-3.7, 64.0, 2.5), (-3.7, 51.0, 2.4)),     # line up with gate
-    (250, (-3.7, 46.0, 2.4), (-3.7, 31.0, 2.4)),     # pass through entrance
+    (125, (-3.7, 64.0, 1.5), (-3.7, 51.0, 1.5)),     # lower to 1.5 m before entering gate
+    (250, (-3.7, 46.0, 1.5), (-3.7, 31.0, 1.5)),     # remain at 1.5 m until fully past doors
     (390, (-3.0, 25.0, 2.4), (-1.0, 7.0, 2.4)),      # interior passage
     (525, (0.0, 8.0, 2.7), (12.0, 0.0, 2.4)),        # emerge in courtyard
     (650, (12.0, 1.0, 3.2), (34.0, 7.0, 2.4)),       # move across courtyard
