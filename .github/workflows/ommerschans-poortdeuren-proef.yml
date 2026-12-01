@@ -1,4 +1,5 @@
 name: Ommerschans hoofdpoort deuren proefrender
+# Re-run proof after simplifying the door leaves and lighting the passage.
 on:
   push:
     branches:
