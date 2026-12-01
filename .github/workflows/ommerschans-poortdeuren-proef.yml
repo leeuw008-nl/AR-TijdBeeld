@@ -25,6 +25,11 @@ jobs:
           sudo apt-get -o Acquire::Retries=5 -o Acquire::http::Timeout=60 update
           sudo apt-get -o Acquire::Retries=5 -o Acquire::http::Timeout=60 install -y --fix-missing blender python3-pip libegl1 libgl1 libx11-6 libxrender1 libxi6 libxfixes3 libsm6 libxext6
           python3 -m pip install --break-system-packages --target /tmp/blender-site-packages numpy
+      - name: Diagnose gate geometry and materials
+        run: |
+          set -euxo pipefail
+          blender --background --threads 2 --python-expr "import sys; sys.path.insert(0, '/tmp/blender-site-packages'); import numpy" --python scripts/diagnose_ommerschans_poort.py
+          test -s output/poort-proef/poort-diagnose.txt
       - name: Render closed and outward-open gate proof
         run: |
           set -euxo pipefail
@@ -35,6 +40,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Ommerschans-hoofdpoort-deuren-proefrender
-          path: output/poort-proef/*.png
+          path: output/poort-proef/*
           if-no-files-found: error
           retention-days: 14
