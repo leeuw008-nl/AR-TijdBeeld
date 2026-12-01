@@ -11,6 +11,7 @@ bpy.ops.object.delete(use_global=False)
 bpy.ops.import_scene.gltf(filepath=MODEL)
 
 result=[]
+print("MODEL_DOOR_OBJECT_INSPECTION_START", flush=True)
 for obj in bpy.context.scene.objects:
     if obj.type != "MESH" or "deur" not in obj.name.lower():
         continue
@@ -43,7 +44,7 @@ for obj in bpy.context.scene.objects:
           "dims":[round(x,3) for x in dims],
           "center":[round((lo[k]+hi[k])/2,3) for k in range(3)]})
     components.sort(key=lambda c:(c["center"][0],c["center"][1],c["center"][2]))
-    result.append({"object":obj.name,"components":len(components),"parts":components})
+    result.append({"object":obj.name,"components":len(components),"parts":components, "object_bounds": {"min":[round(x,3) for x in [min((obj.matrix_world @ v.co)[k] for v in mesh.vertices) for k in range(3)]], "max":[round(x,3) for x in [max((obj.matrix_world @ v.co)[k] for v in mesh.vertices) for k in range(3)]]}})
 
 with open(os.path.join(OUT,"deur_componenten.json"),"w") as f:
     json.dump(result,f,indent=2,ensure_ascii=False)
