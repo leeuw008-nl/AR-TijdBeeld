@@ -163,6 +163,48 @@ east_bounds=courtyard_block(
 box("Middenplaats water-/servicebak",(px_to_x(690),px_to_y(570),.35),(2.6,1.0,.7),wood)
 box("Middenplaats klein service-element",(px_to_x(690),px_to_y(540),.7),(2.0,1.2,1.4))
 
+
+# Binnenwanden en stalboxen in de vier buitenvleugels.
+# De 1895-plattegrond toont langs de lange gevels lange stalrijen met
+# een doorlopende voergang/centrale scheidingslijn en korte dwarswanden.
+# Lage stalafscheidingen zijn bewust lager dan de dragende buitenmuren.
+def divider_x(name, x0, x1, y, z=1.25, h=2.5, t=.14):
+    box(name,((x0+x1)/2,y,z),(x1-x0,t,h),stone)
+def divider_y(name, x, y0, y1, z=1.25, h=2.5, t=.14):
+    box(name,(x,(y0+y1)/2,z),(t,y1-y0,h),stone)
+
+# Noordvleugel: twee lange stalstroken, met de boxverdelingen op de
+# tekening als onregelmatige reeks (niet het oude uniforme raamritme).
+divider_x("Noordvleugel binnenwand stalgang",-43,43,38.2,h=2.7)
+for i,x in enumerate([-40,-35,-30,-24,-18,-12,-6,1,8,15,22,29,36,41],1):
+    divider_y(f"Noord stalbox dwarswand {i}",x,38.3,44.8,h=2.15)
+# Zuidvleugel: stalrijen aan weerszijden van het middengebied; de
+# centrale reeks kleine vertrekken is afzonderlijk als kamers uitgezet.
+divider_x("Zuidvleugel stalgang west",-43,-10,-38.2,h=2.7)
+divider_x("Zuidvleugel stalgang oost",10,43,-38.2,h=2.7)
+for i,x in enumerate([-40,-35,-30,-25,-20,-15,15,20,25,30,35,40],1):
+    divider_y(f"Zuid stalbox dwarswand {i}",x,-44.8,-38.3,h=2.15)
+# Zuidelijke dienst-/verblijfsvertrekken volgens de afzonderlijk ingetekende
+# kleine kamers in de plattegrond; wanden lopen tot de volle binnenhoogte.
+for i,(x0,x1) in enumerate([(-9,-4),(-4,1),(1,6),(6,11)],1):
+    divider_y(f"Zuid dienstvertrek scheidingswand {i}",x0,-45.0,-32.0,h=3.0)
+    divider_x(f"Zuid dienstvertrek achterwand {i}",x0,x1,-32.0,h=3.0)
+divider_x("Zuid dienstvertrekken lange binnenwand",-9,11,-35.0,h=3.0)
+# Westvleugel: stalboxen in de lengterichting langs beide gevelzijden.
+divider_y("Westvleugel stalgang",-38.2,-28.5,28.5,h=2.7)
+for i,y in enumerate([-26,-21,-16,-11,-6,-1,5,11,17,23,28],1):
+    divider_x(f"West stalbox dwarswand {i}",-44.8,-38.3,y,h=2.15)
+# Oostvleugel: twee stalstroken met een centrale scheidingswand.
+divider_y("Oostvleugel stalgang",38.2,-28.5,28.5,h=2.7)
+for i,y in enumerate([-27,-22,-17,-12,-7,-2,4,10,16,22,27],1):
+    divider_x(f"Oost stalbox dwarswand {i}",38.3,44.8,y,h=2.15)
+# Hoekstallen en scheidingswanden in de afgeschuinde hoekzones.
+for sx in (-1,1):
+    for sy in (-1,1):
+        cx,cy=sx*38.0,sy*38.0
+        divider_x(f"Hoekstal dwarswand {sx}_{sy}",sx*34.0,sx*43.0,cy,h=2.2)
+        divider_y(f"Hoekstal langswand {sx}_{sy}",cx,sy*34.0,sy*43.0,h=2.2)
+
 OUT.parent.mkdir(parents=True,exist_ok=True)
 scene.export(OUT)
 info={
