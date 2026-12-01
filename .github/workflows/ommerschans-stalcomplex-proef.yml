@@ -1,0 +1,93 @@
+name: Ommerschans stalcomplex proefinspectie
+
+on:
+  push:
+    branches:
+      - feature/ommerschans-stalcomplex-proef
+    paths:
+      - '.github/workflows/ommerschans-stalcomplex-proef.yml'
+      - 'historische-bronnen/ommerschans/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout proefbranch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/ommerschans-stalcomplex-proef
+
+      - name: Install inspectietools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install trimesh numpy pillow pymupdf
+
+      - name: Controleer bronbestanden en maak tekeningsuitsneden
+        run: |
+          mkdir -p proefinspectie/tekening
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          import fitz
+          import trimesh
+
+          root = Path("historische-bronnen/ommerschans")
+          pdf = root / "Hoofdgebouw-Ommerschans.pdf"
+          glb = root / "ommerschans_stalcomplex_vormstudie.glb"
+          assert pdf.is_file(), f"Ontbrekende bouwtekening: {pdf}"
+          assert glb.is_file(), f"Ontbrekend bestaand GLB: {glb}"
+
+          doc = fitz.open(pdf)
+          page_info = []
+          for i, page in enumerate(doc):
+              pix = page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
+              out = Path("proefinspectie/tekening") / f"bouwtekening-pagina-{i+1}.png"
+              pix.save(out)
+              page_info.append({
+                  "pagina": i + 1,
+                  "breedte_pt": page.rect.width,
+                  "hoogte_pt": page.rect.height,
+                  "tekst": page.get_text()[:12000]
+              })
+
+          scene = trimesh.load(glb, force="scene")
+          geometries = []
+          for name, geom in scene.geometry.items():
+              bounds = geom.bounds.tolist() if len(geom.vertices) else None
+              geometries.append({
+                  "naam": name,
+                  "type": type(geom).__name__,
+                  "vertices": int(len(geom.vertices)),
+                  "faces": int(len(geom.faces)),
+                  "bounds": bounds
+              })
+
+          report = {
+              "pdf": str(pdf),
+              "pdf_pagina_count": len(doc),
+              "glb": str(glb),
+              "glb_bytes": glb.stat().st_size,
+              "scene_bounds": scene.bounds.tolist(),
+              "geometry_count": len(geometries),
+              "geometries": geometries,
+              "tekening_paginas": page_info
+          }
+          Path("proefinspectie/broninspectie.json").write_text(
+              json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+          )
+          print(f"PDF-pagina's: {len(doc)}")
+          print(f"GLB-geometrieën: {len(geometries)}")
+          print(f"GLB-bounds: {scene.bounds.tolist()}")
+          PY
+
+      - name: Bewaar broninspectie als artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ommerschans-stalcomplex-broninspectie
+          path: proefinspectie/
+          if-no-files-found: error
+          retention-days: 14
