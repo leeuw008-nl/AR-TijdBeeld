@@ -144,3 +144,5 @@ jobs:
 # Rebuild with stall partitions on both sides of the central aisle.
 
 # Rebuild after adding the four-wing interior stall divisions.
+
+# Rebuild after closing side facade joints against the diagonal corner walls.
