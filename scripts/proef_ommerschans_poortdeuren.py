@@ -15,8 +15,13 @@ mesh=door_obj.data
 bm=None
 import bmesh
 bm=bmesh.new(); bm.from_mesh(mesh)
-faces=[f for f in bm.faces if f.index in remove_ids]
-if len(faces)!=80: raise RuntimeError("Expected 80 main-gate polygons, found %d"%len(faces))
+# Remove only the lower door-leaf polygons. Keep every selected polygon
+# whose center is in the arched timber above the springline (z ~= 1.985 m).
+selected=[f for f in bm.faces if f.index in remove_ids]
+if len(selected)!=80: raise RuntimeError("Expected 80 inspected main-gate polygons, found %d"%len(selected))
+faces=[f for f in selected if f.calc_center_median().z < 1.985]
+if not faces: raise RuntimeError("No lower main-gate door polygons selected")
+print("MAIN_GATE_POLYGONS",len(selected),"LOWER_REMOVED",len(faces),"ARCH_TIMBER_RETAINED",len(selected)-len(faces),flush=True)
 bmesh.ops.delete(bm,geom=faces,context="FACES")
 bm.to_mesh(mesh); bm.free(); mesh.update()
 # Match the existing green-painted timber material.
