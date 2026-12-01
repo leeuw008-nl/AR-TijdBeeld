@@ -45,21 +45,26 @@ sun_data=bpy.data.lights.new("Inspection sun","SUN")
 sun=bpy.data.objects.new("Inspection sun",sun_data); scene.collection.objects.link(sun)
 sun.rotation_euler=(math.radians(25),math.radians(-18),math.radians(-25)); sun_data.energy=2
 
-views={
- "hoek_noordwest":((-39.5,39.5,1.65),(-47.5,47.5,1.65)),
- "hoek_noordoost":((39.5,39.5,1.65),(47.5,47.5,1.65)),
- "hoek_zuidoost":((39.5,-39.5,1.65),(47.5,-47.5,1.65)),
- "hoek_zuidwest":((-39.5,-39.5,1.65),(-47.5,-47.5,1.65)),
-}
+# Fit each corner camera to the measured model bounds. The source GLB is
+# inspected only; no mesh geometry or source asset is modified.
 name=os.environ.get("INSPECT_VIEW","")
-if name not in views:
-    raise RuntimeError("INSPECT_VIEW must be one of: "+", ".join(views))
-loc,target=views[name]
+directions={
+ "hoek_noordwest":(-1,1,0.72),
+ "hoek_noordoost":(1,1,0.72),
+ "hoek_zuidoost":(1,-1,0.72),
+ "hoek_zuidwest":(-1,-1,0.72),
+}
+if name not in directions:
+    raise RuntimeError("INSPECT_VIEW must be one of: "+", ".join(directions))
+center=(mins+maxs)*0.5
+half_diagonal=((maxs-mins).length)*0.5
+direction=Vector(directions[name]).normalized()
 data=bpy.data.cameras.new(name); camera=bpy.data.objects.new(name,data)
 scene.collection.objects.link(camera)
-camera.location=loc
-camera.rotation_euler=(Vector(target)-Vector(loc)).to_track_quat("-Z","Y").to_euler()
-data.lens=42
+camera.location=center+direction*max(half_diagonal*4.0,100.0)
+camera.rotation_euler=(center-Vector(camera.location)).to_track_quat("-Z","Y").to_euler()
+data.type="ORTHO"
+data.ortho_scale=max(half_diagonal*2.9,100.0)
 scene.camera=camera
 scene.render.filepath=os.path.join(OUT,name+".png")
 bpy.ops.render.render(write_still=True)
