@@ -51,6 +51,15 @@ scene.view_settings.view_transform="Standard"; scene.view_settings.look="Medium 
 world=scene.world or bpy.data.worlds.new("Poort proef wereld"); scene.world=world; world.use_nodes=True
 world.node_tree.nodes["Background"].inputs["Color"].default_value=(0.48,0.52,0.60,1)
 world.node_tree.nodes["Background"].inputs["Strength"].default_value=.8
+# Light the inside of the passage and the curved arch soffit above the doors.
+inside_data=bpy.data.lights.new("Poort doorgang invullicht","AREA")
+inside=bpy.data.objects.new("Poort doorgang invullicht",inside_data)
+scene.collection.objects.link(inside)
+inside.location=(-4.18,53.0,3.0)
+inside_data.energy=4200
+inside_data.shape="DISK"
+inside_data.size=5.0
+inside.rotation_euler=(Vector((-4.18,54.4,2.55))-inside.location).to_track_quat("-Z","Y").to_euler()
 ld=bpy.data.lights.new("Poort proef licht","AREA"); lo=bpy.data.objects.new("Poort proef licht",ld); scene.collection.objects.link(lo)
 lo.location=(-3.7,66,8); ld.energy=1800; ld.shape="DISK"; ld.size=12
 cd=bpy.data.cameras.new("Poort proef camera"); co=bpy.data.objects.new("Poort proef camera",cd); scene.collection.objects.link(co); scene.camera=co
