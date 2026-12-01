@@ -134,3 +134,5 @@ jobs:
             output/proof/reconstructie_info.json
           if-no-files-found: error
           retention-days: 30
+
+# Rebuild proof after correcting the entrance arch crown.
