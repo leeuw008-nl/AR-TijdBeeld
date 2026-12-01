@@ -102,27 +102,62 @@ for j in range(13):
     block.visual=trimesh.visual.TextureVisuals(material=stone)
     scene.add_geometry(block,geom_name=f"Poortboog sluitsteen {j+1}",node_name=f"Poortboog sluitsteen {j+1}")
 
-# Stable blocks visible inside the courtyard on the 1895 plan.
-# The two long parallel stable ranges are modelled as masonry partitions with
-# stall divisions; the small central service/water structures are separate.
-def stable_range(prefix,x,y0,y1,width=8.5,stall_count=18):
-    box(prefix+" buitenwand links",(x-width/2,(y0+y1)/2,1.55),(.32,y1-y0,3.1))
-    box(prefix+" buitenwand rechts",(x+width/2,(y0+y1)/2,1.55),(.32,y1-y0,3.1))
-    box(prefix+" kopwand noord",(x,y1,1.55),(width,.32,3.1))
-    box(prefix+" kopwand zuid",(x,y0,1.55),(width,.32,3.1))
-    for k in range(1,stall_count):
-        yy=y0+(y1-y0)*k/stall_count
-        box(prefix+f" stalwand {k}",(x,(yy+y0+(y1-y0)/stall_count)/2,1.2),(width,.16,2.4))
-        # Short partitions form individual stalls, alternating sides.
-        side=-1 if k%2 else 1
-        box(prefix+f" standwand {k}",(x+side*width*.23,yy,1.0),(width*.46,.14,2.0))
+# Courtyard structures traced from the 1895 floor plan.
+# Scale is calibrated to the known 92 m outer model dimension and the
+# 1,160 px plan width (about 0.0793 m/px). Plan centre is (610,600).
+# The two blocks are intentionally asymmetric: the west block is short and
+# narrow; the east block is substantially longer and wider.
+PLAN_SCALE=92.0/1160.0
+def px_to_x(px): return (px-610.0)*PLAN_SCALE
+def px_to_y(py): return (600.0-py)*PLAN_SCALE
 
-stable_range("Binnenplaats stalblok west", -19, -25, 25, 7.0, 16)
-stable_range("Binnenplaats stalblok oost", 19, -25, 25, 8.5, 18)
-# Small service/water structures in the centre of the plan.
-box("Middenplaats gebouwtje",(0,0,1.4),(4.5,5.0,2.8))
-box("Middenplaats lage bak",(0,-7,.45),(5.5,2.0,.9),wood)
-box("Middenplaats lage bak 2",(0,7,.45),(5.5,2.0,.9),wood)
+def courtyard_block(prefix, x0_px, x1_px, y0_px, y1_px,
+                    centre_wall=True, partitions=(), wall_h=3.1):
+    x0,x1=px_to_x(x0_px),px_to_x(x1_px)
+    y0,y1=px_to_y(y1_px),px_to_y(y0_px)
+    xc=(x0+x1)/2
+    half=(x1-x0)/2
+    ym=(y0+y1)/2
+    # Four perimeter walls, with actual plan-derived footprint.
+    box(prefix+" buitenwand west",(x0,ym,wall_h/2),(.28,y1-y0,wall_h))
+    box(prefix+" buitenwand oost",(x1,ym,wall_h/2),(.28,y1-y0,wall_h))
+    box(prefix+" kopwand noord",(xc,y1,wall_h/2),(x1-x0,.28,wall_h))
+    box(prefix+" kopwand zuid",(xc,y0,wall_h/2),(x1-x0,.28,wall_h))
+    if centre_wall:
+        box(prefix+" middenwand",(xc,ym,wall_h/2),(.20,y1-y0-.3,wall_h))
+    # Partition positions are measured along the long axis in plan pixels.
+    # Each divider runs from the centre partition to the outside wall,
+    # alternating sides as in the original stall layout.
+    for i,(py,side) in enumerate(partitions,1):
+        yy=px_to_y(py)
+        xx=(x0+xc)/2 if side=="west" else (xc+x1)/2
+        box(prefix+f" stand-/stalafscheiding {i}",
+            (xx,yy,1.15),(half-.18,.14,2.3))
+    return (x0,x1,y0,y1)
+
+# West/left courtyard block: plan outline approx. x=243..310, y=322..730 px.
+# It has a compact footprint and several internal transverse room divisions.
+west_bounds=courtyard_block(
+    "Binnenplaats stalblok west",243,310,322,730,
+    centre_wall=False,
+    partitions=[(456,"west"),(580,"west")]
+)
+# East/right courtyard block: plan outline approx. x=852..966, y=251..951 px.
+# Its long double-sided stable arrangement has a central longitudinal spine
+# and alternating stall partitions on both sides.
+east_parts=[]
+for py in [270,292,315,338,361,384,407,430,453,476,499,522,545,568,
+           591,614,637,660,683,706,729,752,775,798,821,844,867,890,913,936]:
+    side="west" if len(east_parts)%2==0 else "east"
+    east_parts.append((py,side))
+east_bounds=courtyard_block(
+    "Binnenplaats stalblok oost",852,966,251,951,
+    centre_wall=True,partitions=east_parts
+)
+# Central water/service elements retained as distinct low structures, placed
+# near the central service zone indicated on the plan (not as extra stable blocks).
+box("Middenplaats water-/servicebak",(px_to_x(690),px_to_y(570),.35),(2.6,1.0,.7),wood)
+box("Middenplaats klein service-element",(px_to_x(690),px_to_y(540),.7),(2.0,1.2,1.4))
 
 OUT.parent.mkdir(parents=True,exist_ok=True)
 scene.export(OUT)
