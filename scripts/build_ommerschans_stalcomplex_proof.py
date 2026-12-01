@@ -81,8 +81,8 @@ north=[(-37,2,1,3.55,"window"),(-27,2,1,3.55,"window"),(-15,2,0,2.35,"door"),
 wall_x("North historic facade",46,-39,39,north)
 west=[(-24,2,1,3.55,"window"),(-12,2,0,2.35,"door"),(1,2,1,3.55,"window"),(16,2,1,3.55,"window"),(26,2,0,2.35,"door")]
 east=[(-25,2,1,3.55,"window"),(-13,2,1,3.55,"window"),(0,2,0,2.35,"door"),(13,2,1,3.55,"window"),(25,2,1,3.55,"window")]
-wall_y("West historic facade",-46,-31,31,west)
-wall_y("East historic facade",46,-31,31,east)
+wall_y("West historic facade",-46,-39,39,west)
+wall_y("East historic facade",46,-39,39,east)
 
 # Gate piers and a masonry arch ring above the wide opening.
 box("Hoofdpoort linker penant",(-3.05,-46,1.72),(.75,.7,3.44))
