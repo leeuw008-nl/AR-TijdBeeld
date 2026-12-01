@@ -36,23 +36,6 @@ def make_leaf(name,hinge_x,side):
     leaf.data.materials.append(mat)
     leaf.parent=pivot
     leaf.location=(side*width/2,0,(top-bottom)/2)
-    # Thin dark plank grooves on the outer face, as individual narrow strips.
-    groove_mat=bpy.data.materials.new(name+"_naden"); groove_mat.diffuse_color=(0.012,0.045,0.028,1)
-    for i in range(1,9):
-        xlocal=side*(width/2-width*i/9)
-        bpy.ops.mesh.primitive_cube_add(size=1, location=(0,0,0))
-        strip=bpy.context.object; strip.name=name+"_planknaad_%02d"%i
-        strip.dimensions=(0.012,0.009,top-bottom-0.025); bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
-        strip.data.materials.append(groove_mat); strip.parent=pivot
-        strip.location=(xlocal,thick/2+0.006,(top-bottom)/2)
-    # Hinge-side post detail
-    hinge_mat=bpy.data.materials.new(name+"_beslag"); hinge_mat.diffuse_color=(0.12,0.13,0.12,1)
-    for z in (0.25,1.72):
-        bpy.ops.mesh.primitive_cube_add(size=1, location=(0,0,0))
-        strap=bpy.context.object; strap.name=name+"_hengsel"
-        strap.dimensions=(0.10,0.018,0.035); bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
-        strap.data.materials.append(hinge_mat); strap.parent=pivot
-        strap.location=(0,thick/2+0.012,z)
     pivot.rotation_euler[2]=0
     pivot.keyframe_insert(data_path="rotation_euler",frame=1)
     pivot.rotation_euler[2]=math.radians(82*side)
