@@ -89,8 +89,12 @@ box("Hoofdpoort linker penant",(-3.05,-46,1.72),(.75,.7,3.44))
 box("Hoofdpoort rechter penant",(3.05,-46,1.72),(.75,.7,3.44))
 for j in range(13):
     import math
+    # The arch spring line is 1.8 m; the semicircle rises 2.6 m.
+    # Its crown therefore meets, but does not exceed, the 4.4 m facade wall top.
     a=math.pi*j/12
-    x=2.6*math.cos(a); z=3.0+2.6*math.sin(a)
+    radius=2.6
+    x=radius*math.cos(a)
+    z=1.8+radius*math.sin(a)
     block=trimesh.creation.box(extents=(.48,.72,.48))
     block.apply_translation((x,-46,z))
     block.visual=trimesh.visual.TextureVisuals(material=stone)
@@ -125,8 +129,8 @@ info={
  "source_glb":str(SRC.relative_to(ROOT)),
  "source_preserved":True,
  "output":str(OUT.relative_to(ROOT)),
- "changes":["vier buitengevels opnieuw opgebouwd met onregelmatige openingen","hoge meerdelige ramen en afzonderlijke deuropeningen","brede hoofdpoort met gemodelleerde boog","twee binnenplaats-stalblokken met stalverdelingen","centrale kleine voorzieningen"],
- "limitations":["openingposities en binnenplaatsblokken zijn eerste interpretatie van de historische plattegrond en gevelillustratie","maatlijnen moeten nog exact worden ingemeten","veranda en dakdetails worden in een volgende geometrische iteratie uitgewerkt"]
+ "changes":["vier buitengevels opnieuw opgebouwd met onregelmatige openingen","hoge meerdelige ramen en afzonderlijke deuropeningen","brede hoofdpoort met gemodelleerde boog waarvan de kruin exact op 4,4 m aansluit op de gevel","twee binnenplaats-stalblokken met stalverdelingen","centrale kleine voorzieningen"],
+ "limitations":["openingposities en binnenplaatsblokken zijn eerste interpretatie van de historische plattegrond en gevelillustratie","maatlijnen moeten nog exact worden ingemeten","veranda en dakdetails worden in een volgende geometrische iteratie uitgewerkt","boogkroon begrensd op de bovenzijde van de gevel (4,4 m)"]
 }
 META.write_text(json.dumps(info,indent=2,ensure_ascii=False),encoding="utf-8")
 print("PROOF_GLB",OUT,OUT.stat().st_size)
