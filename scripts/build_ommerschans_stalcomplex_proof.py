@@ -148,8 +148,12 @@ west_bounds=courtyard_block(
 east_parts=[]
 for py in [270,292,315,338,361,384,407,430,453,476,499,522,545,568,
            591,614,637,660,683,706,729,752,775,798,821,844,867,890,913,936]:
-    side="west" if len(east_parts)%2==0 else "east"
-    east_parts.append((py,side))
+    # The historic plan shows stalls on both sides of the central aisle.
+    # Their partition lines are slightly staggered rather than alternating
+    # one side at a time.
+    east_parts.append((py,"west"))
+    if py+11 < 951:
+        east_parts.append((py+11,"east"))
 east_bounds=courtyard_block(
     "Binnenplaats stalblok oost",852,966,251,951,
     centre_wall=True,partitions=east_parts
