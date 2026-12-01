@@ -74,11 +74,11 @@ south=[(-34,2.1,1.0,3.55,"window"),(-23,2.0,0,2.35,"door"),
        (25.5,2.0,1.0,3.55,"window"),(37.0,2.0,0,2.35,"door")]
 # Main gateway opening is wide and high; arched crown represented by stepped voussoir blocks.
 south.append((0,5.2,0,3.25,"gate"))
-wall_x("South historic facade",-46,-46,46,south)
+wall_x("South historic facade",-46,-39,39,south)
 # North facade: staggered openings rather than a repeated grid.
 north=[(-37,2,1,3.55,"window"),(-27,2,1,3.55,"window"),(-15,2,0,2.35,"door"),
        (-5,2,1,3.55,"window"),(7,2,1,3.55,"window"),(19,2,0,2.35,"door"),(33,2,1,3.55,"window")]
-wall_x("North historic facade",46,-46,46,north)
+wall_x("North historic facade",46,-39,39,north)
 west=[(-24,2,1,3.55,"window"),(-12,2,0,2.35,"door"),(1,2,1,3.55,"window"),(16,2,1,3.55,"window"),(26,2,0,2.35,"door")]
 east=[(-25,2,1,3.55,"window"),(-13,2,1,3.55,"window"),(0,2,0,2.35,"door"),(13,2,1,3.55,"window"),(25,2,1,3.55,"window")]
 wall_y("West historic facade",-46,-31,31,west)
@@ -198,12 +198,40 @@ for i,y in enumerate([-26,-21,-16,-11,-6,-1,5,11,17,23,28],1):
 divider_y("Oostvleugel stalgang",38.2,-28.5,28.5,h=2.7)
 for i,y in enumerate([-27,-22,-17,-12,-7,-2,4,10,16,22,27],1):
     divider_x(f"Oost stalbox dwarswand {i}",38.3,44.8,y,h=2.15)
-# Hoekstallen en scheidingswanden in de afgeschuinde hoekzones.
+
+# Afgeschuinde buitenhoeken en diagonale binnenhoekaansluitingen.
+# De vier buitengevels eindigen vóór de hoek; de hoekgevels lopen diagonaal
+# tussen de geveluiteinden. Aan de binnenplaatszijde blijft een deurbrede
+# doorgang vrij.
+def segment_wall(name, p0, p1, z0=0.0, z1=4.4, thickness=.55, mat=stone):
+    p0=np.asarray(p0,dtype=float); p1=np.asarray(p1,dtype=float)
+    d=p1-p0
+    length=float(np.linalg.norm(d))
+    angle=float(np.arctan2(d[1],d[0]))
+    m=trimesh.creation.box(extents=(length,thickness,z1-z0))
+    m.apply_transform(trimesh.transformations.rotation_matrix(angle,[0,0,1]))
+    m.apply_translation(((p0[0]+p1[0])/2,(p0[1]+p1[1])/2,(z0+z1)/2))
+    m.visual=trimesh.visual.TextureVisuals(material=mat)
+    scene.add_geometry(m,geom_name=name,node_name=name)
+
+# Buitencontour met diagonaal afgesneden hoeken, zoals op de 1895-tekening.
 for sx in (-1,1):
     for sy in (-1,1):
-        cx,cy=sx*38.0,sy*38.0
-        divider_x(f"Hoekstal dwarswand {sx}_{sy}",sx*34.0,sx*43.0,cy,h=2.2)
-        divider_y(f"Hoekstal langswand {sx}_{sy}",cx,sy*34.0,sy*43.0,h=2.2)
+        segment_wall(f"Buitenhoek diagonaal {sx}_{sy}",
+                     (sx*39,sy*46),(sx*46,sy*39),thickness=.55)
+
+# Diagonale wanden aan de binnenplaatszijde; per hoek blijft 1,4 m vrij.
+for sx in (-1,1):
+    for sy in (-1,1):
+        a=np.array([sx*31.0,sy*39.0],dtype=float)
+        b=np.array([sx*39.0,sy*31.0],dtype=float)
+        d=b-a; L=float(np.linalg.norm(d)); u=d/L
+        mid=(a+b)/2
+        p0=mid-u*.7
+        p1=mid+u*.7
+        segment_wall(f"Binnenhoek diagonaal {sx}_{sy} links",a,p0,z1=3.1,thickness=.28)
+        segment_wall(f"Binnenhoek diagonaal {sx}_{sy} rechts",p1,b,z1=3.1,thickness=.28)
+
 
 OUT.parent.mkdir(parents=True,exist_ok=True)
 scene.export(OUT)
@@ -212,8 +240,8 @@ info={
  "source_glb":str(SRC.relative_to(ROOT)),
  "source_preserved":True,
  "output":str(OUT.relative_to(ROOT)),
- "changes":["vier buitengevels opnieuw opgebouwd met onregelmatige openingen","hoge meerdelige ramen en afzonderlijke deuropeningen","brede hoofdpoort met gemodelleerde boog waarvan de kruin exact op 4,4 m aansluit op de gevel","twee binnenplaats-stalblokken met stalverdelingen","centrale kleine voorzieningen"],
- "limitations":["openingposities en binnenplaatsblokken zijn eerste interpretatie van de historische plattegrond en gevelillustratie","maatlijnen moeten nog exact worden ingemeten","veranda en dakdetails worden in een volgende geometrische iteratie uitgewerkt","boogkroon begrensd op de bovenzijde van de gevel (4,4 m)"]
+ "changes":["vier buitengevels opnieuw opgebouwd met onregelmatige openingen","hoge meerdelige ramen en afzonderlijke deuropeningen","brede hoofdpoort met gemodelleerde boog waarvan de kruin exact op 4,4 m aansluit op de gevel","twee binnenplaats-stalblokken met stalverdelingen","vier diagonaal afgeschuinde buitenhoeken","vier diagonale binnenhoekaansluitingen met een vrije doorgang van 1,4 m","centrale kleine voorzieningen"],
+ "limitations":["openingposities en binnenplaatsblokken zijn eerste interpretatie van de historische plattegrond en gevelillustratie","hoekmaten zijn een geometrische proef; exacte maatvoering en deurbreedte moeten nog aan de tekening worden getoetst","maatlijnen moeten nog exact worden ingemeten","veranda en dakdetails worden in een volgende geometrische iteratie uitgewerkt","boogkroon begrensd op de bovenzijde van de gevel (4,4 m)"]
 }
 META.write_text(json.dumps(info,indent=2,ensure_ascii=False),encoding="utf-8")
 print("PROOF_GLB",OUT,OUT.stat().st_size)
