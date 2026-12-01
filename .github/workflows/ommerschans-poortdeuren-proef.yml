@@ -22,8 +22,8 @@ jobs:
       - name: Install Blender and dependencies
         run: |
           set -euxo pipefail
-          sudo apt-get update
-          sudo apt-get install -y blender python3-pip libegl1 libgl1 libx11-6 libxrender1 libxi6 libxfixes3 libsm6 libxext6
+          sudo apt-get -o Acquire::Retries=5 -o Acquire::http::Timeout=60 update
+          sudo apt-get -o Acquire::Retries=5 -o Acquire::http::Timeout=60 install -y --fix-missing blender python3-pip libegl1 libgl1 libx11-6 libxrender1 libxi6 libxfixes3 libsm6 libxext6
           python3 -m pip install --break-system-packages --target /tmp/blender-site-packages numpy
       - name: Render closed and outward-open gate proof
         run: |
