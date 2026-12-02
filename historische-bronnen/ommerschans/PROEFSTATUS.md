@@ -451,3 +451,17 @@ De eerdere statusnotitie waarin 2,75 m werd vermeld, is hiermee expliciet gecorr
 De pixelcontouren uit `privaat_mestbak_geometrie.json` zijn als overlay op `privaat-close.png` gecontroleerd. De buitencontour van het privaat, de twee scheidingswanden en de drie toiletpotcentra vallen op de bedoelde getekende onderdelen. Ook de mestbakcontour volgt de twee afzonderlijke tegenover elkaar liggende U-vormige wanddelen. De centrale ruimte ertussen blijft open; de contour is dus niet die van één gesloten rechthoek.
 
 Deze controle bevestigt alleen de registratie binnen de detailuitsnede. De pixelcoördinaten zijn nog niet omgezet naar meters in het globale assenstelsel van het complex. Daarvoor moet de uitsnede via herkenbare vaste punten teruggeplaatst worden op de originele volledige scan en moet de globale schaal afzonderlijk worden gevalideerd. Er wordt nog geen GLB gegenereerd of gewijzigd.
+
+
+## Aanvullende doorsnede privaatgebouwtje — hoogtematen — 2 december 2026
+
+De gebruiker heeft een aanvullende doorsnedetekening van het privaatgebouwtje aangeleverd. De blauwe maatgetallen zijn in centimeters. Hieruit zijn de volgende verticale maten overgenomen:
+- **2,00 m** bij de lage zijde van het hellende dak.
+- **2,46 m** bij de hoge zijde van het hellende dak.
+- Hoogteverschil tussen beide dakzijden: **0,46 m**.
+- **1,86 m** voor de rechter constructie/het deurvlak.
+- **0,56 m** voor het lage binnenmuurtje.
+
+Verder zijn de horizontale maten **0,87 m** en **0,76 m** afleesbaar. De deurpaneelverdeling toont van boven naar beneden segmentmaten **0,22 / 0,11 / 0,50 / 0,11 / 0,69 / 0,11 m**. De precieze geometrische koppeling van de twee horizontale maten aan de dakoverspanning is nog niet vastgesteld. Daarom is de schuine daklengte nog niet berekend of vastgelegd.
+
+De eerdere status dat dakvorm en dakhoogte onbekend waren, is hiermee gedeeltelijk achterhaald: de doorsnede toont een enkel hellend dak en geeft beide verticale dakhoogten. Materiaal, wanddiktes en exacte daklengte blijven onbevestigd. Het bron-GLB en de app-assets zijn niet gewijzigd; er is nog geen nieuw GLB gegenereerd.
