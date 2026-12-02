@@ -360,3 +360,10 @@ De vergroting van de scan tussen x=900 en x=1950 laat zien dat de gestreepte hor
 Daarmee vervallen de eerder berekende afstand van circa 1345 px en de afgeleide schaal van circa 28,1 px/m. Er is op dit moment geen betrouwbare horizontale pixelafstand voor 47,80 m vastgesteld. De afwijking ten opzichte van de verticale kandidaat 32,52 px/m kan dus nog niet als echte schaalafwijking worden geïnterpreteerd; eerst moeten de maatketens en hun eigen eindmarkeringen ondubbelzinnig worden gescheiden.
 
 Geen GLB gegenereerd. Bron-GLB en app-assets blijven ongewijzigd.
+
+
+### Aanvullende controle maatketen 47,80 m — 2 december 2026
+- De centrale verticale hulplijn bij de gevel ter hoogte van de lokale maat 6,75 m kruist de horizontale stippellijn waarop 47,80 m staat; die kruising is geen zichtbaar eindmarkering van 47,80 m.
+- De maat 3,34 m heeft in het oostelijker deel twee afzonderlijke ster-/kruismarkeringen als begrenzing. Deze markeringen mogen niet zonder bewijs als eindpunten van 47,80 m worden overgenomen.
+- De horizontale maatketen blijft daarom topologisch onopgelost: de exacte eindmarkeringen van 47,80 m zijn met deze uitsnede nog niet betrouwbaar aanwijsbaar. Er wordt geen pixelafstand of schaalfactor afgeleid.
+- Vervolg: de maatlijn verder naar links en rechts volgen op de volledige scan en de ster-/kruismarkeringen koppelen aan hun eigen verlenglijnen. Tot die tijd geen maatvaste geometrie of GLB bouwen.
