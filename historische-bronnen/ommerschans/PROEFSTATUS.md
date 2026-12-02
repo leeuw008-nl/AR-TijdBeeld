@@ -288,3 +288,20 @@ De maatlijn is de buitenste, gestreepte verticale maatlijn links van de westelij
 Dit is nu de juiste maatlijn om verder te onderzoeken, maar de exacte lijnmiddelpuntcoördinaten van beide stermarkeringen zijn nog niet vastgesteld. Daarom wordt nog geen nieuwe pixelafstand of px/m-schaal berekend. De horizontale kandidaatmetingen blijven eveneens voorlopig. Er is nog geen bewezen gemeenschappelijke schaalfactor en er wordt geen GLB gegenereerd. Het oorspronkelijke GLB en de app-assets blijven ongewijzigd.
 
 Vervolg: op de originele scan de middelpunten van de bovenste en onderste stermarkering op deze buitenste maatlijn nauwkeurig bepalen, daarna de verticale afstand delen door 90,66 m en vergelijken met onafhankelijk vastgestelde horizontale maattrajecten.
+
+
+## Hertracering westelijke buitenmaat 90,66 m – voorlopige pixelmiddens – 2 december 2026
+
+De westelijke maatlijn is opnieuw bekeken op de originele pagina-1-scan (3660 × 6002 px), met afzonderlijke vergrotingen van de boven- en onderaansluiting. De maatlijn is nu te volgen als de buitenste verticale maatketen links van de westelijke gevel, met de ster-/kruismarkeringen bij de overgangen naar de schuine hoekdelen als uiterste referenties.
+
+Voorlopige middelpunten in de coördinaten van de originele scan:
+- bovenste markering: circa **(245, 2302) px**;
+- onderste markering: circa **(250, 5250) px**.
+
+De rechte afstand tussen deze benaderde middelpunten is circa **2948 px**. Gedeeld door de opgegeven maat 90,66 m geeft dit **32,52 px/m**. Dit is een nieuwe, beter aan de buitenste maatmarkeringen gekoppelde kandidaat en vervangt de eerdere foutieve verticale meting van 2795 px / 30,83 px/m.
+
+De uitkomst is nog voorlopig: de stermarkeringen zijn handgetekend en de exacte lijnmiddens kunnen enkele pixels verschuiven. Bovendien zijn de twee horizontale trajecten van 47,80 m en 47,95 m nog niet met dezelfde zekerheid aan hun eindmarkeringen gekoppeld. De voorlopige horizontale waarden 31,59 en 30,57 px/m wijken respectievelijk circa 2,9% en 6,4% af van 32,52 px/m. Dit is te veel om nu zonder nadere controle één uniforme schaal als bewezen te verklaren.
+
+Er is dus nog geen definitieve gemeenschappelijke schaalfactor. Geen GLB gegenereerd; het oorspronkelijke GLB en de app-assets blijven ongewijzigd.
+
+Vervolg: controleer de horizontale zuidmaattrajecten opnieuw op hun werkelijke eindmarkeringen, en bepaal daarna of een uniforme schaal rond 32,5 px/m door onafhankelijke maten wordt ondersteund.
