@@ -4,7 +4,7 @@
     "pagina": 1,
     "afbeelding": "originele ingesloten scan",
     "gecontroleerde_detailuitsnede": "privaat-close.png",
-    "status": "plattegrondvorm en opgegeven hoofdmaten visueel gecontroleerd"
+    "status": "plattegrondvorm en hoofdmaten opnieuw gecontroleerd op originele detailuitsnede; dieptemaat privaat gecorrigeerd naar 1.75 m"
   },
   "eenheid": "meter",
   "assenstelsel": {
@@ -15,21 +15,22 @@
     "id": "privaat_3_cabines",
     "buitenmaat": {
       "x": 3.65,
-      "y": 2.75
+      "y": 1.75
     },
     "compartimenten": 3,
     "tussenwanden": 2,
     "toiletpotten": 3,
     "maat_0_88_m": {
       "waarde": 0.88,
-      "betekenis": "afstand tussen achterliggende referentielijn en achterzijde van cabineblok",
+      "betekenis": "afstand tussen bovenliggende referentielijn en achterzijde/bovenzijde van het cabineblok; niet bij de dieptemaat optellen",
       "onderdeel_van_buitenmaat": false
     },
     "geometrie": {
       "buitencontour": "rechthoekig volgens plattegrond",
       "tussenwanden": "positie en dikte rechtstreeks traceren uit de scan; niet gelijkmatig verdelen zonder pixelmeting",
       "toiletpotten": "drie afzonderlijke cirkelvormige symbolen; exacte posities rechtstreeks traceren uit de scan",
-      "afvoer": "schematisch leiding-/aansluitsymbool aanwezig; technische uitvoering niet volledig bekend"
+      "afvoer": "schematisch leiding-/aansluitsymbool aanwezig; technische uitvoering niet volledig bekend",
+      "dieptemaat_correctie": "De maattekst op de originele detailuitsnede leest 1,75 m; eerdere vastlegging als 2,75 m was onjuist."
     },
     "onbekend": [
       "wandhoogte",
@@ -139,7 +140,7 @@
           293
         ]
       ],
-      "opmerkingen": "De maatlijnen en referentielijnen zijn apart van de buitencontour gehouden. Pixelposities zijn indicatief; wanddikte en exacte posities moeten op de originele scan worden verfijnd."
+      "opmerkingen": "De buitenmaat is 3,65 x 1,75 m. De maattekst 1,75 is op de detailuitsnede afleesbaar; 0,88 m is een afzonderlijke afstand tot de achterliggende referentielijn. Pixelposities zijn indicatief; wanddikte en exacte posities moeten op de originele scan worden verfijnd."
     },
     "mestbak": {
       "wandcontouren_px": [
@@ -216,5 +217,13 @@
         ]
       }
     }
-  }
+  },
+  "correcties": [
+    {
+      "datum": "2026-12-02",
+      "onderwerp": "dieptemaat privaat",
+      "correctie": "1.75 m, niet 2.75 m",
+      "reden": "herlezing van maattekst op originele detailuitsnede"
+    }
+  ]
 }
