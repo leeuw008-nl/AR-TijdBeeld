@@ -349,3 +349,14 @@ De eerdere lokalisatie van de centrale eindmarkering op **x≈1540 px** is bij h
 De westelijke markering van 47,80 m is in de uitsnede rond **(420, 5420) px** te zien. De ruwe afstand tussen deze twee markeringen is daarmee circa **1345 px**, wat voor 47,80 m ongeveer **28,1 px/m** oplevert. Dit wijkt circa 13,5% af van de voorlopige verticale kandidaat van 32,52 px/m. De pixelcoördinaten zijn benaderingen van handgetekende markeringen; deze uitkomst is dus een signaal dat de schaal/maatinterpretatie opnieuw moet worden onderzocht, geen definitieve schaalmeting.
 
 De maat 3,34 m is een eigen vervolgtraject en hoort niet bij de 47,80 m. De eerdere x≈1540 px en de daaruit berekende afstand van circa 1150 px zijn ingetrokken. Geen GLB gegenereerd; bron-GLB en app-assets blijven ongewijzigd.
+
+
+## Correctie maatlijn 47,80 m na herinspectie rechter aansluiting – 2 december 2026
+
+De in de vorige notitie genoemde eindmarkering rond **(1765, 5418) px** is niet als eindpunt van 47,80 m bevestigd. De maat **3,34 m** staat bij een afzonderlijk maattraject verder naar rechts; de gedeelde-markeringinterpretatie uit de vorige notitie wordt ingetrokken.
+
+De vergroting van de scan tussen x=900 en x=1950 laat zien dat de gestreepte horizontale maatlijn op de hoogte van het opschrift **47,80** doorloopt langs meerdere verticale hulplijnen. De markeringen en hulplijnen in het centrale gedeelte behoren aan overlappende maatketens. De stermarkering bij de maat 3,34 m mag daarom niet zonder aanvullend bewijs als eindpunt van 47,80 m worden gebruikt. Ook de eerder opgegeven westelijke positie rond x≈420 px is slechts een voorlopige aansluiting en vormt nog geen gevalideerd eindpunt.
+
+Daarmee vervallen de eerder berekende afstand van circa 1345 px en de afgeleide schaal van circa 28,1 px/m. Er is op dit moment geen betrouwbare horizontale pixelafstand voor 47,80 m vastgesteld. De afwijking ten opzichte van de verticale kandidaat 32,52 px/m kan dus nog niet als echte schaalafwijking worden geïnterpreteerd; eerst moeten de maatketens en hun eigen eindmarkeringen ondubbelzinnig worden gescheiden.
+
+Geen GLB gegenereerd. Bron-GLB en app-assets blijven ongewijzigd.
