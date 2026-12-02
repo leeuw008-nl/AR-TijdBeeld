@@ -182,3 +182,22 @@ Conclusie:
 - Er wordt daarom geen verticale px/m-waarde berekend en de voorlopige circa 26 px/m uit de zuidelijke strook wordt niet als volledig gevalideerd beschouwd.
 
 De volgende bruikbare stap is niet nog een ruwe afstand schatten, maar de maatketen op de originele tekening vergelijken met de bijbehorende doorsnede-/asreferenties en vaststellen welke twee eindmarkeringen de maat 90,66 m begrenzen. Tot die tijd geen maatvaste GLB-generatie. Bron-GLB, app-assets en bestaande proefbestanden blijven ongewijzigd.
+
+
+## Verticale hoofdlengte 90,66 m op originele scan ingemeten – 2 december 2026
+
+De westelijke buitenzijde is nu op de volledige pagina-1-scan gecontroleerd met de maatketen onder de westvleugel. Anders dan bij de eerdere onzekere 45,60 m- en 90,66 m-kandidaten is hier de maatlijn zelf te volgen: de onderste gestreepte maatlijn loopt tussen twee duidelijke kruisvormige eindmarkeringen bij de uiterste hoek-/gevelreferenties van de westelijke vleugel. De maattekst **90,66 m** staat direct bij deze totale maatlijn.
+
+De maatlijn is in een uitsnede uit de originele scan gecontroleerd en teruggezet naar de coördinaten van het volledige raster (3660 × 6002 px). De eindmarkeringen liggen bij benadering op:
+- noordelijk eindpunt: (x ≈ 810, y ≈ 2455) px;
+- zuidelijk eindpunt: (x ≈ 812, y ≈ 5250) px.
+
+De verticale pixelafstand is daarmee circa **2795 px**. De daaruit volgende lokale schaal is:
+
+**2795 px ÷ 90,66 m = circa 30,83 px/m.**
+
+De maatlijn loopt over de volledige lengte tussen de twee buitenste hoekreferenties; de tussenliggende maatketen met deelmaten staat erboven en is niet als eindpunt van de totale maat gebruikt. De identificatie is daarmee aanzienlijk beter onderbouwd dan de eerdere verticale kandidaten.
+
+Belangrijke consequentie: deze uitkomst wijkt af van de eerder geschatte zuidelijke indicatie van circa 26 px/m. Die eerdere pixelafstanden van 135–140 px waren visuele benaderingen en zijn niet nauwkeurig genoeg om als schaalcontrole te blijven gelden. Ze worden daarom niet als bevestiging van 30,83 px/m beschouwd; de zuidelijke maatankers moeten opnieuw op dezelfde manier op hun exacte kruis-/pijlmarkeringen worden ingemeten.
+
+Voorlopige status: **30,83 px/m is nu een onderbouwde lokale schaal langs de westelijke hoofdlengte**, maar nog geen definitieve uniforme schaal voor het volledige blad. De volgende controle is een goed geïdentificeerde horizontale totale maatlijn met twee duidelijke eindmarkeringen. Pas als die onafhankelijk dezelfde schaal oplevert, wordt één gemeenschappelijke pixel-naar-metertransformatie vastgelegd. Er wordt nog geen GLB gegenereerd; bron-GLB en app-assets blijven ongewijzigd.
