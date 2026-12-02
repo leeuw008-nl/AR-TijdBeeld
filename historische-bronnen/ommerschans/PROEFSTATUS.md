@@ -153,3 +153,18 @@ In de volledige westelijke strook zijn wel andere lange maatteksten zichtbaar, w
 Correctie op de vorige statusparagraaf “Onafhankelijke verticale schaalcontrole”: er is géén aangetoonde verticale maatlijn van 45,60 m vastgesteld. De zuidelijke indicatie van circa 26 px/m blijft voorlopig; zij is nog niet onafhankelijk in de verticale richting bevestigd. Er wordt geen GLB gegenereerd totdat de maatlijnidentificatie en de schaalcontrole in beide hoofdrichtingen reproduceerbaar zijn.
 
 Het bron-GLB, de app-assets en bestaande proefbestanden blijven ongewijzigd.
+
+
+## Nieuwe kandidaat voor verticale maatcontrole: westvleugel 90,66 m – 2 december 2026
+
+Na het intrekken van de onzekere 45,60 m-koppeling is de volledige westelijke vleugel opnieuw bekeken. In de maatketen langs de lange buitenzijde is de maattekst **90,66 m** zichtbaar. Deze maat lijkt betrekking te hebben op de lange lengterichting van de westelijke vleugel en is daarmee een betere kandidaat voor een onafhankelijke verticale controle dan de eerder gebruikte 45,60 m.
+
+De maatlijn is in een uitsnede uit de originele scan zichtbaar over vrijwel de gehele lengte van de vleugel. De eindpunten zijn in deze stap echter nog niet nauwkeurig genoeg geïsoleerd om een betrouwbare pixelafstand te publiceren: de maatketen bevat meerdere tussenliggende hulplijnen, maatstrepen en aansluitingen bij de hoekpartijen. Een ruwe afstand uit de uitvergrote uitsnede zou daarom schijnnauwkeurigheid geven.
+
+De status is dus:
+- **90,66 m**: leesbare kandidaat-maattekst langs de westelijke lengterichting.
+- Exacte twee eindpunten: nog te bevestigen op het originele scanraster.
+- Pixelafstand en px/m: nog niet vastgesteld.
+- De zuidelijke indicatie van circa 26 px/m blijft voorlopig en is nog niet onafhankelijk verticaal bevestigd.
+
+Vervolg: de twee buitenste eindmarkeringen van de 90,66 m-maatketen afzonderlijk lokaliseren op de volledige scan en controleren of de maat werkelijk de volledige westelijke lengte omvat. Pas daarna wordt de pixelafstand berekend en met de zuidelijke maatankers vergeleken. Er wordt geen GLB gegenereerd; bron-GLB en app-assets blijven ongewijzigd.
