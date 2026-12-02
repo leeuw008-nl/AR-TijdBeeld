@@ -247,3 +247,22 @@ Deze twee uitkomsten liggen dicht bij elkaar, maar zijn nog niet nauwkeurig geno
 Vergelijking met de verticale kandidaat 90,66 m (circa 30,83 px/m): de horizontale indicaties liggen ongeveer 2–5% hoger. Dat verschil kan nog door de benaderde eindpunten komen; het is geen bewijs voor scanvervorming en ook geen reden om de schaal al te corrigeren.
 
 Vervolg: de twee horizontale eindpunten en de twee verticale eindpunten met dezelfde lijnmiddelpuntmethode verfijnen, daarna de px/m-waarden opnieuw berekenen. Tot die controle is afgerond, blijft de gemeenschappelijke schaal onbewezen en wordt geen GLB gegenereerd. Bron-GLB en app-assets blijven ongewijzigd.
+
+
+## Verfijning horizontale zuidmaattrajecten op origineel raster – 2 december 2026
+
+De zuidelijke maatketen is opnieuw rechtstreeks uit de originele scan (3660 × 6002 px) uitgesneden, zonder tussentijdse herschaling. De maatverlengingen zijn gevolgd tot de verticale markeringen aan de uiteinden van de onderste maatlijn. De vorige grove schattingen van 1505 en 1550 px worden hiermee vervangen door de volgende voorlopige lijnmiddelpuntcoördinaten:
+
+- **47,80 m links:** westelijk eindpunt circa x=82 px; centraal eindpunt circa x=1592 px. Horizontale afstand circa **1510 px**. Schaal: 1510 / 47,80 = **31,59 px/m**.
+- **47,95 m rechts:** centraal eindpunt circa x=1754 px; oostelijk eindpunt circa x=3220 px. Horizontale afstand circa **1466 px**. Schaal: 1466 / 47,95 = **30,57 px/m**.
+
+De twee centrale eindpunten liggen niet op exact dezelfde x-coördinaat: de centrale doorgang/maatketen bevat een eigen breedte en verspringende hulplijnen. Daarom zijn de linker- en rechtertrajecten afzonderlijk gemeten en niet samengevoegd tot één totale maat.
+
+Vergelijking:
+- verticale 90,66 m-maat: circa 30,83 px/m (op basis van de eerder vastgelegde eindpunten);
+- horizontaal links: circa 31,59 px/m (+2,5%);
+- horizontaal rechts: circa 30,57 px/m (-0,8%).
+
+De rechter horizontale uitkomst sluit binnen circa 1% aan op de verticale meting. De linker uitkomst wijkt circa 2,5% af. Dat kan nog voortkomen uit de dunne maatverlengingen, de precieze positie van de kruis-/pijlmarkeringen of een lichte lokale schaalvariatie. Dit is voldoende om de eerdere zeer grove 26 px/m-indicatie te verwerpen, maar nog niet voldoende om één exacte uniforme schaalfactor voor het hele blad vast te leggen.
+
+Volgende controle: de verticale 90,66 m-eindpunten opnieuw met dezelfde lijnmiddelpuntmethode lokaliseren en controleren of de maat werkelijk tussen de twee gekozen uiterste markeringen loopt. Daarna kan worden besloten of een globale schaal rond 31 px/m verantwoord is, of dat lokale rectificatie nodig is. Geen GLB gegenereerd; bron-GLB en app-assets blijven ongewijzigd.
