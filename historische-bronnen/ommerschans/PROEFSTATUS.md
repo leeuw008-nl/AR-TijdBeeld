@@ -115,3 +115,19 @@ Dit betekent dat de eerdere hypothese van sterke perspectiefvervorming niet is a
 De maatvoering wordt opnieuw geïnterpreteerd vanaf de volledige scan. Daarbij worden alleen maatlijnen gebruikt waarvan beide eindpunten zichtbaar aansluiten op de bijbehorende hulplijnen. Een maattekst die dicht bij een ruimte staat, wordt niet automatisch aan de buitencontour gekoppeld. De schaalnotitie 1:200 blijft een onafhankelijke kruiscontrole.
 
 Er is nog geen definitieve px/m-factor vastgesteld. Er wordt geen GLB gegenereerd totdat minimaal drie goed geïdentificeerde maatlijnen in beide hoofdrichtingen onderling overeenkomen. Het bron-GLB en de app-assets blijven ongewijzigd.
+
+
+## Heridentificatie zuidelijke maatlijnen – correctie op eerdere metingen – 2 december 2026
+
+De zuidelijke strook van de originele pagina-1-scan is opnieuw bekeken op volledige resolutie. Daarbij zijn de maatteksten en hun positie ten opzichte van de maatlijnen gecontroleerd. De eerdere verticale interpretaties van **6,20 m** en **6,34 m** waren onjuist: die getallen zijn niet de buitenmaten van de zuidhoeken. De maatvoering die bij de zuidelijke buitenhoeken hoort, leest **5,35 m links** en **5,34 m rechts**. De eerdere pixelafstanden van 190 px en 140 px mogen dus niet met 6,20 m en 6,34 m worden gedeeld.
+
+De zuidelijke maatketen laat nu onderling bruikbare controleparen zien:
+- Zuidwest buitenzijde: verticaal **5,35 m**; onderzijde **5,20 m**.
+- Zuidoost buitenzijde: verticaal **5,34 m**; onderzijde **5,37 m**.
+- De maatlijnlengten van deze vier korte buitenmaten zijn op het originele scanraster visueel circa **135–140 px**. Dat geeft een lokale indicatie van ongeveer **25,2–26,2 px/m**. De vier metingen zijn daarmee onderling consistent binnen de nauwkeurigheid waarmee de dunne maatlijn-eindpunten in deze scan kunnen worden aangewezen.
+
+De twee lange horizontale maten boven de zuidvleugel blijven leesbaar als **45,60 m** en **45,75 m**. De eerder opgegeven kandidaatpixelafstanden van circa 1180 en 1200 px komen overeen met ongeveer **25,9 en 26,2 px/m**. Dit sluit aan bij de korte zuidelijke controlematen; het eerdere verschil van circa 28% kwam voort uit het koppelen van verkeerde maatteksten aan de buitenmaatlijnen, niet uit aangetoonde sterke perspectiefvervorming.
+
+**Voorlopige conclusie:** de zuidelijke strook ondersteunt een schaal in de orde van **26 px/m**. Dit is nog geen definitieve kalibratie van het hele blad: de exacte eindpunten moeten nog nauwkeuriger worden vastgelegd en minstens één onafhankelijke verticale maatlijn elders op het plan moet dezelfde schaal bevestigen. De schaalnotitie 1:200 blijft een kruiscontrole. De eerdere beweringen dat de zuidwest- en zuidoost-buitenmaten 6,20 m en 6,34 m waren, zijn hiermee expliciet ingetrokken.
+
+Er is nog geen nieuwe GLB gemaakt. Het oorspronkelijke GLB, de app-assets en de bestaande proefbestanden zijn niet gewijzigd.
