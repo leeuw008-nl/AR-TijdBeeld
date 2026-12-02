@@ -465,3 +465,14 @@ De gebruiker heeft een aanvullende doorsnedetekening van het privaatgebouwtje aa
 Verder zijn de horizontale maten **0,87 m** en **0,76 m** afleesbaar. De deurpaneelverdeling toont van boven naar beneden segmentmaten **0,22 / 0,11 / 0,50 / 0,11 / 0,69 / 0,11 m**. De precieze geometrische koppeling van de twee horizontale maten aan de dakoverspanning is nog niet vastgesteld. Daarom is de schuine daklengte nog niet berekend of vastgelegd.
 
 De eerdere status dat dakvorm en dakhoogte onbekend waren, is hiermee gedeeltelijk achterhaald: de doorsnede toont een enkel hellend dak en geeft beide verticale dakhoogten. Materiaal, wanddiktes en exacte daklengte blijven onbevestigd. Het bron-GLB en de app-assets zijn niet gewijzigd; er is nog geen nieuw GLB gegenereerd.
+
+
+## Afleiding dakprojectie en schuine daklengte privaat — 2 december 2026
+
+De door de gebruiker aangeleverde doorsnede is op afbeeldingspixels nagemeten. De verticale maat 200 cm beslaat circa 228 px en de maat 246 cm circa 281 px; beide leveren vrijwel dezelfde schaal (circa 1,14 px/cm). De zichtbare horizontale projectie tussen de linker- en rechter dakrand is circa 212 px. Daaruit volgt bij benadering:
+- Horizontale dakprojectie: **circa 1,86 m**.
+- Verticaal hoogteverschil: **0,46 m** (expliciet bemaat).
+- Berekende schuine daklengte: **circa 1,92 m**.
+- Berekende dakhelling: **circa 13,9°**.
+
+De horizontale projectie en schuine lengte staan niet als afzonderlijke maat op de tekening; het zijn afleidingen uit de pixelschaal. Door lijnbreedte, scanvervorming en keuze van de dakrand-eindpunten moeten deze als benaderingen worden behandeld. De plattegronddiepte van 1,75 m blijft de maat van het cabineblok; de circa 1,86 m betreft de dakprojectie in deze doorsnede en suggereert beperkte overstek. De GLB-proef mag deze waarden als voorlopige geometrische maatvoering gebruiken, maar moet ze als geschat markeren. Bron-GLB en app-assets blijven ongewijzigd.
