@@ -426,3 +426,14 @@ De afzonderlijke mestbak is op dezelfde plattegrond bemaat op **4,60 m × 3,50 m
 De plattegrond legt de horizontale indeling en onderlinge positie vast, maar bevat hier geen betrouwbare gevelaanzichten of hoogtematen voor het privaat. Hoogte, dakvorm, materiaal en exacte deur-/toegangsuitwerking blijven daarom onbevestigd totdat een aanvullende historische afbeelding of maatbron die gegevens ondersteunt. De foto’s op pagina 2 en 3 tonen het hoofdgebouw, niet het privaatgebouw, en worden niet als bewijs voor de vorm van het privaat gebruikt.
 
 De locatie van het privaat en de mestbak is zichtbaar midden op de binnenplaats. De exacte metrische plaatsing in het globale assenstelsel wordt pas vastgelegd nadat de schaal en coördinatentransformatie van de volledige plattegrond zijn gevalideerd. Er wordt in deze stap geen GLB gegenereerd of gewijzigd. Het bestaande bron-GLB en de app-assets blijven onaangeroerd.
+
+
+## Eerste pixeltracering privaat en mestbak — 2 december 2026
+
+De detailuitsnede van de originele pagina-1-scan is gebruikt om de plattegrondonderdelen afzonderlijk te registreren. De eerste contourregistratie staat in `historische-bronnen/ommerschans/privaat_mestbak_geometrie.json`, in het lokale pixelraster van de uitsnede (1000 × 1400 px):
+
+- Privaat: buitencontour als afzonderlijke rechthoek, twee tussenwanden en de drie toiletpotcentra apart geregistreerd.
+- Mestbak: de scan toont twee tegenover elkaar liggende U-vormige wanddelen. Deze zijn als afzonderlijke contourdelen geregistreerd; ze worden niet samengevoegd tot een gesloten rechthoek.
+- De maatlijnen en de 0,88 m-referentieafstand zijn niet als onderdeel van de fysieke buitencontour opgenomen.
+
+Dit is een eerste handmatige pixeltracering op de detailuitsnede. De coördinaten zijn nadrukkelijk nog niet metrisch gekalibreerd en nog niet gekoppeld aan het globale assenstelsel van het complex. De lijnposities en wanddiktes moeten op de originele volledige scan worden verfijnd. Ook zijn er geen hoogtes of dakvormen toegevoegd. Er is nog geen GLB gegenereerd of gewijzigd; het bron-GLB en de app-assets blijven onaangeroerd.
