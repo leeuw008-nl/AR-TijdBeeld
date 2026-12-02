@@ -340,3 +340,12 @@ De eerder genoemde x≈250 px is dus niet het westelijke eindpunt van 47,80 m, m
 De voorlopige centrale markering uit de vorige notitie (x≈1540 px) geeft samen met dit westelijke punt een ruwe horizontale afstand van circa 1150 px. Die afstand zou voor 47,80 m neerkomen op circa 24 px/m en wijkt sterk af van de nog onbevestigde verticale kandidaat-schaal 32,52 px/m. Dit is een duidelijke aanwijzing dat ten minste één eindpunt of de interpretatie van de maatketen nog niet definitief vaststaat. Daarom wordt geen schaalwaarde vastgesteld en geen GLB gegenereerd.
 
 Bron-GLB en app-assets blijven ongewijzigd. Vervolg: de centrale stermarkering en de maattekst 3,34 m opnieuw in samenhang controleren voordat een pixelafstand of schaal wordt gebruikt.
+
+
+## Hercontrole centrale aansluiting 47,80 m / 3,34 m – 2 december 2026
+
+De eerdere lokalisatie van de centrale eindmarkering op **x≈1540 px** is bij herinspectie van de originele scan onjuist gebleken en wordt ingetrokken. De maatlijn van 47,80 m loopt oostwaarts door tot de ster-/kruismarkering die tevens het westelijke beginpunt is van de afzonderlijke maat **3,34 m**. Deze gedeelde markering ligt bij benadering op **(1765, 5418) px**. Het oostelijke eindpunt van 3,34 m ligt rond **(1852, 5418) px**.
+
+De westelijke markering van 47,80 m is in de uitsnede rond **(420, 5420) px** te zien. De ruwe afstand tussen deze twee markeringen is daarmee circa **1345 px**, wat voor 47,80 m ongeveer **28,1 px/m** oplevert. Dit wijkt circa 13,5% af van de voorlopige verticale kandidaat van 32,52 px/m. De pixelcoördinaten zijn benaderingen van handgetekende markeringen; deze uitkomst is dus een signaal dat de schaal/maatinterpretatie opnieuw moet worden onderzocht, geen definitieve schaalmeting.
+
+De maat 3,34 m is een eigen vervolgtraject en hoort niet bij de 47,80 m. De eerdere x≈1540 px en de daaruit berekende afstand van circa 1150 px zijn ingetrokken. Geen GLB gegenereerd; bron-GLB en app-assets blijven ongewijzigd.
