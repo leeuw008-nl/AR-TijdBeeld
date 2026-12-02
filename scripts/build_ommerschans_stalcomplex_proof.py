@@ -164,40 +164,7 @@ box("Middenplaats water-/servicebak",(px_to_x(690),px_to_y(570),.35),(2.6,1.0,.7
 box("Middenplaats klein service-element",(px_to_x(690),px_to_y(540),.7),(2.0,1.2,1.4))
 
 
-# Binnenwanden en stalboxen in de vier buitenvleugels.
-# De 1895-plattegrond toont langs de lange gevels lange stalrijen met
-# een doorlopende voergang/centrale scheidingslijn en korte dwarswanden.
-# Lage stalafscheidingen zijn bewust lager dan de dragende buitenmuren.
-def divider_x(name, x0, x1, y, z=1.25, h=2.5, t=.14):
-    box(name,((x0+x1)/2,y,z),(x1-x0,t,h),stone)
-def divider_y(name, x, y0, y1, z=1.25, h=2.5, t=.14):
-    box(name,(x,(y0+y1)/2,z),(t,y1-y0,h),stone)
-
-# Noordvleugel: twee lange stalstroken, met de boxverdelingen op de
-# tekening als onregelmatige reeks (niet het oude uniforme raamritme).
-divider_x("Noordvleugel binnenwand stalgang",-43,43,38.2,h=2.7)
-for i,x in enumerate([-40,-35,-30,-24,-18,-12,-6,1,8,15,22,29,36,41],1):
-    divider_y(f"Noord stalbox dwarswand {i}",x,38.3,44.8,h=2.15)
-# Zuidvleugel: stalrijen aan weerszijden van het middengebied; de
-# centrale reeks kleine vertrekken is afzonderlijk als kamers uitgezet.
-divider_x("Zuidvleugel stalgang west",-43,-10,-38.2,h=2.7)
-divider_x("Zuidvleugel stalgang oost",10,43,-38.2,h=2.7)
-for i,x in enumerate([-40,-35,-30,-25,-20,-15,15,20,25,30,35,40],1):
-    divider_y(f"Zuid stalbox dwarswand {i}",x,-44.8,-38.3,h=2.15)
-# Zuidelijke dienst-/verblijfsvertrekken volgens de afzonderlijk ingetekende
-# kleine kamers in de plattegrond; wanden lopen tot de volle binnenhoogte.
-for i,(x0,x1) in enumerate([(-9,-4),(-4,1),(1,6),(6,11)],1):
-    divider_y(f"Zuid dienstvertrek scheidingswand {i}",x0,-45.0,-32.0,h=3.0)
-    divider_x(f"Zuid dienstvertrek achterwand {i}",x0,x1,-32.0,h=3.0)
-divider_x("Zuid dienstvertrekken lange binnenwand",-9,11,-35.0,h=3.0)
-# Westvleugel: stalboxen in de lengterichting langs beide gevelzijden.
-divider_y("Westvleugel stalgang",-38.2,-28.5,28.5,h=2.7)
-for i,y in enumerate([-26,-21,-16,-11,-6,-1,5,11,17,23,28],1):
-    divider_x(f"West stalbox dwarswand {i}",-44.8,-38.3,y,h=2.15)
-# Oostvleugel: twee stalstroken met een centrale scheidingswand.
-divider_y("Oostvleugel stalgang",38.2,-28.5,28.5,h=2.7)
-for i,y in enumerate([-27,-22,-17,-12,-7,-2,4,10,16,22,27],1):
-    divider_x(f"Oost stalbox dwarswand {i}",38.3,44.8,y,h=2.15)
+# Binnenwanden worden na de hoekgeometrie uit de originele plattegrond ingemeten.
 
 # Afgeschuinde buitenhoeken en diagonale binnenhoekaansluitingen.
 # De vier buitengevels eindigen vóór de hoek; de hoekgevels lopen diagonaal
@@ -232,6 +199,100 @@ for (sx, sy), (cut_x, cut_y) in CORNER_DIMENSIONS.items():
         (sx*46.0, sy*y_start),
         thickness=.55
     )
+
+
+# Binnenwanden, vertrekken, bergplaatsen en trappen aan de zuidvleugel.
+# Coördinaten zijn overgenomen uit de gerasterde uitsnede van pagina 1.
+# De uitsnede is 2400 px breed; de modelplattegrond is op 92 m gekalibreerd.
+# x=0..2400 loopt west-oost; y=0..793 loopt noord-zuid in deze uitsnede.
+def south_plan_point(u, v):
+    px = 12.0 + u / 2.0
+    py = 812.0 + v / 2.0
+    return (float(px_to_x(px)), float(px_to_y(py)))
+
+def south_plan_wall(name, p0, p1, z0=0.0, z1=3.0, thickness=0.18):
+    segment_wall(name, south_plan_point(*p0), south_plan_point(*p1),
+                 z0=z0, z1=z1, thickness=thickness)
+
+def south_plan_wall_with_door(name, axis, fixed, start, end, doors,
+                              z0=0.0, z1=3.0, thickness=0.18):
+    # Deurposities zijn openingen in de wand; geen dichtgemetselde vlakken.
+    cursor = start
+    for i, (centre, width) in enumerate(sorted(doors)):
+        lo, hi = centre-width/2, centre+width/2
+        if lo > cursor:
+            p0 = (cursor, fixed) if axis == "x" else (fixed, cursor)
+            p1 = (lo, fixed) if axis == "x" else (fixed, lo)
+            south_plan_wall(name+f" deel {i+1}", p0, p1, z0,z1,thickness)
+        cursor = hi
+    if cursor < end:
+        p0 = (cursor, fixed) if axis == "x" else (fixed, cursor)
+        p1 = (end, fixed) if axis == "x" else (fixed, end)
+        south_plan_wall(name+" einddeel", p0, p1, z0,z1,thickness)
+
+# Binnenwand aan de zijde van de binnenplaats, met de centrale doorgang.
+south_plan_wall_with_door("Zuidvleugel binnenwand binnenplaats", "x", 435,
+                          250, 2190, [(1030, 92)], z1=3.35, thickness=.28)
+
+# Scheidingswanden van de historische vertrekken (kamers 29–50).
+# De doorgangen liggen op de getekende deuropeningen; de wanddelen blijven
+# afzonderlijke geometrie zodat later deurbladen kunnen worden geanimeerd.
+south_verticals = [
+    (558,435,530,[(505,72)]),(665,435,530,[(486,70)]),
+    (760,435,530,[(505,66)]),(850,435,530,[(492,68)]),
+    (960,435,530,[(505,72)]),(1045,435,700,[(505,78),(640,78)]),
+    (1125,435,700,[(500,72),(640,72)]),(1215,435,530,[(505,68)]),
+    (1300,435,530,[(490,70)]),(1410,435,530,[(505,68)]),
+    (1510,435,700,[(505,76),(640,76)]),(1620,435,530,[(505,70)]),
+    (1725,435,530,[(490,70)]),(1830,435,530,[(505,70)]),
+    (1910,435,530,[(490,70)])
+]
+for i,(x,y0,y1,doors) in enumerate(south_verticals,1):
+    south_plan_wall_with_door(f"Zuidvleugel vertrek scheidingswand {i}",
+                              "y", x, y0, y1, doors, z1=3.05, thickness=.18)
+
+# Dwarswanden tussen de bovenliggende vertrekken en de stal-/bergruimten.
+south_horizontals = [
+    (530,250,555,[(420,76)]),(530,665,960,[(810,72)]),
+    (530,1125,1300,[(1200,70)]),(530,1390,1830,[(1580,78)]),
+    (530,1910,2190,[(2050,76)]),
+    (620,250,555,[(420,72)]),(620,665,850,[(760,70)]),
+    (620,960,1045,[(1000,64)]),(620,1125,1300,[(1200,64)]),
+    (620,1390,1510,[(1450,64)]),(620,1510,1830,[(1680,72)]),
+    (620,1910,2190,[(2050,72)])
+]
+for i,(y,x0,x1,doors) in enumerate(south_horizontals,1):
+    south_plan_wall_with_door(f"Zuidvleugel vertrek dwarswand {i}",
+                              "x", y, x0, x1, doors, z1=2.9, thickness=.18)
+
+# Bergplaatsen aan de west- en oostzijde, als afzonderlijke compartimenten.
+for side, x0, x1 in [("west",250,555),("oost",1910,2190)]:
+    south_plan_wall(f"Zuidvleugel bergplaats {side} achterwand",
+                    (x0,620),(x1,620),z1=2.65,thickness=.16)
+    south_plan_wall(f"Zuidvleugel bergplaats {side} tussenwand",
+                    ((x0+x1)/2,530),((x0+x1)/2,700),z1=2.65,thickness=.16)
+
+# Twee trappen in de centrale dienstzone. Elke trede is een afzonderlijk
+# massief element met oplopende hoogte; de vrije looprichting blijft open.
+def south_stair(name, x0, x1, y0, y1, count=10, rise=0.17):
+    tread_depth=(y1-y0)/count
+    for i in range(count):
+        h=(i+1)*rise
+        yc=y0+(i+.5)*tread_depth
+        p0=south_plan_point(x0,yc)
+        p1=south_plan_point(x1,yc)
+        centre=((p0[0]+p1[0])/2,(p0[1]+p1[1])/2,h/2)
+        dx=p1[0]-p0[0]; dy=p1[1]-p0[1]
+        length=float(np.hypot(dx,dy))
+        angle=float(np.arctan2(dy,dx))
+        tread=trimesh.creation.box(extents=(length,tread_depth*PLAN_SCALE/2.0,h))
+        tread.apply_transform(trimesh.transformations.rotation_matrix(angle,[0,0,1]))
+        tread.apply_translation(centre)
+        tread.visual=trimesh.visual.TextureVisuals(material=stone)
+        scene.add_geometry(tread,geom_name=f"{name} trede {i+1}",node_name=f"{name} trede {i+1}")
+
+south_stair("Zuidvleugel trap west",870,910,548,620,10,.16)
+south_stair("Zuidvleugel trap oost",1150,1190,548,620,10,.16)
 
 # Diagonale wanden aan de binnenplaatszijde; per hoek blijft 1,4 m vrij.
 for sx in (-1,1):
