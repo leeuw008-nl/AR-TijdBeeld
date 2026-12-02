@@ -168,3 +168,17 @@ De status is dus:
 - De zuidelijke indicatie van circa 26 px/m blijft voorlopig en is nog niet onafhankelijk verticaal bevestigd.
 
 Vervolg: de twee buitenste eindmarkeringen van de 90,66 m-maatketen afzonderlijk lokaliseren op de volledige scan en controleren of de maat werkelijk de volledige westelijke lengte omvat. Pas daarna wordt de pixelafstand berekend en met de zuidelijke maatankers vergeleken. Er wordt geen GLB gegenereerd; bron-GLB en app-assets blijven ongewijzigd.
+
+
+## Controle verticale maatketen middenas – 90,66 m nog niet meetbaar – 2 december 2026
+
+De centrale verticale maatketen is op de originele pagina-1-scan opnieuw vergroot onderzocht. De maattekst leest als **90,66 m** en staat langs de centrale noord-zuidrichting van het plan. Deze maatketen is duidelijker zichtbaar dan de eerder onderzochte westelijke 45,60 m-kandidaat.
+
+De eindpunten zijn echter niet zonder interpretatie aan één maatlijn te koppelen. Aan de bovenzijde lopen meerdere horizontale constructie-, gevel- en hulplijnen dicht bij elkaar; aan de onderzijde kruist de maatketen eveneens meerdere lijnen en aansluitingen. De zichtbare markeringen kunnen daardoor niet met voldoende zekerheid als precies de twee eindmarkeringen van de 90,66 m-maat worden aangewezen. Een pixelafstand en px/m-uitkomst zouden op dit moment niet reproduceerbaar zijn.
+
+Conclusie:
+- 90,66 m is een leesbare kandidaat-maattekst bij de centrale verticale maatketen.
+- De maatlijnkoppeling en beide exacte eindpunten zijn nog niet bewezen.
+- Er wordt daarom geen verticale px/m-waarde berekend en de voorlopige circa 26 px/m uit de zuidelijke strook wordt niet als volledig gevalideerd beschouwd.
+
+De volgende bruikbare stap is niet nog een ruwe afstand schatten, maar de maatketen op de originele tekening vergelijken met de bijbehorende doorsnede-/asreferenties en vaststellen welke twee eindmarkeringen de maat 90,66 m begrenzen. Tot die tijd geen maatvaste GLB-generatie. Bron-GLB, app-assets en bestaande proefbestanden blijven ongewijzigd.
