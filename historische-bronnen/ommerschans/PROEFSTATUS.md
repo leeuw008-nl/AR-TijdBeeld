@@ -444,3 +444,10 @@ Dit is een eerste handmatige pixeltracering op de detailuitsnede. De coördinate
 Bij herlezing van de originele uitsnede `privaat-close.png` is vastgesteld dat de verticale maattekst naast het cabineblok **1,75 m** leest, niet 2,75 m. De juiste buitenmaat van het privaat/cabineblok is dus **3,65 × 1,75 m**. De maat **0,88 m** is een afzonderlijke afstand tot de achterliggende referentielijn en wordt niet bij de dieptemaat opgeteld.
 
 De eerdere statusnotitie waarin 2,75 m werd vermeld, is hiermee expliciet gecorrigeerd. De machineleesbare geometriespecificatie `privaat_mestbak_geometrie.json` is bijgewerkt. De mestbak blijft als twee tegenover elkaar liggende U-vormige wanddelen vastgelegd, conform de tekening; dit is geen gesloten rechthoek. Er is nog geen GLB gegenereerd of gewijzigd.
+
+
+## Overlaycontrole pixelcontouren privaat en mestbak — 2 december 2026
+
+De pixelcontouren uit `privaat_mestbak_geometrie.json` zijn als overlay op `privaat-close.png` gecontroleerd. De buitencontour van het privaat, de twee scheidingswanden en de drie toiletpotcentra vallen op de bedoelde getekende onderdelen. Ook de mestbakcontour volgt de twee afzonderlijke tegenover elkaar liggende U-vormige wanddelen. De centrale ruimte ertussen blijft open; de contour is dus niet die van één gesloten rechthoek.
+
+Deze controle bevestigt alleen de registratie binnen de detailuitsnede. De pixelcoördinaten zijn nog niet omgezet naar meters in het globale assenstelsel van het complex. Daarvoor moet de uitsnede via herkenbare vaste punten teruggeplaatst worden op de originele volledige scan en moet de globale schaal afzonderlijk worden gevalideerd. Er wordt nog geen GLB gegenereerd of gewijzigd.
