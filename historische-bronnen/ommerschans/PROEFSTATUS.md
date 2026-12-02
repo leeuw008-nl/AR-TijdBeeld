@@ -1,0 +1,331 @@
+De broninspectie wordt uitgebreid met de volledige geometrie-inventaris en een ongewijzigde kopie van het concept-GLB. Deze bestanden blijven uitsluitend in het inspectie-artifact; het bronmodel wordt niet aangepast.
+
+Vervolgstap: de zuidvleugel is als afzonderlijke proefgeometrie ingedeeld met vertrekken, bergplaatsen, echte deuropeningen en twee trappen, op basis van de plattegrond op pagina 1. De nieuwe indeling vervangt de eerdere generieke, gelijkmatig verdeelde stalboxwanden in de vier buitenvleugels. De geometrie blijft voorlopig en wordt na rendercontrole verder ingemeten.
+
+
+## Broncontrole afgeronde hoeken – 2 december 2026
+
+De originele bouwtekening (pagina 1, plattegrond) is rechtstreeks uit het GitHub Actions-artifact op hoge resolutie gecontroleerd. De eerdere proefcode bevatte hoekmaten die niet overeenkomen met de maatlijnen op de tekening. Die maten mogen dus niet als gevalideerd worden beschouwd en de proefgeometrie is niet geschikt voor beoordeling als correcte reconstructie.
+
+Afleesbare maatlijnen bij de buitenhoeken:
+- Noordwest: terugligging boven en links circa 5,26 m; de hoek bevat meerdere afzonderlijke schuine binnenwanden en bergplaatsen (o.a. 8, 9, 10 en 11), plus een getekende trap.
+- Noordoost: bovenzijde 4,30 m en rechterzijde 5,36 m; diagonale hoekwand circa 5,80 m; meerdere binnenwanden vormen afzonderlijke bergplaatsen (70–73) en een trap.
+- Zuidwest: linkerzijde 5,35 m en onderzijde 5,20 m; meerdere schuine binnenwanden vormen bergplaatsen 22–25; een trap is ingetekend.
+- Zuidoost: rechterzijde 5,34 m en onderzijde 5,57 m; diagonale hoekwand circa 5,80 m; binnenwanden vormen bergplaatsen 53–56 en een trap.
+
+Belangrijk voor de volgende modelleeriteratie:
+1. Niet vier identieke eenvoudige afschuiningen toepassen.
+2. Per hoek de buitenste diagonale gevel en alle afzonderlijke schuine binnenwanden uit de plattegrond modelleren.
+3. De wandopeningen en aansluitingen naar de binnenplaats exact op de tekening leggen; de doorgang moet de getekende deurbreedte behouden.
+4. De hoekcompartimenten als echte ruimten modelleren, niet als decoratieve diagonale lijntjes.
+5. Eerst de volledige plattegrond op schaal kalibreren aan de gedrukte maatlijnen. De eerdere 92 m / 1160 px-transformatie in de proefscript is niet bewezen en wordt niet als maatbasis gebruikt.
+
+Het bestaande bron-GLB en de app-assets blijven ongewijzigd. De huidige proef-GLB wordt niet gepresenteerd als correcte eindversie. Eerst volgt een maatvaste vectortracering van de vier hoeken, daarna pas een nieuwe afzonderlijke GLB-proef en rendercontrole.
+
+## Codecontrole maatvoering en hoekreconstructie – 2 december 2026
+
+Bij controle van de actuele bouwscriptversie blijkt dat de bestaande proefcode de plattegrond nog niet maatvast kan reconstrueren:
+
+- De globale omzetting gebruikt `PLAN_SCALE = 92 / 1160` en een vast middelpunt (610, 600), terwijl in dezelfde code de hoek- en binnenwandcoördinaten uit andere uitsneden worden aangeleverd. Er is geen aantoonbare transformatie tussen die verschillende uitsneden en het globale plan.
+- De zuidvleugel gebruikt daarnaast een tweede pixeltransformatie (`south_plan_point`) die eerst pixelcoördinaten doorrekent naar de globale omzetting. De code documenteert niet met welke controlemaat deze omzetting is gevalideerd.
+- De vier buitenhoeken worden momenteel alleen als één diagonaal gevelsegment per hoek opgebouwd. De binnenzijde bestaat uit twee korte diagonale segmenten met standaard 1,4 m opening. Dit is niet de getekende reeks schuine binnenwanden, bergplaatsen en trappen.
+- De inventaris van het huidige bron-GLB bevestigt dat de vier hoofdvleugels nog rechthoekige blokken zijn; er zijn daarin geen afzonderlijke hoekvertrekken of binnenwanden aanwezig.
+
+Conclusie: de huidige proef-GLB en de bestaande hoekcode zijn niet geschikt als maatvaste reconstructie. Er wordt geen nieuwe hoekgeometrie op basis van deze coördinaten gebouwd. Eerst moet één eenduidig assenstelsel voor de volledige plattegrond worden vastgelegd en met meerdere onafhankelijke gedrukte maatlijnen worden gecontroleerd. Daarna worden de vier hoekuitsneden afzonderlijk gevectoriseerd in datzelfde assenstelsel, inclusief buitenwand, alle binnenwanden, deurbreedtes en trappen. Het bron-GLB en de app-assets blijven onaangeroerd.
+
+## Volledige plattegrond opnieuw gecontroleerd – 2 december 2026
+
+De volledige hoge-resolutiescan van pagina 1 is nu opnieuw bekeken, niet alleen de vier hoekuitsneden. De plattegrond staat op het onderste deel van het blad en toont het volledige vierzijdige complex, alle vier de hoekpartijen, de lange vleugels, de binnenplaats en de afzonderlijke ruimten. De eerder bekeken hoekuitsneden zijn dus onderdeel van één samenhangende plattegrond.
+
+De tekening vermeldt bij figuur 2 een schaalnotitie van 1:200. Die notitie is een nuttige onafhankelijke controle, maar is op zichzelf nog geen pixel-naar-meterkalibratie: de scan-/PDF-afmetingen en de exacte eindpunten van meerdere maatlijnen moeten eerst worden gecontroleerd. De huidige proefcode gebruikt een niet-onderbouwde 92 m / 1160 px-schaal en een willekeurig gekozen planmiddelpunt; die transformatie wordt verworpen.
+
+De juiste vervolgstap is nu vastgelegd als meetprocedure:
+1. Gebruik uitsluitend pixelcoördinaten uit de originele volledige pagina-1-scan (3660 × 6002 px), niet uit afzonderlijk herschaalde hoekuitsneden.
+2. Leg de twee assen vast langs de horizontale en verticale hoofdrichtingen van de plattegrond; bepaal oorsprong op één reproduceerbaar snijpunt van de hoofdassen.
+3. Meet ten minste drie onafhankelijke, duidelijk leesbare maatlijnen verspreid over het plan, waaronder één horizontale en één verticale maat. Controleer of de daaruit berekende schaalfactoren onderling overeenkomen.
+4. Gebruik de schaalnotitie 1:200 als kruiscontrole op de scanmaat, niet als vervanging van de maatlijncontrole.
+5. Pas na die controle worden de buitencontour en de vier hoekuitsneden in één gedeeld coördinatenstelsel gevectoriseerd.
+
+Er is in deze stap nog geen schaalfactor of totale gebouwmaat als bewezen vastgelegd. De volledige tekening maakt de benodigde meetankers zichtbaar, maar een nieuwe GLB op basis van een nog onbewezen schaal zou dezelfde fout herhalen. Bronmodel en app-assets blijven ongewijzigd.
+
+
+## Meetankers op originele scan gelokaliseerd – 2 december 2026
+
+De volgende controle is uitgevoerd op de originele pagina-1-scan (3660 × 6002 px), met uitsneden die rechtstreeks uit die scan zijn gemaakt. De maatteksten zijn daardoor niet afkomstig uit afzonderlijk herschaalde hoekbestanden.
+
+Op de zuidelijke vleugel en de zuidhoeken zijn nu meerdere leesbare maatankers teruggevonden:
+- Zuidwestelijke hoek: verticale maat 6,20 m; daarnaast zijn maattekens bij de schuine hoekwanden zichtbaar.
+- Zuidoostelijke hoek: verticale maat 5,70 m; de schuine buitenwand is gemaatvoerd op 5,54 m; daarnaast staat bij de binnenste schuine wand 4,80 m.
+- In het middendeel van de zuidvleugel zijn de horizontale maatteksten 45,60 m en 45,75 m leesbaar. In het centrale doorgangsdeel staat ook 20,63 m.
+
+Dit is een verbetering ten opzichte van de vorige stap: er zijn nu concrete, leesbare maatankers om op de originele scan te lokaliseren. Het is echter nog geen afgeronde pixelkalibratie. Voor elk anker moeten de twee exacte maatlijn-eindpunten in de volledige scan worden vastgelegd; vervolgens moeten de pixelafstanden worden berekend en vergeleken. Ook moet worden gecontroleerd of de maat 45,60/45,75 m werkelijk de bedoelde maatlijn over de volledige getekende afstand betreft en niet een deelmaat.
+
+Daarom is er nog geen definitieve px/m-factor vastgesteld en is er geen GLB gegenereerd. De huidige proefgeometrie blijft buiten gebruik voor maatvaste conclusies. Het oorspronkelijke GLB en de app-assets blijven ongewijzigd.
+
+
+## Eerste maatlijn-eindpunten op scan gepositioneerd – 2 december 2026
+
+De zuidvleugel is nu als uitsnede uit de originele scan (niet herschaald) op pixelcoördinaten onderzocht. De twee lange horizontale maatlijnen zijn als kandidaat-meetankers gelokaliseerd. Coördinaten hieronder zijn benaderde posities van de maatlijn-eindpunten in het volledige scanraster; de oorsprong linksboven is (0,0):
+
+- Maattekst 45,60 m: westelijk eindpunt circa (580, 5065), oostelijk eindpunt circa (1760, 5065). Gemeten pixelafstand circa 1180 px, dus circa 25,88 px/m.
+- Maattekst 45,75 m: westelijk eindpunt circa (1850, 5065), oostelijk eindpunt circa (3050, 5065). Gemeten pixelafstand circa 1200 px, dus circa 26,23 px/m.
+
+Deze twee uitkomsten verschillen ongeveer 1,4%. Dat is te groot om zonder nader onderzoek als één uniforme schaal te accepteren. De scan vertoont lichte perspectief-/vervormingsinvloed en de exacte snijpunten van de maatlijn met de hulplijnen moeten nog op pixelniveau worden verfijnd. De huidige waarden zijn daarom kandidaatmetingen, geen gevalideerde kalibratie.
+
+De eerstvolgende controle is de onafhankelijke verticale maatvoering bij de zuidwest- en zuidoosthoek op hetzelfde volledige scanraster te lokaliseren. Daarna kan worden vastgesteld of sprake is van scanvervorming, een verkeerd gekozen maatlijn-eindpunt of een interpretatiefout in de maattekst. Tot die tijd blijft elke definitieve px/m-factor en nieuwe GLB achterwege. Het bron-GLB en de app-assets blijven ongewijzigd.
+
+
+## Verticale zuidhoekmaten opnieuw gelezen – 2 december 2026
+
+Bij vergroting van de originele scan zijn de verticale maatteksten opnieuw gecontroleerd. Dit corrigeert een eerdere onjuiste lezing:
+
+- Zuidwest: de verticale buitenmaat leest **6,20 m**. De maatlijn loopt langs de buitenzijde links van bergplaats 22.
+- Zuidoost: de verticale buitenmaat rechts leest **6,34 m** (niet 5,70 m). De tekst **5,70 m** staat binnen de vleugel bij bergplaats 56 en is een andere maat.
+- Zuidoost: de ondermaat leest **5,37 m**; de diagonale maat is **5,54 m**; de maat bij de binnenste schuine wand leest **4,80 m**.
+
+De maatlijn-eindpunten zijn in deze controle nog niet nauwkeurig genoeg vastgelegd om px/m te berekenen. Een eerste visuele pixelmeting van de twee verticale buitenmaten lijkt bovendien niet dezelfde schaal op te leveren als de eerder onderzochte horizontale maatlijnen. Dat kan wijzen op perspectief-/scanvervorming, maar ook op een nog verkeerd gekozen eindpunt. Ik trek daarom geen schaalconclusie uit deze benaderingen.
+
+Belangrijk: de eerder genoteerde kandidaatmetingen 45,60 m en 45,75 m blijven onbevestigd; de huidige zuidelijke uitsneden laten ook andere maatteksten zien, waaronder 47,80 m en 47,95 m. Deze lange maatlijnen moeten dus opnieuw vanaf de originele scan worden geïdentificeerd voordat ze voor kalibratie gebruikt worden. Er is geen nieuwe GLB gemaakt en het bron-GLB en de app-assets zijn ongewijzigd.
+
+
+## Onafhankelijke verticale controle op volledige scan – 2 december 2026
+
+De uitsneden van de zuidwest- en zuidoosthoek zijn met template matching teruggeplaatst op de originele pagina-1-scan. Daarmee zijn de uitsnedecoördinaten herleidbaar naar hetzelfde scanraster van 3660 × 6002 px; de uitsneden zelf zijn 2× vergroot, maar de meting hieronder is op de originele scan gedaan.
+
+Kandidaat-eindpunten van de verticale buitenmaatlijnen:
+- Zuidwest, maattekst 6,20 m: maatlijn ongeveer op x=290 px, van y=5060 tot y=5250 px. Pixelafstand circa 190 px; voorlopige lokale schaal circa 30,6 px/m.
+- Zuidoost, maattekst 6,34 m: maatlijn ongeveer op x=3375 px, van y=5250 tot y=5390 px. Pixelafstand circa 140 px; voorlopige lokale schaal circa 22,1 px/m.
+
+De lokale schaalverschillen zijn zeer groot (ongeveer 28%). De verticale maatlijnen zijn dus geen bevestiging van één uniforme px/m-factor. Mogelijke oorzaken zijn een verkeerd geïdentificeerd maatlijn-eindpunt, sterke papier-/scanvervorming of een verkeerde interpretatie van één van de maatteksten. De tekening is fotografisch/gescand en toont zichtbare randvervorming; daarom moet eerst de geometrische vervorming van het blad worden onderzocht en de maatlijn-eindpunten nauwkeuriger worden vastgesteld.
+
+Conclusie: de eerdere globale pixelkalibratie blijft verworpen. De scan kan niet zonder rectificatie als één uniform metrisch raster worden gebruikt. De volgende stap is het bepalen van de blad-/tekenvlakvervorming met rechte referentielijnen en de schaalnotitie 1:200, gevolgd door herhaalde meting van meerdere maatlijnen in verschillende delen van het blad. Er wordt nog geen nieuwe GLB gemaakt; het oorspronkelijke GLB en de app-assets blijven ongewijzigd.
+
+
+## Controle op blad- en tekenvlakvervorming – 2 december 2026
+
+De originele scan (3660 × 6002 px) is opnieuw onderzocht met lange rechte lijnen in het plangebied. Dit is een controle van de geometrische vorm, niet van de metrische schaal.
+
+Waarnemingen uit de lijnanalyse:
+- Een lange horizontale lijn langs de zuidelijke buitenzijde is circa 2452 px lang en heeft in de scan een helling van praktisch 0°.
+- Lange verticale hoofdstructuurlijnen hebben hellingen van ongeveer 0,1° tot 0,2° ten opzichte van verticaal.
+- De hoofdstructuur is dus in het scanraster vrijwel haaks en de lange lijnen blijven recht. In deze controle is geen aanwijzing gevonden voor een sterke trapeziumvervorming van het tekenvlak die het eerder berekende schaalverschil van circa 28% kan verklaren.
+
+Dit betekent dat de eerdere hypothese van sterke perspectiefvervorming niet is aangetoond en niet als verklaring mag worden gebruikt. De afwijkende verticale schaaluitkomsten zijn waarschijnlijker het gevolg van onjuist gekozen maatlijn-eindpunten of het verwarren van buitenmaat- en binnenmaatlijnen. De eerdere verticale pixelafstanden van circa 190 px en 140 px zijn daarom niet geldig als schaalmetingen.
+
+De maatvoering wordt opnieuw geïnterpreteerd vanaf de volledige scan. Daarbij worden alleen maatlijnen gebruikt waarvan beide eindpunten zichtbaar aansluiten op de bijbehorende hulplijnen. Een maattekst die dicht bij een ruimte staat, wordt niet automatisch aan de buitencontour gekoppeld. De schaalnotitie 1:200 blijft een onafhankelijke kruiscontrole.
+
+Er is nog geen definitieve px/m-factor vastgesteld. Er wordt geen GLB gegenereerd totdat minimaal drie goed geïdentificeerde maatlijnen in beide hoofdrichtingen onderling overeenkomen. Het bron-GLB en de app-assets blijven ongewijzigd.
+
+
+## Heridentificatie zuidelijke maatlijnen – correctie op eerdere metingen – 2 december 2026
+
+De zuidelijke strook van de originele pagina-1-scan is opnieuw bekeken op volledige resolutie. Daarbij zijn de maatteksten en hun positie ten opzichte van de maatlijnen gecontroleerd. De eerdere verticale interpretaties van **6,20 m** en **6,34 m** waren onjuist: die getallen zijn niet de buitenmaten van de zuidhoeken. De maatvoering die bij de zuidelijke buitenhoeken hoort, leest **5,35 m links** en **5,34 m rechts**. De eerdere pixelafstanden van 190 px en 140 px mogen dus niet met 6,20 m en 6,34 m worden gedeeld.
+
+De zuidelijke maatketen laat nu onderling bruikbare controleparen zien:
+- Zuidwest buitenzijde: verticaal **5,35 m**; onderzijde **5,20 m**.
+- Zuidoost buitenzijde: verticaal **5,34 m**; onderzijde **5,37 m**.
+- De maatlijnlengten van deze vier korte buitenmaten zijn op het originele scanraster visueel circa **135–140 px**. Dat geeft een lokale indicatie van ongeveer **25,2–26,2 px/m**. De vier metingen zijn daarmee onderling consistent binnen de nauwkeurigheid waarmee de dunne maatlijn-eindpunten in deze scan kunnen worden aangewezen.
+
+De twee lange horizontale maten boven de zuidvleugel blijven leesbaar als **45,60 m** en **45,75 m**. De eerder opgegeven kandidaatpixelafstanden van circa 1180 en 1200 px komen overeen met ongeveer **25,9 en 26,2 px/m**. Dit sluit aan bij de korte zuidelijke controlematen; het eerdere verschil van circa 28% kwam voort uit het koppelen van verkeerde maatteksten aan de buitenmaatlijnen, niet uit aangetoonde sterke perspectiefvervorming.
+
+**Voorlopige conclusie:** de zuidelijke strook ondersteunt een schaal in de orde van **26 px/m**. Dit is nog geen definitieve kalibratie van het hele blad: de exacte eindpunten moeten nog nauwkeuriger worden vastgelegd en minstens één onafhankelijke verticale maatlijn elders op het plan moet dezelfde schaal bevestigen. De schaalnotitie 1:200 blijft een kruiscontrole. De eerdere beweringen dat de zuidwest- en zuidoost-buitenmaten 6,20 m en 6,34 m waren, zijn hiermee expliciet ingetrokken.
+
+Er is nog geen nieuwe GLB gemaakt. Het oorspronkelijke GLB, de app-assets en de bestaande proefbestanden zijn niet gewijzigd.
+
+
+## Onafhankelijke verticale schaalcontrole – 2 december 2026
+
+De originele pagina-1-scan is opnieuw bekeken op volledige resolutie, nu gericht op de westelijke vleugel. Daar staat een verticale maatketen langs de stalvakken. De maattekst **45,60 m** is in deze zone zichtbaar en vormt een kandidaat voor een onafhankelijke verticale controle naast de horizontale zuidvleugelmaten 45,60 m en 45,75 m.
+
+Belangrijke beperking: de dunne maatlijn en de exacte aansluiting op de eindmarkeringen zijn in de huidige scanweergave nog niet betrouwbaar genoeg af te bakenen om een reproduceerbaar pixelinterval te publiceren. Ik tel deze verticale maat daarom nog niet mee als een geslaagde schaalcontrole. De eerdere schaalindicatie van circa 26 px/m blijft voorlopig uitsluitend ondersteund door de zuidelijke maatketen en de lange horizontale kandidaten.
+
+Vervolg: de twee eindmarkeringen van de verticale 45,60 m-maatlijn op de originele rasterafbeelding afzonderlijk vastleggen en de pixelafstand berekenen. Daarna vergelijken met 45,60 m horizontaal. Als beide richtingen overeenkomen, kan een gemeenschappelijke schaalfactor worden vastgesteld; zo niet, dan moet eerst de scan/geometrische referentie worden onderzocht.
+
+Er is geen GLB gegenereerd of gewijzigd. Het bronmodel en de app-assets blijven ongewijzigd.
+
+
+## Hercontrole westelijke verticale maat – kandidaat 45,60 m ingetrokken – 2 december 2026
+
+De westelijke vleugel is opnieuw onderzocht met uitsneden die rechtstreeks uit de originele scan (3660 × 6002 px) zijn gemaakt. De eerdere koppeling van de maattekst **45,60 m** aan een verticale maatlijn van de westvleugel kan niet worden bevestigd. De tekst staat in een zone met meerdere parallelle maat- en hulplijnen; de twee eindmarkeringen van een bijbehorende verticale maatlijn zijn niet eenduidig te volgen. Daarom wordt deze kandidaat ingetrokken als onafhankelijke verticale schaalcontrole.
+
+In de volledige westelijke strook zijn wel andere lange maatteksten zichtbaar, waaronder **87,85 m** en **86,50 m** langs de lengterichting van de binnenplaats/hoofdstrook. Ook hiervoor zijn in deze stap de exacte eindpunten en de precieze maatlijnkoppeling nog niet bewezen. Ik gebruik deze waarden dus niet voor een pixel-per-meterberekening.
+
+Correctie op de vorige statusparagraaf “Onafhankelijke verticale schaalcontrole”: er is géén aangetoonde verticale maatlijn van 45,60 m vastgesteld. De zuidelijke indicatie van circa 26 px/m blijft voorlopig; zij is nog niet onafhankelijk in de verticale richting bevestigd. Er wordt geen GLB gegenereerd totdat de maatlijnidentificatie en de schaalcontrole in beide hoofdrichtingen reproduceerbaar zijn.
+
+Het bron-GLB, de app-assets en bestaande proefbestanden blijven ongewijzigd.
+
+
+## Nieuwe kandidaat voor verticale maatcontrole: westvleugel 90,66 m – 2 december 2026
+
+Na het intrekken van de onzekere 45,60 m-koppeling is de volledige westelijke vleugel opnieuw bekeken. In de maatketen langs de lange buitenzijde is de maattekst **90,66 m** zichtbaar. Deze maat lijkt betrekking te hebben op de lange lengterichting van de westelijke vleugel en is daarmee een betere kandidaat voor een onafhankelijke verticale controle dan de eerder gebruikte 45,60 m.
+
+De maatlijn is in een uitsnede uit de originele scan zichtbaar over vrijwel de gehele lengte van de vleugel. De eindpunten zijn in deze stap echter nog niet nauwkeurig genoeg geïsoleerd om een betrouwbare pixelafstand te publiceren: de maatketen bevat meerdere tussenliggende hulplijnen, maatstrepen en aansluitingen bij de hoekpartijen. Een ruwe afstand uit de uitvergrote uitsnede zou daarom schijnnauwkeurigheid geven.
+
+De status is dus:
+- **90,66 m**: leesbare kandidaat-maattekst langs de westelijke lengterichting.
+- Exacte twee eindpunten: nog te bevestigen op het originele scanraster.
+- Pixelafstand en px/m: nog niet vastgesteld.
+- De zuidelijke indicatie van circa 26 px/m blijft voorlopig en is nog niet onafhankelijk verticaal bevestigd.
+
+Vervolg: de twee buitenste eindmarkeringen van de 90,66 m-maatketen afzonderlijk lokaliseren op de volledige scan en controleren of de maat werkelijk de volledige westelijke lengte omvat. Pas daarna wordt de pixelafstand berekend en met de zuidelijke maatankers vergeleken. Er wordt geen GLB gegenereerd; bron-GLB en app-assets blijven ongewijzigd.
+
+
+## Controle verticale maatketen middenas – 90,66 m nog niet meetbaar – 2 december 2026
+
+De centrale verticale maatketen is op de originele pagina-1-scan opnieuw vergroot onderzocht. De maattekst leest als **90,66 m** en staat langs de centrale noord-zuidrichting van het plan. Deze maatketen is duidelijker zichtbaar dan de eerder onderzochte westelijke 45,60 m-kandidaat.
+
+De eindpunten zijn echter niet zonder interpretatie aan één maatlijn te koppelen. Aan de bovenzijde lopen meerdere horizontale constructie-, gevel- en hulplijnen dicht bij elkaar; aan de onderzijde kruist de maatketen eveneens meerdere lijnen en aansluitingen. De zichtbare markeringen kunnen daardoor niet met voldoende zekerheid als precies de twee eindmarkeringen van de 90,66 m-maat worden aangewezen. Een pixelafstand en px/m-uitkomst zouden op dit moment niet reproduceerbaar zijn.
+
+Conclusie:
+- 90,66 m is een leesbare kandidaat-maattekst bij de centrale verticale maatketen.
+- De maatlijnkoppeling en beide exacte eindpunten zijn nog niet bewezen.
+- Er wordt daarom geen verticale px/m-waarde berekend en de voorlopige circa 26 px/m uit de zuidelijke strook wordt niet als volledig gevalideerd beschouwd.
+
+De volgende bruikbare stap is niet nog een ruwe afstand schatten, maar de maatketen op de originele tekening vergelijken met de bijbehorende doorsnede-/asreferenties en vaststellen welke twee eindmarkeringen de maat 90,66 m begrenzen. Tot die tijd geen maatvaste GLB-generatie. Bron-GLB, app-assets en bestaande proefbestanden blijven ongewijzigd.
+
+
+## Verticale hoofdlengte 90,66 m op originele scan ingemeten – 2 december 2026
+
+De westelijke buitenzijde is nu op de volledige pagina-1-scan gecontroleerd met de maatketen onder de westvleugel. Anders dan bij de eerdere onzekere 45,60 m- en 90,66 m-kandidaten is hier de maatlijn zelf te volgen: de onderste gestreepte maatlijn loopt tussen twee duidelijke kruisvormige eindmarkeringen bij de uiterste hoek-/gevelreferenties van de westelijke vleugel. De maattekst **90,66 m** staat direct bij deze totale maatlijn.
+
+De maatlijn is in een uitsnede uit de originele scan gecontroleerd en teruggezet naar de coördinaten van het volledige raster (3660 × 6002 px). De eindmarkeringen liggen bij benadering op:
+- noordelijk eindpunt: (x ≈ 810, y ≈ 2455) px;
+- zuidelijk eindpunt: (x ≈ 812, y ≈ 5250) px.
+
+De verticale pixelafstand is daarmee circa **2795 px**. De daaruit volgende lokale schaal is:
+
+**2795 px ÷ 90,66 m = circa 30,83 px/m.**
+
+De maatlijn loopt over de volledige lengte tussen de twee buitenste hoekreferenties; de tussenliggende maatketen met deelmaten staat erboven en is niet als eindpunt van de totale maat gebruikt. De identificatie is daarmee aanzienlijk beter onderbouwd dan de eerdere verticale kandidaten.
+
+Belangrijke consequentie: deze uitkomst wijkt af van de eerder geschatte zuidelijke indicatie van circa 26 px/m. Die eerdere pixelafstanden van 135–140 px waren visuele benaderingen en zijn niet nauwkeurig genoeg om als schaalcontrole te blijven gelden. Ze worden daarom niet als bevestiging van 30,83 px/m beschouwd; de zuidelijke maatankers moeten opnieuw op dezelfde manier op hun exacte kruis-/pijlmarkeringen worden ingemeten.
+
+Voorlopige status: **30,83 px/m is nu een onderbouwde lokale schaal langs de westelijke hoofdlengte**, maar nog geen definitieve uniforme schaal voor het volledige blad. De volgende controle is een goed geïdentificeerde horizontale totale maatlijn met twee duidelijke eindmarkeringen. Pas als die onafhankelijk dezelfde schaal oplevert, wordt één gemeenschappelijke pixel-naar-metertransformatie vastgelegd. Er wordt nog geen GLB gegenereerd; bron-GLB en app-assets blijven ongewijzigd.
+
+
+## Eerste horizontale tegenmeting – zuidelijke maatketen 47,80 m en 47,95 m – 2 december 2026
+
+Als onafhankelijke tegenmeting op de verticale westelijke hoofdlengte van 90,66 m is de horizontale maatketen langs de zuidvleugel opnieuw op de originele pagina-1-scan bekeken. De lange maatteksten **47,80 m** en **47,95 m** zijn in de zuidelijke zone zichtbaar. Dit zijn de relevante kandidaten voor een horizontale controle; de eerdere aanduidingen 45,60 m en 45,75 m zijn niet als bewezen totale horizontale meetlijnen gehandhaafd.
+
+De scan laat in deze zone meerdere parallelle horizontale lijnen zien: buitenmaatlijnen, binnenmaatlijnen, hulplijnen en maatketens met deelmaten. Bij de huidige inspectie kan niet met voldoende zekerheid worden vastgesteld welke exacte twee eindstrepen bij elk van de maatteksten 47,80 m en 47,95 m horen. Daarom wordt nog geen pixelafstand en geen horizontale px/m-waarde gepubliceerd. Een afstand tussen alleen de zichtbare hoek- of gevelpunten zou niet noodzakelijk de gemaatvoerde afstand zijn.
+
+Stand van zaken:
+- Verticale westelijke maat 90,66 m: voorlopig ingemeten op circa 2795 px, dus circa 30,83 px/m; eindpunten zijn als buitenste maatmarkeringen geïnterpreteerd.
+- Horizontale zuidelijke kandidaten 47,80 m en 47,95 m: maatteksten leesbaar, maar de exacte bijbehorende eindmarkeringen zijn nog niet eenduidig vastgesteld.
+- Een uniforme schaalfactor voor het hele plan is dus nog niet bewezen.
+
+Vervolg: de zuidelijke maatketen afzonderlijk traceren op de volledige scan, met onderscheid tussen buitenste maatlijn, binnenste maatlijn en hulplijnen. Pas wanneer de twee eindmarkeringen van één horizontale maat ondubbelzinnig zijn geïdentificeerd, wordt de pixelafstand gemeten en vergeleken met 30,83 px/m. Er wordt geen GLB gegenereerd; bron-GLB en app-assets blijven ongewijzigd.
+
+
+## Interpretatie horizontale zuidmaatketen – twee afzonderlijke vleugelspanningen – 2 december 2026
+
+De zuidelijke maatketen is opnieuw in samenhang bekeken, inclusief beide helften van de onderzijde. Daarbij is een belangrijk onderscheid zichtbaar: **47,80 m** links en **47,95 m** rechts zijn afzonderlijke horizontale maatopschriften aan weerszijden van het centrale doorgangs-/middengebied. Ze vormen niet één doorlopende maatlijn van 95,75 m. De maatvoering lijkt per zijde de afstand tussen een buitenste hoekreferentie en een centrale dwarsreferentie te beschrijven.
+
+De horizontale lijnen lopen echter door meerdere constructie- en maatketens. De centrale referentie is niet simpelweg de zichtbare middengevel: er staan verspringende hulplijnen en maatverlengingen bij de centrale doorgang. Ook bij de buitenhoeken vallen de buitencontour, de korte hoekmaat (5,20 m links en 5,37 m rechts) en de lange maatketen dicht bij elkaar. Daarom zijn de exacte eindmarkeringen van de 47,80 m- en 47,95 m-maten nog niet betrouwbaar als pixelcoördinaten vastgelegd.
+
+Dit corrigeert de eerdere formulering waarin deze twee maten alleen als mogelijke horizontale totale maten werden genoemd. Ze moeten afzonderlijk per vleugelhelft worden gecontroleerd. Er wordt nog geen horizontale px/m-waarde berekend en de verticale indicatie 30,83 px/m is nog niet horizontaal bevestigd.
+
+Vervolg: de twee afzonderlijke maattrajecten op de originele scan terugplaatsen en per traject de maatverlengingen volgen tot hun eindmarkeringen; daarna de pixelafstand van elk traject afzonderlijk meten. Als beide horizontale uitkomsten onderling overeenkomen en aansluiten op de verticale controle, kan de schaal worden vastgesteld. Geen GLB gegenereerd; bron-GLB en app-assets blijven ongewijzigd.
+
+
+## Pixeltracering horizontale zuidmaattrajecten – voorlopige eindpunten – 2 december 2026
+
+De twee zuidelijke maattrajecten zijn nu op de originele pagina-1-scan (3660 × 6002 px) afzonderlijk teruggeplaatst. De onderste maatlijn is gevolgd, niet de hogere maatketen langs de gevel. De zichtbare maatverlengingen wijzen op twee trajecten:
+- links: maattekst **47,80 m**, van de buitenste zuidwestelijke maatverlenging naar de centrale referentie;
+- rechts: maattekst **47,95 m**, van de centrale referentie naar de buitenste zuidoostelijke maatverlenging.
+
+Op basis van de scan zijn de eindposities voorlopig ongeveer:
+- links: x ≈ 265 px tot x ≈ 1770 px; horizontale afstand circa **1505 px**;
+- rechts: x ≈ 1770 px tot x ≈ 3320 px; horizontale afstand circa **1550 px**.
+
+Dit geeft als ruwe lokale indicaties:
+- 1505 ÷ 47,80 ≈ **31,49 px/m**;
+- 1550 ÷ 47,95 ≈ **32,33 px/m**.
+
+Deze twee uitkomsten liggen dicht bij elkaar, maar zijn nog niet nauwkeurig genoeg om als bevestigde horizontale schaal te gelden. De maatverlengingen lopen bij het centrale doorgangsgebied samen met andere constructielijnen; de buitenste eindmarkeringen zijn dun en de exacte snijpunten moeten nog op subpixel-/lijnmiddelpuntniveau worden bepaald. De huidige benaderingen zijn daarom geen definitieve meetwaarden.
+
+Vergelijking met de verticale kandidaat 90,66 m (circa 30,83 px/m): de horizontale indicaties liggen ongeveer 2–5% hoger. Dat verschil kan nog door de benaderde eindpunten komen; het is geen bewijs voor scanvervorming en ook geen reden om de schaal al te corrigeren.
+
+Vervolg: de twee horizontale eindpunten en de twee verticale eindpunten met dezelfde lijnmiddelpuntmethode verfijnen, daarna de px/m-waarden opnieuw berekenen. Tot die controle is afgerond, blijft de gemeenschappelijke schaal onbewezen en wordt geen GLB gegenereerd. Bron-GLB en app-assets blijven ongewijzigd.
+
+
+## Verfijning horizontale zuidmaattrajecten op origineel raster – 2 december 2026
+
+De zuidelijke maatketen is opnieuw rechtstreeks uit de originele scan (3660 × 6002 px) uitgesneden, zonder tussentijdse herschaling. De maatverlengingen zijn gevolgd tot de verticale markeringen aan de uiteinden van de onderste maatlijn. De vorige grove schattingen van 1505 en 1550 px worden hiermee vervangen door de volgende voorlopige lijnmiddelpuntcoördinaten:
+
+- **47,80 m links:** westelijk eindpunt circa x=82 px; centraal eindpunt circa x=1592 px. Horizontale afstand circa **1510 px**. Schaal: 1510 / 47,80 = **31,59 px/m**.
+- **47,95 m rechts:** centraal eindpunt circa x=1754 px; oostelijk eindpunt circa x=3220 px. Horizontale afstand circa **1466 px**. Schaal: 1466 / 47,95 = **30,57 px/m**.
+
+De twee centrale eindpunten liggen niet op exact dezelfde x-coördinaat: de centrale doorgang/maatketen bevat een eigen breedte en verspringende hulplijnen. Daarom zijn de linker- en rechtertrajecten afzonderlijk gemeten en niet samengevoegd tot één totale maat.
+
+Vergelijking:
+- verticale 90,66 m-maat: circa 30,83 px/m (op basis van de eerder vastgelegde eindpunten);
+- horizontaal links: circa 31,59 px/m (+2,5%);
+- horizontaal rechts: circa 30,57 px/m (-0,8%).
+
+De rechter horizontale uitkomst sluit binnen circa 1% aan op de verticale meting. De linker uitkomst wijkt circa 2,5% af. Dat kan nog voortkomen uit de dunne maatverlengingen, de precieze positie van de kruis-/pijlmarkeringen of een lichte lokale schaalvariatie. Dit is voldoende om de eerdere zeer grove 26 px/m-indicatie te verwerpen, maar nog niet voldoende om één exacte uniforme schaalfactor voor het hele blad vast te leggen.
+
+Volgende controle: de verticale 90,66 m-eindpunten opnieuw met dezelfde lijnmiddelpuntmethode lokaliseren en controleren of de maat werkelijk tussen de twee gekozen uiterste markeringen loopt. Daarna kan worden besloten of een globale schaal rond 31 px/m verantwoord is, of dat lokale rectificatie nodig is. Geen GLB gegenereerd; bron-GLB en app-assets blijven ongewijzigd.
+
+
+## Correctie hercontrole verticale maat 90,66 m – 2 december 2026
+
+De eerder vastgelegde verticale pixelmeting van circa 2795 px (van ongeveer x=810, y=2455 tot x=812, y=5250) is **ingetrokken**. Bij hercontrole op de originele pagina-1-scan (3660 × 6002 px) blijkt dat deze x-positie samenvalt met een gebouwgevel/constructielijn en niet aantoonbaar met de bedoelde buitenste maatlijn. De eerder berekende 30,83 px/m is daarom geen geldige verticale schaalreferentie en mag niet worden gebruikt voor de modelbouw.
+
+De verticale maatvoering in dit gebied bevat meerdere parallelle gevel-, maat- en hulplijnen. De exacte maatlijn die bij het opschrift 90,66 m hoort, en vooral de twee bijbehorende eindmarkeringen, zijn met de huidige identificatie niet ondubbelzinnig vastgesteld. Er wordt daarom geen nieuwe verticale pixelafstand of px/m-waarde opgegeven.
+
+Gevolg voor de schaalbeoordeling: de eerdere vergelijking met 31,59 px/m (links) en 30,57 px/m (rechts) is vervallen. Ook deze horizontale waarden blijven voorlopig; hun eindmarkeringen zijn nog niet definitief bevestigd. Er is op dit moment **geen bewezen gemeenschappelijke schaalfactor**. Geen GLB gegenereerd; het oorspronkelijke GLB en de app-assets blijven ongewijzigd.
+
+Vervolg: eerst de volledige maatketen op de originele tekening identificeren aan de hand van de maattekst, hulplijnen en eindmarkeringen; pas daarna pixelafstanden meten. Niet terugvallen op de eerder gekozen x=810-gevelpositie.
+
+
+## Lokalisatie maatlijn 90,66 m – westelijke buitenzijde – 2 december 2026
+
+Het opschrift **90,66 m** is teruggevonden bij de buitenste verticale maatvoering aan de westzijde (links) van het stalcomplex. Het hoort niet bij de centrale doorgang en ook niet bij de gevelpositie x≈810 uit de eerdere onjuiste meting.
+
+De maatlijn is de buitenste, gestreepte verticale maatlijn links van de westelijke gevel. De relevante trajectgrenzen lijken de ster-/kruismarkeringen ter hoogte van de twee uiteinden van de rechte westelijke vleugelzijde te zijn: boven bij de overgang van de noordwestelijke schuine hoek naar de rechte westgevel, en onder bij de overgang van de rechte westgevel naar de zuidwestelijke schuine hoek. De daarnaast vermelde korte hoekmaten (boven circa 5,26 m en onder circa 5,35 m) horen bij afzonderlijke aansluitende maattrajecten en mogen niet in de 90,66 m worden opgenomen.
+
+Dit is nu de juiste maatlijn om verder te onderzoeken, maar de exacte lijnmiddelpuntcoördinaten van beide stermarkeringen zijn nog niet vastgesteld. Daarom wordt nog geen nieuwe pixelafstand of px/m-schaal berekend. De horizontale kandidaatmetingen blijven eveneens voorlopig. Er is nog geen bewezen gemeenschappelijke schaalfactor en er wordt geen GLB gegenereerd. Het oorspronkelijke GLB en de app-assets blijven ongewijzigd.
+
+Vervolg: op de originele scan de middelpunten van de bovenste en onderste stermarkering op deze buitenste maatlijn nauwkeurig bepalen, daarna de verticale afstand delen door 90,66 m en vergelijken met onafhankelijk vastgestelde horizontale maattrajecten.
+
+
+## Hertracering westelijke buitenmaat 90,66 m – voorlopige pixelmiddens – 2 december 2026
+
+De westelijke maatlijn is opnieuw bekeken op de originele pagina-1-scan (3660 × 6002 px), met afzonderlijke vergrotingen van de boven- en onderaansluiting. De maatlijn is nu te volgen als de buitenste verticale maatketen links van de westelijke gevel, met de ster-/kruismarkeringen bij de overgangen naar de schuine hoekdelen als uiterste referenties.
+
+Voorlopige middelpunten in de coördinaten van de originele scan:
+- bovenste markering: circa **(245, 2302) px**;
+- onderste markering: circa **(250, 5250) px**.
+
+De rechte afstand tussen deze benaderde middelpunten is circa **2948 px**. Gedeeld door de opgegeven maat 90,66 m geeft dit **32,52 px/m**. Dit is een nieuwe, beter aan de buitenste maatmarkeringen gekoppelde kandidaat en vervangt de eerdere foutieve verticale meting van 2795 px / 30,83 px/m.
+
+De uitkomst is nog voorlopig: de stermarkeringen zijn handgetekend en de exacte lijnmiddens kunnen enkele pixels verschuiven. Bovendien zijn de twee horizontale trajecten van 47,80 m en 47,95 m nog niet met dezelfde zekerheid aan hun eindmarkeringen gekoppeld. De voorlopige horizontale waarden 31,59 en 30,57 px/m wijken respectievelijk circa 2,9% en 6,4% af van 32,52 px/m. Dit is te veel om nu zonder nadere controle één uniforme schaal als bewezen te verklaren.
+
+Er is dus nog geen definitieve gemeenschappelijke schaalfactor. Geen GLB gegenereerd; het oorspronkelijke GLB en de app-assets blijven ongewijzigd.
+
+Vervolg: controleer de horizontale zuidmaattrajecten opnieuw op hun werkelijke eindmarkeringen, en bepaal daarna of een uniforme schaal rond 32,5 px/m door onafhankelijke maten wordt ondersteund.
+
+
+## Hercontrole horizontale zuidmaatvoering 47,80 m en 47,95 m – 2 december 2026
+
+De zuidelijke maatvoering is opnieuw op de originele scan bekeken met een brede uitsnede waarin zowel de westelijke hoek, het centrale bouwdeel als de oostelijke hoek zichtbaar zijn. De eerdere pixelcoördinaten (47,80 m: x≈82–1592; 47,95 m: x≈1754–3220) zijn **niet bruikbaar als bevestigde eindpunten**. Ze zijn niet aantoonbaar gekoppeld aan de twee eindmarkeringen van de maattrajecten en worden daarom ingetrokken als meetbasis.
+
+De tekening laat zien dat de maatteksten 47,80 m en 47,95 m onder de zuidelijke vleugelhelften staan, maar dat de maatketens in de buurt van het midden worden onderbroken/versprongen door het centrale bouwdeel en bij de buitenhoeken door de afzonderlijke hoekmaten (west circa 5,20 m; oost circa 5,37 m). De lange maattrajecten moeten daarom worden gevolgd via hun eigen maatverlengingen en eindmarkeringen, niet via de zichtbare geveluiteinden of de eerdere geschatte x-coördinaten.
+
+In deze hercontrole zijn de maatteksten en hun globale positie bevestigd, maar zijn de exacte twee eindmarkeringen van elk 47,80 m- en 47,95 m-traject nog niet met voldoende zekerheid geïdentificeerd. Er worden daarom geen nieuwe horizontale pixelafstanden of px/m-waarden opgegeven. De verticale kandidaat 32,52 px/m blijft voorlopig; hij is nog niet onafhankelijk horizontaal bevestigd.
+
+Conclusie: er is nog geen bewezen gemeenschappelijke schaalfactor. Geen GLB gegenereerd; het oorspronkelijke GLB en de app-assets blijven ongewijzigd.
+
+Vervolg: de zuidelijke maatketen segment voor segment traceren vanaf de ster-/kruismarkeringen en hulplijnen, eerst links (47,80 m), daarna rechts (47,95 m). Pas na vaststelling van alle vier eindpunten opnieuw rekenen.
+
+
+## Tracering linker zuidmaat 47,80 m – identificatie maatlijn – 2 december 2026
+
+De linker zuidmaat is opnieuw bekeken op de volledige scanuitsnede (oorspronkelijke coördinaten, zonder afzonderlijke herschaling). Het opschrift **47,80 m** hoort bij de onderste horizontale buitenmaatlijn onder de zuidelijke gevel, niet bij de hogere maatketen direct langs de gevel. De maatlijn begint aan de westzijde bij de buitenste maatverlenging naast de schuine zuidwesthoek en loopt oostwaarts tot de centrale referentie bij het middengebied.
+
+Belangrijk bij de tracering: de eerste verticale hulplijnen en korte maatsegmenten boven de lijn (waaronder de 5,60 m-, 20,20 m- en 6,75 m-aanduidingen) zijn deel-/gevelmaten en zijn niet de eindpunten van de totale maat 47,80 m. De buitenmaatlijn loopt voorbij deze tussenliggende aanduidingen. De vorige voorlopige pixelcoördinaten x≈82 en x≈1592 zijn daarom niet als definitieve eindpunten bevestigd.
+
+De twee eindmarkeringen zijn in deze stap nog niet exact genoeg op lijnmiddelpuntniveau vastgelegd om een nieuwe px-afstand te publiceren. Er wordt dus nog geen nieuwe horizontale schaalwaarde berekend. De verticale kandidaat 32,52 px/m blijft voorlopig en is nog niet horizontaal bevestigd.
+
+Vervolg: de westelijke buitenste maatverlenging en de centrale eindmarkering van de 47,80 m-lijn afzonderlijk op de originele scan lokaliseren; daarna dezelfde methode toepassen op 47,95 m. Geen GLB gegenereerd; bron-GLB en app-assets blijven ongewijzigd.
