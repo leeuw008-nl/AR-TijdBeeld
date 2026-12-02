@@ -131,3 +131,14 @@ De twee lange horizontale maten boven de zuidvleugel blijven leesbaar als **45,6
 **Voorlopige conclusie:** de zuidelijke strook ondersteunt een schaal in de orde van **26 px/m**. Dit is nog geen definitieve kalibratie van het hele blad: de exacte eindpunten moeten nog nauwkeuriger worden vastgelegd en minstens één onafhankelijke verticale maatlijn elders op het plan moet dezelfde schaal bevestigen. De schaalnotitie 1:200 blijft een kruiscontrole. De eerdere beweringen dat de zuidwest- en zuidoost-buitenmaten 6,20 m en 6,34 m waren, zijn hiermee expliciet ingetrokken.
 
 Er is nog geen nieuwe GLB gemaakt. Het oorspronkelijke GLB, de app-assets en de bestaande proefbestanden zijn niet gewijzigd.
+
+
+## Onafhankelijke verticale schaalcontrole – 2 december 2026
+
+De originele pagina-1-scan is opnieuw bekeken op volledige resolutie, nu gericht op de westelijke vleugel. Daar staat een verticale maatketen langs de stalvakken. De maattekst **45,60 m** is in deze zone zichtbaar en vormt een kandidaat voor een onafhankelijke verticale controle naast de horizontale zuidvleugelmaten 45,60 m en 45,75 m.
+
+Belangrijke beperking: de dunne maatlijn en de exacte aansluiting op de eindmarkeringen zijn in de huidige scanweergave nog niet betrouwbaar genoeg af te bakenen om een reproduceerbaar pixelinterval te publiceren. Ik tel deze verticale maat daarom nog niet mee als een geslaagde schaalcontrole. De eerdere schaalindicatie van circa 26 px/m blijft voorlopig uitsluitend ondersteund door de zuidelijke maatketen en de lange horizontale kandidaten.
+
+Vervolg: de twee eindmarkeringen van de verticale 45,60 m-maatlijn op de originele rasterafbeelding afzonderlijk vastleggen en de pixelafstand berekenen. Daarna vergelijken met 45,60 m horizontaal. Als beide richtingen overeenkomen, kan een gemeenschappelijke schaalfactor worden vastgesteld; zo niet, dan moet eerst de scan/geometrische referentie worden onderzocht.
+
+Er is geen GLB gegenereerd of gewijzigd. Het bronmodel en de app-assets blijven ongewijzigd.
