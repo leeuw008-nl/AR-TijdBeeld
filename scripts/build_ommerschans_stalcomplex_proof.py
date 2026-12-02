@@ -218,8 +218,8 @@ def segment_wall(name, p0, p1, z0=0.0, z1=4.4, thickness=.55, mat=stone):
 # rond de vier hoekuitsneden op pagina 1 van de bouwtekening.
 # Per hoek: (horizontale terugligging langs x, verticale terugligging langs y).
 CORNER_DIMENSIONS = {
-    (-1,  1): (5.26, 5.26),  # noordwest
-    ( 1,  1): (5.76, 5.26),  # noordoost
+    (-1,  1): (5.30, 5.26),  # noordwest
+    ( 1,  1): (5.16, 5.26),  # noordoost
     (-1, -1): (5.20, 5.45),  # zuidwest
     ( 1, -1): (5.37, 5.44),  # zuidoost
 }
@@ -253,7 +253,7 @@ info={
  "source_glb":str(SRC.relative_to(ROOT)),
  "source_preserved":True,
  "output":str(OUT.relative_to(ROOT)),
- "changes":["vier buitengevels opnieuw opgebouwd met onregelmatige openingen","hoge meerdelige ramen en afzonderlijke deuropeningen","brede hoofdpoort met gemodelleerde boog waarvan de kruin exact op 4,4 m aansluit op de gevel","twee binnenplaats-stalblokken met stalverdelingen","vier diagonaal afgeschuinde buitenhoeken met afzonderlijke maatvoering: NW 5,26×5,26 m; NO 5,76×5,26 m; ZW 5,20×5,45 m; ZO 5,37×5,44 m","vier diagonale binnenhoekaansluitingen met een vrije doorgang van 1,4 m","centrale kleine voorzieningen"],
+ "changes":["vier buitengevels opnieuw opgebouwd met onregelmatige openingen","hoge meerdelige ramen en afzonderlijke deuropeningen","brede hoofdpoort met gemodelleerde boog waarvan de kruin exact op 4,4 m aansluit op de gevel","twee binnenplaats-stalblokken met stalverdelingen","vier diagonaal afgeschuinde buitenhoeken met afzonderlijke maatvoering: NW 5,30×5,26 m; NO 5,16×5,26 m; ZW 5,20×5,45 m; ZO 5,37×5,44 m","vier diagonale binnenhoekaansluitingen met een vrije doorgang van 1,4 m","centrale kleine voorzieningen"],
  "limitations":["openingposities en binnenplaatsblokken zijn eerste interpretatie van de historische plattegrond en gevelillustratie","binnenwanden, deuropeningen en dakafschuiningen van de vier hoekruimten moeten nog afzonderlijk worden uitgewerkt","maatlijnen moeten nog exact worden ingemeten","veranda en dakdetails worden in een volgende geometrische iteratie uitgewerkt","boogkroon begrensd op de bovenzijde van de gevel (4,4 m)"]
 }
 META.write_text(json.dumps(info,indent=2,ensure_ascii=False),encoding="utf-8")
