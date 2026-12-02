@@ -142,3 +142,14 @@ Belangrijke beperking: de dunne maatlijn en de exacte aansluiting op de eindmark
 Vervolg: de twee eindmarkeringen van de verticale 45,60 m-maatlijn op de originele rasterafbeelding afzonderlijk vastleggen en de pixelafstand berekenen. Daarna vergelijken met 45,60 m horizontaal. Als beide richtingen overeenkomen, kan een gemeenschappelijke schaalfactor worden vastgesteld; zo niet, dan moet eerst de scan/geometrische referentie worden onderzocht.
 
 Er is geen GLB gegenereerd of gewijzigd. Het bronmodel en de app-assets blijven ongewijzigd.
+
+
+## Hercontrole westelijke verticale maat – kandidaat 45,60 m ingetrokken – 2 december 2026
+
+De westelijke vleugel is opnieuw onderzocht met uitsneden die rechtstreeks uit de originele scan (3660 × 6002 px) zijn gemaakt. De eerdere koppeling van de maattekst **45,60 m** aan een verticale maatlijn van de westvleugel kan niet worden bevestigd. De tekst staat in een zone met meerdere parallelle maat- en hulplijnen; de twee eindmarkeringen van een bijbehorende verticale maatlijn zijn niet eenduidig te volgen. Daarom wordt deze kandidaat ingetrokken als onafhankelijke verticale schaalcontrole.
+
+In de volledige westelijke strook zijn wel andere lange maatteksten zichtbaar, waaronder **87,85 m** en **86,50 m** langs de lengterichting van de binnenplaats/hoofdstrook. Ook hiervoor zijn in deze stap de exacte eindpunten en de precieze maatlijnkoppeling nog niet bewezen. Ik gebruik deze waarden dus niet voor een pixel-per-meterberekening.
+
+Correctie op de vorige statusparagraaf “Onafhankelijke verticale schaalcontrole”: er is géén aangetoonde verticale maatlijn van 45,60 m vastgesteld. De zuidelijke indicatie van circa 26 px/m blijft voorlopig; zij is nog niet onafhankelijk in de verticale richting bevestigd. Er wordt geen GLB gegenereerd totdat de maatlijnidentificatie en de schaalcontrole in beide hoofdrichtingen reproduceerbaar zijn.
+
+Het bron-GLB, de app-assets en bestaande proefbestanden blijven ongewijzigd.
