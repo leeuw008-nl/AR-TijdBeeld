@@ -476,3 +476,8 @@ De door de gebruiker aangeleverde doorsnede is op afbeeldingspixels nagemeten. D
 - Berekende dakhelling: **circa 13,9°**.
 
 De horizontale projectie en schuine lengte staan niet als afzonderlijke maat op de tekening; het zijn afleidingen uit de pixelschaal. Door lijnbreedte, scanvervorming en keuze van de dakrand-eindpunten moeten deze als benaderingen worden behandeld. De plattegronddiepte van 1,75 m blijft de maat van het cabineblok; de circa 1,86 m betreft de dakprojectie in deze doorsnede en suggereert beperkte overstek. De GLB-proef mag deze waarden als voorlopige geometrische maatvoering gebruiken, maar moet ze als geschat markeren. Bron-GLB en app-assets blijven ongewijzigd.
+
+
+## Correctie voorwand privaat — 2 december 2026
+
+Bij controle van de eerste zelfstandige privaat-proef is vastgesteld dat de voorwand in het bouwscript ten onrechte verticaal was gemodelleerd. De doorsnede laat zien dat de voorzijde naar voren helt. Het script is daarom aangepast: de bovenrand van de voorwand staat voorlopig circa **0,08 m naar voren** ten opzichte van de voet. Deze verplaatsing is op basis van de zichtbare scheefstand in de aangeleverde doorsnede uit pixels afgeleid en is **geen expliciet bemate maat**. De waarde is dus voorlopig en moet in een render naast de bronafbeelding worden gecontroleerd. De achterwand blijft verticaal in deze proef. De eerdere GLB-build #75 is met de oude verticale voorwand gebouwd en geldt niet als geometrisch goedgekeurd. Nieuwe build vereist na deze scriptcorrectie. Bron-GLB en app-assets zijn niet gewijzigd.
