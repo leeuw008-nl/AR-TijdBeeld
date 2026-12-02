@@ -437,3 +437,10 @@ De detailuitsnede van de originele pagina-1-scan is gebruikt om de plattegrondon
 - De maatlijnen en de 0,88 m-referentieafstand zijn niet als onderdeel van de fysieke buitencontour opgenomen.
 
 Dit is een eerste handmatige pixeltracering op de detailuitsnede. De coördinaten zijn nadrukkelijk nog niet metrisch gekalibreerd en nog niet gekoppeld aan het globale assenstelsel van het complex. De lijnposities en wanddiktes moeten op de originele volledige scan worden verfijnd. Ook zijn er geen hoogtes of dakvormen toegevoegd. Er is nog geen GLB gegenereerd of gewijzigd; het bron-GLB en de app-assets blijven onaangeroerd.
+
+
+## Correctie maat privaat na herlezing originele detailuitsnede — 2 december 2026
+
+Bij herlezing van de originele uitsnede `privaat-close.png` is vastgesteld dat de verticale maattekst naast het cabineblok **1,75 m** leest, niet 2,75 m. De juiste buitenmaat van het privaat/cabineblok is dus **3,65 × 1,75 m**. De maat **0,88 m** is een afzonderlijke afstand tot de achterliggende referentielijn en wordt niet bij de dieptemaat opgeteld.
+
+De eerdere statusnotitie waarin 2,75 m werd vermeld, is hiermee expliciet gecorrigeerd. De machineleesbare geometriespecificatie `privaat_mestbak_geometrie.json` is bijgewerkt. De mestbak blijft als twee tegenover elkaar liggende U-vormige wanddelen vastgelegd, conform de tekening; dit is geen gesloten rechthoek. Er is nog geen GLB gegenereerd of gewijzigd.
