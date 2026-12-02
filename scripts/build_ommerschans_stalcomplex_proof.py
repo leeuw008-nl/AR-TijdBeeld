@@ -74,15 +74,15 @@ south=[(-34,2.1,1.0,3.55,"window"),(-23,2.0,0,2.35,"door"),
        (25.5,2.0,1.0,3.55,"window"),(37.0,2.0,0,2.35,"door")]
 # Main gateway opening is wide and high; arched crown represented by stepped voussoir blocks.
 south.append((0,5.2,0,3.25,"gate"))
-wall_x("South historic facade",-46,-40.70,40.70,south)
+wall_x("South historic facade",-46,-40.80,40.63,south)
 # North facade: staggered openings rather than a repeated grid.
 north=[(-37,2,1,3.55,"window"),(-27,2,1,3.55,"window"),(-15,2,0,2.35,"door"),
        (-5,2,1,3.55,"window"),(7,2,1,3.55,"window"),(19,2,0,2.35,"door"),(33,2,1,3.55,"window")]
-wall_x("North historic facade",46,-40.70,40.70,north)
+wall_x("North historic facade",46,-40.74,40.24,north)
 west=[(-24,2,1,3.55,"window"),(-12,2,0,2.35,"door"),(1,2,1,3.55,"window"),(16,2,1,3.55,"window"),(26,2,0,2.35,"door")]
 east=[(-25,2,1,3.55,"window"),(-13,2,1,3.55,"window"),(0,2,0,2.35,"door"),(13,2,1,3.55,"window"),(25,2,1,3.55,"window")]
-wall_y("West historic facade",-46,-40.74,40.74,west)
-wall_y("East historic facade",46,-40.74,40.74,east)
+wall_y("West historic facade",-46,-40.55,40.74,west)
+wall_y("East historic facade",46,-40.56,40.74,east)
 
 # Gate piers and a masonry arch ring above the wide opening.
 box("Hoofdpoort linker penant",(-3.05,-46,1.72),(.75,.7,3.44))
@@ -214,16 +214,24 @@ def segment_wall(name, p0, p1, z0=0.0, z1=4.4, thickness=.55, mat=stone):
     m.visual=trimesh.visual.TextureVisuals(material=mat)
     scene.add_geometry(m,geom_name=name,node_name=name)
 
-# Buitencontour volgens de twee afzonderlijke maatlijnen op de 1895-tekening:
-# 5,30 m horizontaal en 5,26 m verticaal (buitenmaat 92 m = ±46 m).
-CHAMFER_X_M=5.30
-CHAMFER_Y_M=5.26
-CORNER_START_X=46.0-CHAMFER_X_M
-CORNER_START_Y=46.0-CHAMFER_Y_M
-for sx in (-1,1):
-    for sy in (-1,1):
-        segment_wall(f"Buitenhoek diagonaal {sx}_{sy}",
-                     (sx*CORNER_START_X,sy*46),(sx*46,sy*CORNER_START_Y),thickness=.55)
+# Afzonderlijke maatvoering per hoek, rechtstreeks afgelezen van de maatlijnen
+# rond de vier hoekuitsneden op pagina 1 van de bouwtekening.
+# Per hoek: (horizontale terugligging langs x, verticale terugligging langs y).
+CORNER_DIMENSIONS = {
+    (-1,  1): (5.26, 5.26),  # noordwest
+    ( 1,  1): (5.76, 5.26),  # noordoost
+    (-1, -1): (5.20, 5.45),  # zuidwest
+    ( 1, -1): (5.37, 5.44),  # zuidoost
+}
+for (sx, sy), (cut_x, cut_y) in CORNER_DIMENSIONS.items():
+    x_start = 46.0 - cut_x
+    y_start = 46.0 - cut_y
+    segment_wall(
+        f"Buitenhoek diagonaal {sx}_{sy}",
+        (sx*x_start, sy*46.0),
+        (sx*46.0, sy*y_start),
+        thickness=.55
+    )
 
 # Diagonale wanden aan de binnenplaatszijde; per hoek blijft 1,4 m vrij.
 for sx in (-1,1):
@@ -245,8 +253,8 @@ info={
  "source_glb":str(SRC.relative_to(ROOT)),
  "source_preserved":True,
  "output":str(OUT.relative_to(ROOT)),
- "changes":["vier buitengevels opnieuw opgebouwd met onregelmatige openingen","hoge meerdelige ramen en afzonderlijke deuropeningen","brede hoofdpoort met gemodelleerde boog waarvan de kruin exact op 4,4 m aansluit op de gevel","twee binnenplaats-stalblokken met stalverdelingen","vier diagonaal afgeschuinde buitenhoeken met 5,30 m horizontale en 5,26 m verticale maatvoering volgens de maatlijnen op de 1895-tekening","vier diagonale binnenhoekaansluitingen met een vrije doorgang van 1,4 m","centrale kleine voorzieningen"],
- "limitations":["openingposities en binnenplaatsblokken zijn eerste interpretatie van de historische plattegrond en gevelillustratie","buitenhoekmaten 5,30 m horizontaal en 5,26 m verticaal overgenomen van de maatlijnen op de 1895-tekening; binnenwanden en dakafschuiningen van de hoekruimten moeten nog afzonderlijk worden uitgewerkt","maatlijnen moeten nog exact worden ingemeten","veranda en dakdetails worden in een volgende geometrische iteratie uitgewerkt","boogkroon begrensd op de bovenzijde van de gevel (4,4 m)"]
+ "changes":["vier buitengevels opnieuw opgebouwd met onregelmatige openingen","hoge meerdelige ramen en afzonderlijke deuropeningen","brede hoofdpoort met gemodelleerde boog waarvan de kruin exact op 4,4 m aansluit op de gevel","twee binnenplaats-stalblokken met stalverdelingen","vier diagonaal afgeschuinde buitenhoeken met afzonderlijke maatvoering: NW 5,26×5,26 m; NO 5,76×5,26 m; ZW 5,20×5,45 m; ZO 5,37×5,44 m","vier diagonale binnenhoekaansluitingen met een vrije doorgang van 1,4 m","centrale kleine voorzieningen"],
+ "limitations":["openingposities en binnenplaatsblokken zijn eerste interpretatie van de historische plattegrond en gevelillustratie","binnenwanden, deuropeningen en dakafschuiningen van de vier hoekruimten moeten nog afzonderlijk worden uitgewerkt","maatlijnen moeten nog exact worden ingemeten","veranda en dakdetails worden in een volgende geometrische iteratie uitgewerkt","boogkroon begrensd op de bovenzijde van de gevel (4,4 m)"]
 }
 META.write_text(json.dumps(info,indent=2,ensure_ascii=False),encoding="utf-8")
 print("PROOF_GLB",OUT,OUT.stat().st_size)
