@@ -226,3 +226,24 @@ De horizontale lijnen lopen echter door meerdere constructie- en maatketens. De 
 Dit corrigeert de eerdere formulering waarin deze twee maten alleen als mogelijke horizontale totale maten werden genoemd. Ze moeten afzonderlijk per vleugelhelft worden gecontroleerd. Er wordt nog geen horizontale px/m-waarde berekend en de verticale indicatie 30,83 px/m is nog niet horizontaal bevestigd.
 
 Vervolg: de twee afzonderlijke maattrajecten op de originele scan terugplaatsen en per traject de maatverlengingen volgen tot hun eindmarkeringen; daarna de pixelafstand van elk traject afzonderlijk meten. Als beide horizontale uitkomsten onderling overeenkomen en aansluiten op de verticale controle, kan de schaal worden vastgesteld. Geen GLB gegenereerd; bron-GLB en app-assets blijven ongewijzigd.
+
+
+## Pixeltracering horizontale zuidmaattrajecten – voorlopige eindpunten – 2 december 2026
+
+De twee zuidelijke maattrajecten zijn nu op de originele pagina-1-scan (3660 × 6002 px) afzonderlijk teruggeplaatst. De onderste maatlijn is gevolgd, niet de hogere maatketen langs de gevel. De zichtbare maatverlengingen wijzen op twee trajecten:
+- links: maattekst **47,80 m**, van de buitenste zuidwestelijke maatverlenging naar de centrale referentie;
+- rechts: maattekst **47,95 m**, van de centrale referentie naar de buitenste zuidoostelijke maatverlenging.
+
+Op basis van de scan zijn de eindposities voorlopig ongeveer:
+- links: x ≈ 265 px tot x ≈ 1770 px; horizontale afstand circa **1505 px**;
+- rechts: x ≈ 1770 px tot x ≈ 3320 px; horizontale afstand circa **1550 px**.
+
+Dit geeft als ruwe lokale indicaties:
+- 1505 ÷ 47,80 ≈ **31,49 px/m**;
+- 1550 ÷ 47,95 ≈ **32,33 px/m**.
+
+Deze twee uitkomsten liggen dicht bij elkaar, maar zijn nog niet nauwkeurig genoeg om als bevestigde horizontale schaal te gelden. De maatverlengingen lopen bij het centrale doorgangsgebied samen met andere constructielijnen; de buitenste eindmarkeringen zijn dun en de exacte snijpunten moeten nog op subpixel-/lijnmiddelpuntniveau worden bepaald. De huidige benaderingen zijn daarom geen definitieve meetwaarden.
+
+Vergelijking met de verticale kandidaat 90,66 m (circa 30,83 px/m): de horizontale indicaties liggen ongeveer 2–5% hoger. Dat verschil kan nog door de benaderde eindpunten komen; het is geen bewijs voor scanvervorming en ook geen reden om de schaal al te corrigeren.
+
+Vervolg: de twee horizontale eindpunten en de twee verticale eindpunten met dezelfde lijnmiddelpuntmethode verfijnen, daarna de px/m-waarden opnieuw berekenen. Tot die controle is afgerond, blijft de gemeenschappelijke schaal onbewezen en wordt geen GLB gegenereerd. Bron-GLB en app-assets blijven ongewijzigd.
