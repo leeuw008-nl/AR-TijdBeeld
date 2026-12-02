@@ -215,3 +215,14 @@ Stand van zaken:
 - Een uniforme schaalfactor voor het hele plan is dus nog niet bewezen.
 
 Vervolg: de zuidelijke maatketen afzonderlijk traceren op de volledige scan, met onderscheid tussen buitenste maatlijn, binnenste maatlijn en hulplijnen. Pas wanneer de twee eindmarkeringen van één horizontale maat ondubbelzinnig zijn geïdentificeerd, wordt de pixelafstand gemeten en vergeleken met 30,83 px/m. Er wordt geen GLB gegenereerd; bron-GLB en app-assets blijven ongewijzigd.
+
+
+## Interpretatie horizontale zuidmaatketen – twee afzonderlijke vleugelspanningen – 2 december 2026
+
+De zuidelijke maatketen is opnieuw in samenhang bekeken, inclusief beide helften van de onderzijde. Daarbij is een belangrijk onderscheid zichtbaar: **47,80 m** links en **47,95 m** rechts zijn afzonderlijke horizontale maatopschriften aan weerszijden van het centrale doorgangs-/middengebied. Ze vormen niet één doorlopende maatlijn van 95,75 m. De maatvoering lijkt per zijde de afstand tussen een buitenste hoekreferentie en een centrale dwarsreferentie te beschrijven.
+
+De horizontale lijnen lopen echter door meerdere constructie- en maatketens. De centrale referentie is niet simpelweg de zichtbare middengevel: er staan verspringende hulplijnen en maatverlengingen bij de centrale doorgang. Ook bij de buitenhoeken vallen de buitencontour, de korte hoekmaat (5,20 m links en 5,37 m rechts) en de lange maatketen dicht bij elkaar. Daarom zijn de exacte eindmarkeringen van de 47,80 m- en 47,95 m-maten nog niet betrouwbaar als pixelcoördinaten vastgelegd.
+
+Dit corrigeert de eerdere formulering waarin deze twee maten alleen als mogelijke horizontale totale maten werden genoemd. Ze moeten afzonderlijk per vleugelhelft worden gecontroleerd. Er wordt nog geen horizontale px/m-waarde berekend en de verticale indicatie 30,83 px/m is nog niet horizontaal bevestigd.
+
+Vervolg: de twee afzonderlijke maattrajecten op de originele scan terugplaatsen en per traject de maatverlengingen volgen tot hun eindmarkeringen; daarna de pixelafstand van elk traject afzonderlijk meten. Als beide horizontale uitkomsten onderling overeenkomen en aansluiten op de verticale controle, kan de schaal worden vastgesteld. Geen GLB gegenereerd; bron-GLB en app-assets blijven ongewijzigd.
