@@ -408,3 +408,21 @@ Geen GLB gegenereerd. Bron-GLB en app-assets blijven ongewijzigd.
 - De inspectieworkflow is aangepast om per PDF-pagina de oorspronkelijke ingesloten afbeeldingen rechtstreeks uit het PDF-bestand te extraheren en hun pixelafmetingen, kleurinformatie en bestandsgrootte in het inspectierapport op te nemen.
 - De workflow bewaart deze bronafbeeldingen als apart artifact. De automatische GLB-proefbouw is tijdelijk uitgeschakeld zolang de maatvoering en schaal niet onafhankelijk zijn bevestigd. Het bestaande bron-PDF en bron-GLB zijn niet gewijzigd.
 - De oorspronkelijke afbeeldingsresolutie en eventuele vectorinhoud kunnen pas worden beoordeeld na voltooiing en inspectie van het nieuwe workflow-artifact. Er is nog geen conclusie over een scherpere bron gemaakt.
+
+
+## Privaatgebouw en mestbak op de binnenplaats — brontracering — 2 december 2026
+
+De originele ingesloten scan van pagina 1 (3659 × 6001 px) is op de centrale binnenplaats uitvergroot. Daarop zijn het afzonderlijke gebouw met het opschrift **“Privaat”** en de daaronder getekende **“Mestbak”** herkenbaar. Deze onderdelen worden als afzonderlijke objecten opgenomen in de reconstructie; de mestbak wordt dus niet als onderdeel van het privaatgebouw gemodelleerd.
+
+Afleesbare gegevens van het privaatgebouw:
+- Bovenmaat: **3,65 m**.
+- Dieptemaat van het getekende blok met de drie cabines: **2,75 m**.
+- De maat **0,88 m** staat tussen de achterliggende referentielijn en de achterzijde van het cabineblok; deze maat mag niet zonder meer bij de gebouwdiepte worden opgeteld.
+- De plattegrond toont **drie naast elkaar gelegen cabines**, twee tussenwanden en **drie afzonderlijk getekende toiletpotten**.
+- Een leiding/afvoer is schematisch naar een afzonderlijk aansluitpunt getekend. Dit wordt als broninformatie bewaard; de precieze technische uitvoering is niet volledig uit deze plattegrond af te leiden.
+
+De afzonderlijke mestbak is op dezelfde plattegrond bemaat op **4,60 m × 3,50 m**. De contour is U-vormig/open aan één zijde in de tekening; die vorm moet behouden blijven en mag niet als een gesloten rechthoek worden vereenvoudigd.
+
+De plattegrond legt de horizontale indeling en onderlinge positie vast, maar bevat hier geen betrouwbare gevelaanzichten of hoogtematen voor het privaat. Hoogte, dakvorm, materiaal en exacte deur-/toegangsuitwerking blijven daarom onbevestigd totdat een aanvullende historische afbeelding of maatbron die gegevens ondersteunt. De foto’s op pagina 2 en 3 tonen het hoofdgebouw, niet het privaatgebouw, en worden niet als bewijs voor de vorm van het privaat gebruikt.
+
+De locatie van het privaat en de mestbak is zichtbaar midden op de binnenplaats. De exacte metrische plaatsing in het globale assenstelsel wordt pas vastgelegd nadat de schaal en coördinatentransformatie van de volledige plattegrond zijn gevalideerd. Er wordt in deze stap geen GLB gegenereerd of gewijzigd. Het bestaande bron-GLB en de app-assets blijven onaangeroerd.
