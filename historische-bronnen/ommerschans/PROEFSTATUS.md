@@ -401,3 +401,10 @@ Geen GLB gegenereerd. Bron-GLB en app-assets blijven ongewijzigd.
 - De vermoedelijke grensmarkeringen zijn op deze uitsnede niet eenduidig genoeg aan uitsluitend de maat 47,80 m te koppelen. Daarom is geen horizontale pixelafstand berekend en kan 30,86 px/m niet onafhankelijk bevestigd of verworpen worden.
 - De verticale waarde 30,86 px/m blijft dus uitsluitend een voorlopige kandidaat op basis van de westelijke 90,66 m-maat. Geen definitieve schaal, geen maatvaste geometrie en geen nieuw GLB.
 - Vervolgcontrole moet de volledige maatketen op een hogere-resolutie bron of een duidelijker scan vergelijken, met expliciete identificatie van beide eindmarkeringen en controle op eventuele scanvervorming.
+
+
+### Bronkwaliteit bouwtekening — onderzoek naar oorspronkelijke ingesloten scan — 2 december 2026
+- Het PDF-bestand `Hoofdgebouw-Ommerschans.pdf` is aanwezig op de proefbranch (4.205.896 bytes; blob SHA `56085232013c3e6b22754e971c869285984e9a9d`). De eerdere inspectie-artifact bevatte PNG's die met PyMuPDF op 2× zijn gerenderd; die PNG-resolutie bewijst op zichzelf niet wat de oorspronkelijke ingesloten scanresolutie is.
+- De inspectieworkflow is aangepast om per PDF-pagina de oorspronkelijke ingesloten afbeeldingen rechtstreeks uit het PDF-bestand te extraheren en hun pixelafmetingen, kleurinformatie en bestandsgrootte in het inspectierapport op te nemen.
+- De workflow bewaart deze bronafbeeldingen als apart artifact. De automatische GLB-proefbouw is tijdelijk uitgeschakeld zolang de maatvoering en schaal niet onafhankelijk zijn bevestigd. Het bestaande bron-PDF en bron-GLB zijn niet gewijzigd.
+- De oorspronkelijke afbeeldingsresolutie en eventuele vectorinhoud kunnen pas worden beoordeeld na voltooiing en inspectie van het nieuwe workflow-artifact. Er is nog geen conclusie over een scherpere bron gemaakt.
