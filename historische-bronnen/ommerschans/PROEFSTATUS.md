@@ -47,3 +47,17 @@ De juiste vervolgstap is nu vastgelegd als meetprocedure:
 5. Pas na die controle worden de buitencontour en de vier hoekuitsneden in één gedeeld coördinatenstelsel gevectoriseerd.
 
 Er is in deze stap nog geen schaalfactor of totale gebouwmaat als bewezen vastgelegd. De volledige tekening maakt de benodigde meetankers zichtbaar, maar een nieuwe GLB op basis van een nog onbewezen schaal zou dezelfde fout herhalen. Bronmodel en app-assets blijven ongewijzigd.
+
+
+## Meetankers op originele scan gelokaliseerd – 2 december 2026
+
+De volgende controle is uitgevoerd op de originele pagina-1-scan (3660 × 6002 px), met uitsneden die rechtstreeks uit die scan zijn gemaakt. De maatteksten zijn daardoor niet afkomstig uit afzonderlijk herschaalde hoekbestanden.
+
+Op de zuidelijke vleugel en de zuidhoeken zijn nu meerdere leesbare maatankers teruggevonden:
+- Zuidwestelijke hoek: verticale maat 6,20 m; daarnaast zijn maattekens bij de schuine hoekwanden zichtbaar.
+- Zuidoostelijke hoek: verticale maat 5,70 m; de schuine buitenwand is gemaatvoerd op 5,54 m; daarnaast staat bij de binnenste schuine wand 4,80 m.
+- In het middendeel van de zuidvleugel zijn de horizontale maatteksten 45,60 m en 45,75 m leesbaar. In het centrale doorgangsdeel staat ook 20,63 m.
+
+Dit is een verbetering ten opzichte van de vorige stap: er zijn nu concrete, leesbare maatankers om op de originele scan te lokaliseren. Het is echter nog geen afgeronde pixelkalibratie. Voor elk anker moeten de twee exacte maatlijn-eindpunten in de volledige scan worden vastgelegd; vervolgens moeten de pixelafstanden worden berekend en vergeleken. Ook moet worden gecontroleerd of de maat 45,60/45,75 m werkelijk de bedoelde maatlijn over de volledige getekende afstand betreft en niet een deelmaat.
+
+Daarom is er nog geen definitieve px/m-factor vastgesteld en is er geen GLB gegenereerd. De huidige proefgeometrie blijft buiten gebruik voor maatvaste conclusies. Het oorspronkelijke GLB en de app-assets blijven ongewijzigd.
