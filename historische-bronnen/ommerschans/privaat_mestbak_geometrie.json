@@ -69,5 +69,152 @@
     "mestbak als open U-vorm behouden",
     "geen hoogte, dakvorm, materiaal of wanddikte verzinnen",
     "bron-GLB en app-assets niet wijzigen; proefmodel als apart bestand opslaan"
-  ]
+  ],
+  "scan_tracering": {
+    "bronuitsnede": "privaat-close.png",
+    "coordinatenstelsel": "pixels in de getoonde uitsnede van 1000 x 1400 px; oorsprong linksboven; x naar rechts, y naar beneden",
+    "nauwkeurigheid": "eerste handmatige contourregistratie op uitsnede; niet gebruiken als metrische of globale plaatsing totdat op de originele scan gecontroleerd",
+    "privaat": {
+      "buitencontour_px": [
+        [
+          222,
+          294
+        ],
+        [
+          644,
+          294
+        ],
+        [
+          644,
+          489
+        ],
+        [
+          222,
+          489
+        ]
+      ],
+      "compartimentwanden_px": [
+        [
+          [
+            369,
+            294
+          ],
+          [
+            369,
+            489
+          ]
+        ],
+        [
+          [
+            500,
+            294
+          ],
+          [
+            500,
+            489
+          ]
+        ]
+      ],
+      "toiletpotcentra_px": [
+        [
+          309,
+          426
+        ],
+        [
+          436,
+          426
+        ],
+        [
+          568,
+          426
+        ]
+      ],
+      "achterliggende_referentielijn_px": [
+        [
+          160,
+          293
+        ],
+        [
+          667,
+          293
+        ]
+      ],
+      "opmerkingen": "De maatlijnen en referentielijnen zijn apart van de buitencontour gehouden. Pixelposities zijn indicatief; wanddikte en exacte posities moeten op de originele scan worden verfijnd."
+    },
+    "mestbak": {
+      "wandcontouren_px": [
+        [
+          [
+            132,
+            628
+          ],
+          [
+            711,
+            628
+          ],
+          [
+            711,
+            767
+          ]
+        ],
+        [
+          [
+            132,
+            628
+          ],
+          [
+            132,
+            767
+          ]
+        ],
+        [
+          [
+            132,
+            1082
+          ],
+          [
+            711,
+            1082
+          ],
+          [
+            711,
+            934
+          ]
+        ],
+        [
+          [
+            132,
+            1082
+          ],
+          [
+            132,
+            934
+          ]
+        ]
+      ],
+      "interpretatie": "Twee tegenover elkaar liggende U-vormige wanddelen lijken in de uitsnede zichtbaar. Niet samenvoegen tot een gesloten rechthoek. De precieze openingen, uiteinden en wanddiktes moeten op de originele scan worden geverifieerd.",
+      "maatlijnen_px": {
+        "breedte": [
+          [
+            160,
+            1018
+          ],
+          [
+            687,
+            1018
+          ]
+        ],
+        "diepte": [
+          [
+            640,
+            660
+          ],
+          [
+            640,
+            1082
+          ]
+        ]
+      }
+    }
+  }
 }
