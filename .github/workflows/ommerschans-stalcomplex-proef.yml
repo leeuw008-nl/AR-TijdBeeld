@@ -200,7 +200,7 @@ jobs:
           print('PRIVAAT_GEOMETRIES', len(s.geometry))
           print('PRIVAAT_BOUNDS', s.bounds.tolist())
           assert len(s.geometry) >= 5
-          assert s.bounds[2][2] > 2.4
+          assert s.bounds[1][2] > 2.4
           PY
       - uses: actions/upload-artifact@v4
         with:
