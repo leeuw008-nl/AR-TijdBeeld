@@ -19,6 +19,7 @@ low=float(d["verticale_maten_m"]["lage_dakzijde"])
 high=float(d["verticale_maten_m"]["hoge_dakzijde"])
 roof_run=float(d["dak_afleiding_uit_afbeelding"]["horizontale_projectie_m"])
 roof_thick=.07  # uitsluitend visualisatie-aanname; niet historisch bemaat
+front_lean=.08  # circa 8 cm naar voren bovenaan; afgeleid uit de zichtbare scheefstand in de doorsnede, niet bemaat
 wall_thick=.12  # uitsluitend visualisatie-aanname; niet historisch bemaat
 # Lokaal assenstelsel: x = 3,65 m breedte; y = diepte.
 # Doorsnede toont 1,86 m dakprojectie boven een cabineblok van 1,75 m.
@@ -80,10 +81,10 @@ info={
  "bron":"gebruiker-aangeleverde doorsnede plus plattegrondmaten in privaat_mestbak_geometrie.json",
  "buitenmaat_cabineblok_m":{"breedte":W,"diepte":D},
  "verticale_dakhoogten_m":{"lage_zijde":low,"hoge_zijde":high},
- "dakprojectie_m":roof_run,
+ "dakprojectie_m":roof_run,\n "voorwand_bovenrand_voorwaartse_verplaatsing_m":front_lean,
  "dakhelling_graden":round(math.degrees(math.atan2(high-low,roof_run)),2),
  "daklengte_m":round(math.hypot(roof_run,high-low),3),
- "schematische_aannames":{"wanddikte_m":wall_thick,"dakdikte_m":roof_thick,"dakoverstek_verdeling":"symmetrisch; afgeleid uit dakprojectie 1,86 m versus cabineblokdiepte 1,75 m","scheidingswandposities":"benaderd uit pixelverhoudingen van de plattegronduitsnede"},
+ "schematische_aannames":{"wanddikte_m":wall_thick,"dakdikte_m":roof_thick,"dakoverstek_verdeling":"symmetrisch; afgeleid uit dakprojectie 1,86 m versus cabineblokdiepte 1,75 m","scheidingswandposities":"benaderd uit pixelverhoudingen van de plattegronduitsnede","voorwandhelling":"bovenrand circa 0,08 m naar voren ten opzichte van de voet; afgeleid uit zichtbare scheefstand in de doorsnede, niet expliciet bemaat"},
  "niet_gemodelleerd_als_exact":"deurconstructie, toiletpotten en afvoer; daarvoor zijn maatvaste 3D-details niet uit de beschikbare bron af te leiden",
  "bron_glb_gewijzigd":False,
  "output":str(OUT.relative_to(ROOT))
