@@ -266,3 +266,14 @@ Vergelijking:
 De rechter horizontale uitkomst sluit binnen circa 1% aan op de verticale meting. De linker uitkomst wijkt circa 2,5% af. Dat kan nog voortkomen uit de dunne maatverlengingen, de precieze positie van de kruis-/pijlmarkeringen of een lichte lokale schaalvariatie. Dit is voldoende om de eerdere zeer grove 26 px/m-indicatie te verwerpen, maar nog niet voldoende om één exacte uniforme schaalfactor voor het hele blad vast te leggen.
 
 Volgende controle: de verticale 90,66 m-eindpunten opnieuw met dezelfde lijnmiddelpuntmethode lokaliseren en controleren of de maat werkelijk tussen de twee gekozen uiterste markeringen loopt. Daarna kan worden besloten of een globale schaal rond 31 px/m verantwoord is, of dat lokale rectificatie nodig is. Geen GLB gegenereerd; bron-GLB en app-assets blijven ongewijzigd.
+
+
+## Correctie hercontrole verticale maat 90,66 m – 2 december 2026
+
+De eerder vastgelegde verticale pixelmeting van circa 2795 px (van ongeveer x=810, y=2455 tot x=812, y=5250) is **ingetrokken**. Bij hercontrole op de originele pagina-1-scan (3660 × 6002 px) blijkt dat deze x-positie samenvalt met een gebouwgevel/constructielijn en niet aantoonbaar met de bedoelde buitenste maatlijn. De eerder berekende 30,83 px/m is daarom geen geldige verticale schaalreferentie en mag niet worden gebruikt voor de modelbouw.
+
+De verticale maatvoering in dit gebied bevat meerdere parallelle gevel-, maat- en hulplijnen. De exacte maatlijn die bij het opschrift 90,66 m hoort, en vooral de twee bijbehorende eindmarkeringen, zijn met de huidige identificatie niet ondubbelzinnig vastgesteld. Er wordt daarom geen nieuwe verticale pixelafstand of px/m-waarde opgegeven.
+
+Gevolg voor de schaalbeoordeling: de eerdere vergelijking met 31,59 px/m (links) en 30,57 px/m (rechts) is vervallen. Ook deze horizontale waarden blijven voorlopig; hun eindmarkeringen zijn nog niet definitief bevestigd. Er is op dit moment **geen bewezen gemeenschappelijke schaalfactor**. Geen GLB gegenereerd; het oorspronkelijke GLB en de app-assets blijven ongewijzigd.
+
+Vervolg: eerst de volledige maatketen op de originele tekening identificeren aan de hand van de maattekst, hulplijnen en eindmarkeringen; pas daarna pixelafstanden meten. Niet terugvallen op de eerder gekozen x=810-gevelpositie.
