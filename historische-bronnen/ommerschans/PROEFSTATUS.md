@@ -393,3 +393,11 @@ Geen GLB gegenereerd. Bron-GLB en app-assets blijven ongewijzigd.
 - Correctie: de eerdere kandidaat gebruikte ten onrechte een bovenpunt rond y=2302, dat bij de bovenste hoekmaat 5,26 m hoort. Dat punt is geen beginpunt van de 90,66 m-maat. De oude 2795 px / 30,83 px/m waarde is dus niet geldig als meting; de nieuwe meting is een hernieuwde, gecorrigeerde kandidaat met andere eindpunten.
 - De eindpunten zijn op de scan visueel herkenbaar, maar de schaal blijft voorlopig totdat een onafhankelijke horizontale maatketen dezelfde px/m oplevert en mogelijke scanvervorming is uitgesloten. De horizontale maat 47,80 m is nog niet sluitend gemeten.
 - Geen maatvaste geometrie of GLB gegenereerd; het bronmodel blijft ongewijzigd.
+
+
+### Onafhankelijke horizontale schaalcontrole na verticale kandidaat 30,86 px/m — 2 december 2026
+- De onderste horizontale maatketen is opnieuw op de originele scan gecontroleerd met een uitsnede op oorspronkelijke coördinaten (x=850–2150, y=5350–5500).
+- De maatopschriften 47,80 m en 3,34 m zijn afzonderlijk zichtbaar. De horizontale stippellijn en de bijbehorende verlenglijnen lopen echter dicht langs/door meerdere andere maat- en gevelhulplijnen.
+- De vermoedelijke grensmarkeringen zijn op deze uitsnede niet eenduidig genoeg aan uitsluitend de maat 47,80 m te koppelen. Daarom is geen horizontale pixelafstand berekend en kan 30,86 px/m niet onafhankelijk bevestigd of verworpen worden.
+- De verticale waarde 30,86 px/m blijft dus uitsluitend een voorlopige kandidaat op basis van de westelijke 90,66 m-maat. Geen definitieve schaal, geen maatvaste geometrie en geen nieuw GLB.
+- Vervolgcontrole moet de volledige maatketen op een hogere-resolutie bron of een duidelijker scan vergelijken, met expliciete identificatie van beide eindmarkeringen en controle op eventuele scanvervorming.
