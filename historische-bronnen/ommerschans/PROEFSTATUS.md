@@ -375,3 +375,11 @@ Geen GLB gegenereerd. Bron-GLB en app-assets blijven ongewijzigd.
 - De verlenglijnen lopen op verschillende hoogten door naar onderliggende maatketens en lokale gevelmaten. Alleen het midden van een opschrift of een kruising met zo'n verlenglijn gebruiken is dus onvoldoende om een eindpunt vast te stellen.
 - De scan toont de volgorde van de maatsegmenten, maar bij de huidige resolutie is de koppeling van de ster-/kruismarkeringen aan de exacte eindpunten van 47,80 m nog niet sluitend bewezen. Daarom blijven de eerder ingetrokken pixelafstanden en schaalfactoren ingetrokken.
 - Geen maatvaste geometrie of GLB gegenereerd; het bronmodel blijft ongewijzigd.
+
+
+### Verticale maatketen westzijde — visuele controle 2 december 2026
+- Op de volledige pagina 1 is de westelijke verticale maatketen opnieuw bekeken, inclusief vergrote uitsneden van de bovenste en onderste hoek.
+- De maatopschriften 5,26 m (boven), 90,66 m (lang middendeel) en 5,55 m (onder) zijn afzonderlijk zichtbaar. De 5,26 m en 5,55 m zijn hoek-/aansluitmaten en mogen niet bij 90,66 m worden opgeteld als onderdeel van hetzelfde maatsegment.
+- De 90,66 m is daarmee een bruikbare kandidaat voor de rechte verticale maat tussen de overgangsmarkeringen van de schuine hoekdelen. De exacte pixelcoördinaten van beide eindpunten zijn in deze controle nog niet met voldoende zekerheid vastgelegd; daarom is geen px/m-schaal berekend.
+- De eerder ingetrokken kandidaat van 2795 px en 30,83 px/m blijft ingetrokken; deze mag niet opnieuw als bewezen schaal worden gebruikt zonder onafhankelijke endpointmeting.
+- De horizontale maatketen 47,80 m blijft eveneens onopgelost. Geen maatvaste geometrie of GLB gegenereerd; het bronmodel blijft ongewijzigd.
