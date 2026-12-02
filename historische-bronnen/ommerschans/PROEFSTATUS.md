@@ -305,3 +305,16 @@ De uitkomst is nog voorlopig: de stermarkeringen zijn handgetekend en de exacte 
 Er is dus nog geen definitieve gemeenschappelijke schaalfactor. Geen GLB gegenereerd; het oorspronkelijke GLB en de app-assets blijven ongewijzigd.
 
 Vervolg: controleer de horizontale zuidmaattrajecten opnieuw op hun werkelijke eindmarkeringen, en bepaal daarna of een uniforme schaal rond 32,5 px/m door onafhankelijke maten wordt ondersteund.
+
+
+## Hercontrole horizontale zuidmaatvoering 47,80 m en 47,95 m – 2 december 2026
+
+De zuidelijke maatvoering is opnieuw op de originele scan bekeken met een brede uitsnede waarin zowel de westelijke hoek, het centrale bouwdeel als de oostelijke hoek zichtbaar zijn. De eerdere pixelcoördinaten (47,80 m: x≈82–1592; 47,95 m: x≈1754–3220) zijn **niet bruikbaar als bevestigde eindpunten**. Ze zijn niet aantoonbaar gekoppeld aan de twee eindmarkeringen van de maattrajecten en worden daarom ingetrokken als meetbasis.
+
+De tekening laat zien dat de maatteksten 47,80 m en 47,95 m onder de zuidelijke vleugelhelften staan, maar dat de maatketens in de buurt van het midden worden onderbroken/versprongen door het centrale bouwdeel en bij de buitenhoeken door de afzonderlijke hoekmaten (west circa 5,20 m; oost circa 5,37 m). De lange maattrajecten moeten daarom worden gevolgd via hun eigen maatverlengingen en eindmarkeringen, niet via de zichtbare geveluiteinden of de eerdere geschatte x-coördinaten.
+
+In deze hercontrole zijn de maatteksten en hun globale positie bevestigd, maar zijn de exacte twee eindmarkeringen van elk 47,80 m- en 47,95 m-traject nog niet met voldoende zekerheid geïdentificeerd. Er worden daarom geen nieuwe horizontale pixelafstanden of px/m-waarden opgegeven. De verticale kandidaat 32,52 px/m blijft voorlopig; hij is nog niet onafhankelijk horizontaal bevestigd.
+
+Conclusie: er is nog geen bewezen gemeenschappelijke schaalfactor. Geen GLB gegenereerd; het oorspronkelijke GLB en de app-assets blijven ongewijzigd.
+
+Vervolg: de zuidelijke maatketen segment voor segment traceren vanaf de ster-/kruismarkeringen en hulplijnen, eerst links (47,80 m), daarna rechts (47,95 m). Pas na vaststelling van alle vier eindpunten opnieuw rekenen.
