@@ -367,3 +367,11 @@ Geen GLB gegenereerd. Bron-GLB en app-assets blijven ongewijzigd.
 - De maat 3,34 m heeft in het oostelijker deel twee afzonderlijke ster-/kruismarkeringen als begrenzing. Deze markeringen mogen niet zonder bewijs als eindpunten van 47,80 m worden overgenomen.
 - De horizontale maatketen blijft daarom topologisch onopgelost: de exacte eindmarkeringen van 47,80 m zijn met deze uitsnede nog niet betrouwbaar aanwijsbaar. Er wordt geen pixelafstand of schaalfactor afgeleid.
 - Vervolg: de maatlijn verder naar links en rechts volgen op de volledige scan en de ster-/kruismarkeringen koppelen aan hun eigen verlenglijnen. Tot die tijd geen maatvaste geometrie of GLB bouwen.
+
+
+### Controle volledige horizontale maatketen op pagina 1 — 2 december 2026
+- De volledige scan over de onderste maatlijn is in één doorlopend beeld gecontroleerd, met aansluitende uitsneden van de linker- en rechterhelft.
+- De maatopschriften zijn in de leesvolgorde zichtbaar als 5,20 m – 47,80 m – 3,34 m – 47,95 m – 5,37 m. Dit bevestigt dat 47,80 m en 47,95 m afzonderlijke maatsegmenten zijn, met 3,34 m ertussen; ze vormen niet samen één horizontale maat.
+- De verlenglijnen lopen op verschillende hoogten door naar onderliggende maatketens en lokale gevelmaten. Alleen het midden van een opschrift of een kruising met zo'n verlenglijn gebruiken is dus onvoldoende om een eindpunt vast te stellen.
+- De scan toont de volgorde van de maatsegmenten, maar bij de huidige resolutie is de koppeling van de ster-/kruismarkeringen aan de exacte eindpunten van 47,80 m nog niet sluitend bewezen. Daarom blijven de eerder ingetrokken pixelafstanden en schaalfactoren ingetrokken.
+- Geen maatvaste geometrie of GLB gegenereerd; het bronmodel blijft ongewijzigd.
