@@ -201,3 +201,17 @@ De maatlijn loopt over de volledige lengte tussen de twee buitenste hoekreferent
 Belangrijke consequentie: deze uitkomst wijkt af van de eerder geschatte zuidelijke indicatie van circa 26 px/m. Die eerdere pixelafstanden van 135–140 px waren visuele benaderingen en zijn niet nauwkeurig genoeg om als schaalcontrole te blijven gelden. Ze worden daarom niet als bevestiging van 30,83 px/m beschouwd; de zuidelijke maatankers moeten opnieuw op dezelfde manier op hun exacte kruis-/pijlmarkeringen worden ingemeten.
 
 Voorlopige status: **30,83 px/m is nu een onderbouwde lokale schaal langs de westelijke hoofdlengte**, maar nog geen definitieve uniforme schaal voor het volledige blad. De volgende controle is een goed geïdentificeerde horizontale totale maatlijn met twee duidelijke eindmarkeringen. Pas als die onafhankelijk dezelfde schaal oplevert, wordt één gemeenschappelijke pixel-naar-metertransformatie vastgelegd. Er wordt nog geen GLB gegenereerd; bron-GLB en app-assets blijven ongewijzigd.
+
+
+## Eerste horizontale tegenmeting – zuidelijke maatketen 47,80 m en 47,95 m – 2 december 2026
+
+Als onafhankelijke tegenmeting op de verticale westelijke hoofdlengte van 90,66 m is de horizontale maatketen langs de zuidvleugel opnieuw op de originele pagina-1-scan bekeken. De lange maatteksten **47,80 m** en **47,95 m** zijn in de zuidelijke zone zichtbaar. Dit zijn de relevante kandidaten voor een horizontale controle; de eerdere aanduidingen 45,60 m en 45,75 m zijn niet als bewezen totale horizontale meetlijnen gehandhaafd.
+
+De scan laat in deze zone meerdere parallelle horizontale lijnen zien: buitenmaatlijnen, binnenmaatlijnen, hulplijnen en maatketens met deelmaten. Bij de huidige inspectie kan niet met voldoende zekerheid worden vastgesteld welke exacte twee eindstrepen bij elk van de maatteksten 47,80 m en 47,95 m horen. Daarom wordt nog geen pixelafstand en geen horizontale px/m-waarde gepubliceerd. Een afstand tussen alleen de zichtbare hoek- of gevelpunten zou niet noodzakelijk de gemaatvoerde afstand zijn.
+
+Stand van zaken:
+- Verticale westelijke maat 90,66 m: voorlopig ingemeten op circa 2795 px, dus circa 30,83 px/m; eindpunten zijn als buitenste maatmarkeringen geïnterpreteerd.
+- Horizontale zuidelijke kandidaten 47,80 m en 47,95 m: maatteksten leesbaar, maar de exacte bijbehorende eindmarkeringen zijn nog niet eenduidig vastgesteld.
+- Een uniforme schaalfactor voor het hele plan is dus nog niet bewezen.
+
+Vervolg: de zuidelijke maatketen afzonderlijk traceren op de volledige scan, met onderscheid tussen buitenste maatlijn, binnenste maatlijn en hulplijnen. Pas wanneer de twee eindmarkeringen van één horizontale maat ondubbelzinnig zijn geïdentificeerd, wordt de pixelafstand gemeten en vergeleken met 30,83 px/m. Er wordt geen GLB gegenereerd; bron-GLB en app-assets blijven ongewijzigd.
