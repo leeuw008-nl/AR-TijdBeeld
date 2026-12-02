@@ -46,9 +46,24 @@ def sloped_wall(name,x0,x1,yy0,yy1,thick,zlow,zhigh):
 # Buitenwanden. De wanddikte is een expliciete visualisatie-aanname.
 sloped_wall("Privaat zijwand links",-W/2,-W/2+wall_thick,y0,y1,wall_thick,low,high)
 sloped_wall("Privaat zijwand rechts",W/2-wall_thick,W/2,y0,y1,wall_thick,low,high)
-# Voor- en achterwand met de schuine bovenzijde.
-for name,y,z in [("Privaat voorwand",y0,low),("Privaat achterwand",y1,high)]:
-    add_box(name,(0,y,z/2),(W,wall_thick,z))
+# Voorwand helt naar voren: de bovenzijde staat circa 8 cm vóór de voet.
+# Achterwand volgt de hoge dakzijde. De voorwaartse verplaatsing is een
+# pixelafleiding uit de doorsnede, geen expliciet bemate maat.
+def add_end_wall(name, y_bottom, y_top, z_top):
+    verts=np.array([
+        [-W/2,y_bottom,0],[W/2,y_bottom,0],
+        [W/2,y_bottom+wall_thick,0],[-W/2,y_bottom+wall_thick,0],
+        [-W/2,y_top,z_top],[W/2,y_top,z_top],
+        [W/2,y_top+wall_thick,z_top],[-W/2,y_top+wall_thick,z_top]
+    ],float)
+    faces=np.array([[0,1,5],[0,5,4],[1,2,6],[1,6,5],
+                    [2,3,7],[2,7,6],[3,0,4],[3,4,7],
+                    [4,5,6],[4,6,7],[0,3,2],[0,2,1]])
+    m=trimesh.Trimesh(vertices=verts,faces=faces,process=True)
+    m.visual=trimesh.visual.TextureVisuals(material=stone)
+    scene.add_geometry(m,geom_name=name,node_name=name)
+add_end_wall("Privaat voorwand hellend",y0,y0-front_lean,low)
+add_end_wall("Privaat achterwand",y1,y1,high)
 # Twee scheidingswanden op de uit de plattegrondpixelverhouding afgeleide posities.
 # De verhoudingen zijn indicatief; wanddikte is niet bemaat.
 x_left=-W/2
@@ -81,7 +96,8 @@ info={
  "bron":"gebruiker-aangeleverde doorsnede plus plattegrondmaten in privaat_mestbak_geometrie.json",
  "buitenmaat_cabineblok_m":{"breedte":W,"diepte":D},
  "verticale_dakhoogten_m":{"lage_zijde":low,"hoge_zijde":high},
- "dakprojectie_m":roof_run,\n "voorwand_bovenrand_voorwaartse_verplaatsing_m":front_lean,
+ "dakprojectie_m":roof_run,
+ "voorwand_bovenrand_voorwaartse_verplaatsing_m":front_lean,
  "dakhelling_graden":round(math.degrees(math.atan2(high-low,roof_run)),2),
  "daklengte_m":round(math.hypot(roof_run,high-low),3),
  "schematische_aannames":{"wanddikte_m":wall_thick,"dakdikte_m":roof_thick,"dakoverstek_verdeling":"symmetrisch; afgeleid uit dakprojectie 1,86 m versus cabineblokdiepte 1,75 m","scheidingswandposities":"benaderd uit pixelverhoudingen van de plattegronduitsnede","voorwandhelling":"bovenrand circa 0,08 m naar voren ten opzichte van de voet; afgeleid uit zichtbare scheefstand in de doorsnede, niet expliciet bemaat"},
