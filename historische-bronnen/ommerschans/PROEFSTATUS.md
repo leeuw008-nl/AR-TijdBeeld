@@ -277,3 +277,14 @@ De verticale maatvoering in dit gebied bevat meerdere parallelle gevel-, maat- e
 Gevolg voor de schaalbeoordeling: de eerdere vergelijking met 31,59 px/m (links) en 30,57 px/m (rechts) is vervallen. Ook deze horizontale waarden blijven voorlopig; hun eindmarkeringen zijn nog niet definitief bevestigd. Er is op dit moment **geen bewezen gemeenschappelijke schaalfactor**. Geen GLB gegenereerd; het oorspronkelijke GLB en de app-assets blijven ongewijzigd.
 
 Vervolg: eerst de volledige maatketen op de originele tekening identificeren aan de hand van de maattekst, hulplijnen en eindmarkeringen; pas daarna pixelafstanden meten. Niet terugvallen op de eerder gekozen x=810-gevelpositie.
+
+
+## Lokalisatie maatlijn 90,66 m – westelijke buitenzijde – 2 december 2026
+
+Het opschrift **90,66 m** is teruggevonden bij de buitenste verticale maatvoering aan de westzijde (links) van het stalcomplex. Het hoort niet bij de centrale doorgang en ook niet bij de gevelpositie x≈810 uit de eerdere onjuiste meting.
+
+De maatlijn is de buitenste, gestreepte verticale maatlijn links van de westelijke gevel. De relevante trajectgrenzen lijken de ster-/kruismarkeringen ter hoogte van de twee uiteinden van de rechte westelijke vleugelzijde te zijn: boven bij de overgang van de noordwestelijke schuine hoek naar de rechte westgevel, en onder bij de overgang van de rechte westgevel naar de zuidwestelijke schuine hoek. De daarnaast vermelde korte hoekmaten (boven circa 5,26 m en onder circa 5,35 m) horen bij afzonderlijke aansluitende maattrajecten en mogen niet in de 90,66 m worden opgenomen.
+
+Dit is nu de juiste maatlijn om verder te onderzoeken, maar de exacte lijnmiddelpuntcoördinaten van beide stermarkeringen zijn nog niet vastgesteld. Daarom wordt nog geen nieuwe pixelafstand of px/m-schaal berekend. De horizontale kandidaatmetingen blijven eveneens voorlopig. Er is nog geen bewezen gemeenschappelijke schaalfactor en er wordt geen GLB gegenereerd. Het oorspronkelijke GLB en de app-assets blijven ongewijzigd.
+
+Vervolg: op de originele scan de middelpunten van de bovenste en onderste stermarkering op deze buitenste maatlijn nauwkeurig bepalen, daarna de verticale afstand delen door 90,66 m en vergelijken met onafhankelijk vastgestelde horizontale maattrajecten.
