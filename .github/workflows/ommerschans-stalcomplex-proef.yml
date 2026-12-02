@@ -45,15 +45,34 @@ jobs:
 
           doc = fitz.open(pdf)
           page_info = []
+          embedded_dir = Path("proefinspectie/embedded")
+          embedded_dir.mkdir(parents=True, exist_ok=True)
           for i, page in enumerate(doc):
               pix = page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
               out = Path("proefinspectie/tekening") / f"bouwtekening-pagina-{i+1}.png"
               pix.save(out)
+              embedded_images = []
+              for image_index, image_info in enumerate(page.get_images(full=True), start=1):
+                  xref = image_info[0]
+                  extracted = doc.extract_image(xref)
+                  image_ext = extracted.get("ext", "bin")
+                  image_path = embedded_dir / f"pagina-{i+1}-afbeelding-{image_index}.{image_ext}"
+                  image_path.write_bytes(extracted["image"])
+                  embedded_images.append({
+                      "xref": xref,
+                      "bestand": str(image_path),
+                      "breedte_px": extracted.get("width"),
+                      "hoogte_px": extracted.get("height"),
+                      "kleur": extracted.get("colorspace"),
+                      "bits_per_component": extracted.get("bpc"),
+                      "bytes": len(extracted["image"])
+                  })
               page_info.append({
                   "pagina": i + 1,
                   "breedte_pt": page.rect.width,
                   "hoogte_pt": page.rect.height,
-                  "tekst": page.get_text()[:12000]
+                  "tekst": page.get_text()[:12000],
+                  "ingesloten_afbeeldingen": embedded_images
               })
 
           scene = trimesh.load(glb, force="scene")
@@ -100,6 +119,7 @@ jobs:
           retention-days: 14
 
   build-proof:
+    if: false # Tijdelijk uitgeschakeld zolang bronmaten en schaal niet onafhankelijk zijn bevestigd.
     runs-on: ubuntu-latest
     needs: inspect-source
     timeout-minutes: 20
