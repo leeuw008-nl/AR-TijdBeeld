@@ -383,3 +383,13 @@ Geen GLB gegenereerd. Bron-GLB en app-assets blijven ongewijzigd.
 - De 90,66 m is daarmee een bruikbare kandidaat voor de rechte verticale maat tussen de overgangsmarkeringen van de schuine hoekdelen. De exacte pixelcoördinaten van beide eindpunten zijn in deze controle nog niet met voldoende zekerheid vastgelegd; daarom is geen px/m-schaal berekend.
 - De eerder ingetrokken kandidaat van 2795 px en 30,83 px/m blijft ingetrokken; deze mag niet opnieuw als bewezen schaal worden gebruikt zonder onafhankelijke endpointmeting.
 - De horizontale maatketen 47,80 m blijft eveneens onopgelost. Geen maatvaste geometrie of GLB gegenereerd; het bronmodel blijft ongewijzigd.
+
+
+### Hercontrole eindpunten verticale maat 90,66 m — 2 december 2026
+- Op de originele pagina-1 scan (3660 × 6002 px) zijn beide ster-/kruismarkeringen van de westelijke verticale maat afzonderlijk vergroot geïnspecteerd.
+- Bovenste eindpunt: circa (247, 2452) px, bij de overgang van de bovenste schuine hoek naar het rechte westelijke geveldeel.
+- Onderste eindpunt: circa (252, 5250) px, bij de overgang van het rechte westelijke geveldeel naar de onderste schuine hoek.
+- De verticale pixelafstand is daarmee circa 2798 px. Gedeeld door de opgegeven maat 90,66 m levert dit een voorlopige lokale schaal van circa 30,86 px/m.
+- Correctie: de eerdere kandidaat gebruikte ten onrechte een bovenpunt rond y=2302, dat bij de bovenste hoekmaat 5,26 m hoort. Dat punt is geen beginpunt van de 90,66 m-maat. De oude 2795 px / 30,83 px/m waarde is dus niet geldig als meting; de nieuwe meting is een hernieuwde, gecorrigeerde kandidaat met andere eindpunten.
+- De eindpunten zijn op de scan visueel herkenbaar, maar de schaal blijft voorlopig totdat een onafhankelijke horizontale maatketen dezelfde px/m oplevert en mogelijke scanvervorming is uitgesloten. De horizontale maat 47,80 m is nog niet sluitend gemeten.
+- Geen maatvaste geometrie of GLB gegenereerd; het bronmodel blijft ongewijzigd.
