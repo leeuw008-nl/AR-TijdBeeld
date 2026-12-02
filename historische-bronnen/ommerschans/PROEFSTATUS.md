@@ -61,3 +61,15 @@ Op de zuidelijke vleugel en de zuidhoeken zijn nu meerdere leesbare maatankers t
 Dit is een verbetering ten opzichte van de vorige stap: er zijn nu concrete, leesbare maatankers om op de originele scan te lokaliseren. Het is echter nog geen afgeronde pixelkalibratie. Voor elk anker moeten de twee exacte maatlijn-eindpunten in de volledige scan worden vastgelegd; vervolgens moeten de pixelafstanden worden berekend en vergeleken. Ook moet worden gecontroleerd of de maat 45,60/45,75 m werkelijk de bedoelde maatlijn over de volledige getekende afstand betreft en niet een deelmaat.
 
 Daarom is er nog geen definitieve px/m-factor vastgesteld en is er geen GLB gegenereerd. De huidige proefgeometrie blijft buiten gebruik voor maatvaste conclusies. Het oorspronkelijke GLB en de app-assets blijven ongewijzigd.
+
+
+## Eerste maatlijn-eindpunten op scan gepositioneerd – 2 december 2026
+
+De zuidvleugel is nu als uitsnede uit de originele scan (niet herschaald) op pixelcoördinaten onderzocht. De twee lange horizontale maatlijnen zijn als kandidaat-meetankers gelokaliseerd. Coördinaten hieronder zijn benaderde posities van de maatlijn-eindpunten in het volledige scanraster; de oorsprong linksboven is (0,0):
+
+- Maattekst 45,60 m: westelijk eindpunt circa (580, 5065), oostelijk eindpunt circa (1760, 5065). Gemeten pixelafstand circa 1180 px, dus circa 25,88 px/m.
+- Maattekst 45,75 m: westelijk eindpunt circa (1850, 5065), oostelijk eindpunt circa (3050, 5065). Gemeten pixelafstand circa 1200 px, dus circa 26,23 px/m.
+
+Deze twee uitkomsten verschillen ongeveer 1,4%. Dat is te groot om zonder nader onderzoek als één uniforme schaal te accepteren. De scan vertoont lichte perspectief-/vervormingsinvloed en de exacte snijpunten van de maatlijn met de hulplijnen moeten nog op pixelniveau worden verfijnd. De huidige waarden zijn daarom kandidaatmetingen, geen gevalideerde kalibratie.
+
+De eerstvolgende controle is de onafhankelijke verticale maatvoering bij de zuidwest- en zuidoosthoek op hetzelfde volledige scanraster te lokaliseren. Daarna kan worden vastgesteld of sprake is van scanvervorming, een verkeerd gekozen maatlijn-eindpunt of een interpretatiefout in de maattekst. Tot die tijd blijft elke definitieve px/m-factor en nieuwe GLB achterwege. Het bron-GLB en de app-assets blijven ongewijzigd.
