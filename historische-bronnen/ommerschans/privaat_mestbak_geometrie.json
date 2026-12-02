@@ -4,7 +4,8 @@
     "pagina": 1,
     "afbeelding": "originele ingesloten scan",
     "gecontroleerde_detailuitsnede": "privaat-close.png",
-    "status": "plattegrondvorm en hoofdmaten opnieuw gecontroleerd op originele detailuitsnede; dieptemaat privaat gecorrigeerd naar 1.75 m"
+    "status": "plattegrondvorm en hoofdmaten opnieuw gecontroleerd op originele detailuitsnede; dieptemaat privaat gecorrigeerd naar 1.75 m",
+    "aanvullende_bron": "door gebruiker aangeleverde doorsnede privaatgebouwtje (afbeelding in chat, 2 december 2026)"
   },
   "eenheid": "meter",
   "assenstelsel": {
@@ -34,12 +35,37 @@
     },
     "onbekend": [
       "wandhoogte",
-      "dakvorm",
-      "dakhoogte",
       "materiaal",
       "deur- en toegangsuitwerking",
-      "wanddiktes"
-    ]
+      "wanddiktes",
+      "exacte horizontale overspanning en schuine daklengte"
+    ],
+    "doorsnede": {
+      "bron": "door gebruiker aangeleverde doorsnedetekening; maatgetallen op tekening in centimeters",
+      "dakvorm": "een hellend dakvlak, oplopend van de linker/lage zijde naar de rechter/hoge zijde in de getoonde doorsnede",
+      "verticale_maten_m": {
+        "lage_dakzijde": 2,
+        "hoge_dakzijde": 2.46,
+        "hoogteverschil": 0.46,
+        "rechter_constructie_of_deurhoogte": 1.86,
+        "laag_binnenmuurtje": 0.56
+      },
+      "overige_afleesbare_maten_m": {
+        "horizontale_bovenmaat": 0.87,
+        "horizontale_deurvlakmaat": 0.76,
+        "deurpaneel_segmenten_van_boven_naar_beneden": [
+          0.22,
+          0.11,
+          0.5,
+          0.11,
+          0.69,
+          0.11
+        ]
+      },
+      "dakhelling": "hoogteverschil 0,46 m is afleesbaar; exacte horizontale overspanning tussen de twee dakmeetpunten is nog niet betrouwbaar aan een maat gekoppeld",
+      "schuine_daklengte_m": null,
+      "status": "verticale maatgetallen overgenomen; exacte geometrische koppeling van de horizontale maten en schuine daklengte nog te controleren"
+    }
   },
   "mestbak": {
     "id": "mestbak_open_u",
@@ -68,8 +94,9 @@
     "privaat en mestbak als afzonderlijke GLB-scene-objecten exporteren",
     "drie compartimenten en drie toiletpotten afzonderlijk modelleren",
     "mestbak als open U-vorm behouden",
-    "geen hoogte, dakvorm, materiaal of wanddikte verzinnen",
-    "bron-GLB en app-assets niet wijzigen; proefmodel als apart bestand opslaan"
+    "bron-GLB en app-assets niet wijzigen; proefmodel als apart bestand opslaan",
+    "privaat met enkel hellend dak modelleren; verticale dakhoogten 2.00 m en 2.46 m uit de doorsnede gebruiken",
+    "schuine daklengte pas vastleggen na controle van de horizontale overspanning"
   ],
   "scan_tracering": {
     "bronuitsnede": "privaat-close.png",
@@ -230,6 +257,12 @@
       "onderwerp": "dieptemaat privaat",
       "correctie": "1.75 m, niet 2.75 m",
       "reden": "herlezing van maattekst op originele detailuitsnede"
+    },
+    {
+      "datum": "2026-12-02",
+      "onderwerp": "hoogtematen en dakvorm privaat",
+      "correctie": "doorsnede toont een hellend dak met verticale hoogten 2.00 m aan lage zijde en 2.46 m aan hoge zijde; hoogteverschil 0.46 m",
+      "reden": "door gebruiker aangeleverde doorsnedetekening; aanvullende maten 1.86 m, 0.56 m, 0.87 m, 0.76 m en paneelverdeling afleesbaar"
     }
   ]
 }
