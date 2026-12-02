@@ -63,8 +63,17 @@
         ]
       },
       "dakhelling": "hoogteverschil 0,46 m is afleesbaar; exacte horizontale overspanning tussen de twee dakmeetpunten is nog niet betrouwbaar aan een maat gekoppeld",
-      "schuine_daklengte_m": null,
-      "status": "verticale maatgetallen overgenomen; exacte geometrische koppeling van de horizontale maten en schuine daklengte nog te controleren"
+      "schuine_daklengte_m": 1.92,
+      "status": "verticale maten zijn expliciet afleesbaar; horizontale projectie en schuine daklengte zijn bij benadering uit de afbeeldingsschaal afgeleid",
+      "dak_afleiding_uit_afbeelding": {
+        "methode": "pixelschaal afgeleid uit de twee verticale maatlijnen in dezelfde doorsnede: 200 cm (circa 228 px) en 246 cm (circa 281 px); vervolgens horizontale dakprojectie tussen de zichtbare dakranden gemeten (circa 212 px)",
+        "horizontale_projectie_m": 1.86,
+        "hoogteverschil_m": 0.46,
+        "schuine_daklengte_berekend_m": 1.92,
+        "dakhelling_graden_berekend": 13.9,
+        "status": "benadering uit afbeelding, niet als afzonderlijke maat op de tekening vermeld; onzekerheid door lijnbreedte, perspectief/scan en exacte eindpuntkeuze",
+        "opmerking": "De plattegronddiepte van het privaat is 1.75 m; de grotere horizontale dakprojectie van circa 1.86 m wijst op een beperkte dakoverstek in deze doorsnede. Dit is een afleiding, geen expliciete maat."
+      }
     }
   },
   "mestbak": {
