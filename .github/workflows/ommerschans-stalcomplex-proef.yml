@@ -148,3 +148,5 @@ jobs:
 # Rebuild after closing side facade joints against the diagonal corner walls.
 
 # Herbouw proefmodel met de maatvoering van de diagonale buitenhoeken.
+
+# Herbouw met afzonderlijke horizontale en verticale hoekmaten uit de bron.
