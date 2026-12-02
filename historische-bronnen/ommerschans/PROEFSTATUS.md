@@ -329,3 +329,14 @@ De centrale eindmarkering is voorlopig gelokaliseerd op ongeveer **x≈1540 px, 
 Het westelijke eindpunt van de 47,80 m-maat is nog niet nauwkeurig genoeg vastgesteld. Daarom wordt geen totale pixelafstand of px/m-waarde berekend. De kandidaat-schaal 32,52 px/m blijft voorlopig en is nog niet horizontaal bevestigd. Geen GLB gegenereerd; het bron-GLB en de app-assets blijven ongewijzigd.
 
 Vervolg: het westelijke eindpunt op dezelfde onderste maatlijn identificeren en daarna pas de afstand tussen beide markeringen meten.
+
+
+## Westelijk eindpunt linker maat 47,80 m – 2 december 2026
+
+Bij herinspectie van de volledige onderste maatketen is het westelijke aansluitpunt van de maat 47,80 m zichtbaar op de ster-/kruismarkering waar de maat 5,20 m eindigt en de lange maatketen oostwaarts verdergaat. In de originele pagina-1-scan ligt dit punt bij benadering op **x≈390 px, y≈5420 px**. De maat 5,20 m ligt westelijk daarvan en is een afzonderlijke maat; deze hoort niet bij 47,80 m.
+
+De eerder genoemde x≈250 px is dus niet het westelijke eindpunt van 47,80 m, maar hoort bij het westelijke begin van de afzonderlijke 5,20 m-maatketen. Dit corrigeert de voorlopige lokalisatie uit de vorige notitie.
+
+De voorlopige centrale markering uit de vorige notitie (x≈1540 px) geeft samen met dit westelijke punt een ruwe horizontale afstand van circa 1150 px. Die afstand zou voor 47,80 m neerkomen op circa 24 px/m en wijkt sterk af van de nog onbevestigde verticale kandidaat-schaal 32,52 px/m. Dit is een duidelijke aanwijzing dat ten minste één eindpunt of de interpretatie van de maatketen nog niet definitief vaststaat. Daarom wordt geen schaalwaarde vastgesteld en geen GLB gegenereerd.
+
+Bron-GLB en app-assets blijven ongewijzigd. Vervolg: de centrale stermarkering en de maattekst 3,34 m opnieuw in samenhang controleren voordat een pixelafstand of schaal wordt gebruikt.
