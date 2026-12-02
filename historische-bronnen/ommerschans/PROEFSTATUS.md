@@ -32,3 +32,18 @@ Bij controle van de actuele bouwscriptversie blijkt dat de bestaande proefcode d
 - De inventaris van het huidige bron-GLB bevestigt dat de vier hoofdvleugels nog rechthoekige blokken zijn; er zijn daarin geen afzonderlijke hoekvertrekken of binnenwanden aanwezig.
 
 Conclusie: de huidige proef-GLB en de bestaande hoekcode zijn niet geschikt als maatvaste reconstructie. Er wordt geen nieuwe hoekgeometrie op basis van deze coördinaten gebouwd. Eerst moet één eenduidig assenstelsel voor de volledige plattegrond worden vastgelegd en met meerdere onafhankelijke gedrukte maatlijnen worden gecontroleerd. Daarna worden de vier hoekuitsneden afzonderlijk gevectoriseerd in datzelfde assenstelsel, inclusief buitenwand, alle binnenwanden, deurbreedtes en trappen. Het bron-GLB en de app-assets blijven onaangeroerd.
+
+## Volledige plattegrond opnieuw gecontroleerd – 2 december 2026
+
+De volledige hoge-resolutiescan van pagina 1 is nu opnieuw bekeken, niet alleen de vier hoekuitsneden. De plattegrond staat op het onderste deel van het blad en toont het volledige vierzijdige complex, alle vier de hoekpartijen, de lange vleugels, de binnenplaats en de afzonderlijke ruimten. De eerder bekeken hoekuitsneden zijn dus onderdeel van één samenhangende plattegrond.
+
+De tekening vermeldt bij figuur 2 een schaalnotitie van 1:200. Die notitie is een nuttige onafhankelijke controle, maar is op zichzelf nog geen pixel-naar-meterkalibratie: de scan-/PDF-afmetingen en de exacte eindpunten van meerdere maatlijnen moeten eerst worden gecontroleerd. De huidige proefcode gebruikt een niet-onderbouwde 92 m / 1160 px-schaal en een willekeurig gekozen planmiddelpunt; die transformatie wordt verworpen.
+
+De juiste vervolgstap is nu vastgelegd als meetprocedure:
+1. Gebruik uitsluitend pixelcoördinaten uit de originele volledige pagina-1-scan (3660 × 6002 px), niet uit afzonderlijk herschaalde hoekuitsneden.
+2. Leg de twee assen vast langs de horizontale en verticale hoofdrichtingen van de plattegrond; bepaal oorsprong op één reproduceerbaar snijpunt van de hoofdassen.
+3. Meet ten minste drie onafhankelijke, duidelijk leesbare maatlijnen verspreid over het plan, waaronder één horizontale en één verticale maat. Controleer of de daaruit berekende schaalfactoren onderling overeenkomen.
+4. Gebruik de schaalnotitie 1:200 als kruiscontrole op de scanmaat, niet als vervanging van de maatlijncontrole.
+5. Pas na die controle worden de buitencontour en de vier hoekuitsneden in één gedeeld coördinatenstelsel gevectoriseerd.
+
+Er is in deze stap nog geen schaalfactor of totale gebouwmaat als bewezen vastgelegd. De volledige tekening maakt de benodigde meetankers zichtbaar, maar een nieuwe GLB op basis van een nog onbewezen schaal zou dezelfde fout herhalen. Bronmodel en app-assets blijven ongewijzigd.
