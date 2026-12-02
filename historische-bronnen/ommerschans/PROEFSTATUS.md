@@ -73,3 +73,16 @@ De zuidvleugel is nu als uitsnede uit de originele scan (niet herschaald) op pix
 Deze twee uitkomsten verschillen ongeveer 1,4%. Dat is te groot om zonder nader onderzoek als één uniforme schaal te accepteren. De scan vertoont lichte perspectief-/vervormingsinvloed en de exacte snijpunten van de maatlijn met de hulplijnen moeten nog op pixelniveau worden verfijnd. De huidige waarden zijn daarom kandidaatmetingen, geen gevalideerde kalibratie.
 
 De eerstvolgende controle is de onafhankelijke verticale maatvoering bij de zuidwest- en zuidoosthoek op hetzelfde volledige scanraster te lokaliseren. Daarna kan worden vastgesteld of sprake is van scanvervorming, een verkeerd gekozen maatlijn-eindpunt of een interpretatiefout in de maattekst. Tot die tijd blijft elke definitieve px/m-factor en nieuwe GLB achterwege. Het bron-GLB en de app-assets blijven ongewijzigd.
+
+
+## Verticale zuidhoekmaten opnieuw gelezen – 2 december 2026
+
+Bij vergroting van de originele scan zijn de verticale maatteksten opnieuw gecontroleerd. Dit corrigeert een eerdere onjuiste lezing:
+
+- Zuidwest: de verticale buitenmaat leest **6,20 m**. De maatlijn loopt langs de buitenzijde links van bergplaats 22.
+- Zuidoost: de verticale buitenmaat rechts leest **6,34 m** (niet 5,70 m). De tekst **5,70 m** staat binnen de vleugel bij bergplaats 56 en is een andere maat.
+- Zuidoost: de ondermaat leest **5,37 m**; de diagonale maat is **5,54 m**; de maat bij de binnenste schuine wand leest **4,80 m**.
+
+De maatlijn-eindpunten zijn in deze controle nog niet nauwkeurig genoeg vastgelegd om px/m te berekenen. Een eerste visuele pixelmeting van de twee verticale buitenmaten lijkt bovendien niet dezelfde schaal op te leveren als de eerder onderzochte horizontale maatlijnen. Dat kan wijzen op perspectief-/scanvervorming, maar ook op een nog verkeerd gekozen eindpunt. Ik trek daarom geen schaalconclusie uit deze benaderingen.
+
+Belangrijk: de eerder genoteerde kandidaatmetingen 45,60 m en 45,75 m blijven onbevestigd; de huidige zuidelijke uitsneden laten ook andere maatteksten zien, waaronder 47,80 m en 47,95 m. Deze lange maatlijnen moeten dus opnieuw vanaf de originele scan worden geïdentificeerd voordat ze voor kalibratie gebruikt worden. Er is geen nieuwe GLB gemaakt en het bron-GLB en de app-assets zijn ongewijzigd.
