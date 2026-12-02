@@ -318,3 +318,14 @@ In deze hercontrole zijn de maatteksten en hun globale positie bevestigd, maar z
 Conclusie: er is nog geen bewezen gemeenschappelijke schaalfactor. Geen GLB gegenereerd; het oorspronkelijke GLB en de app-assets blijven ongewijzigd.
 
 Vervolg: de zuidelijke maatketen segment voor segment traceren vanaf de ster-/kruismarkeringen en hulplijnen, eerst links (47,80 m), daarna rechts (47,95 m). Pas na vaststelling van alle vier eindpunten opnieuw rekenen.
+
+
+## Lokalisatie centrale eindmarkering linker zuidmaat 47,80 m – 2 december 2026
+
+De centrale aansluiting van de onderste maatketen is opnieuw uitvergroot op de originele scan. De maatlijn bij **47,80 m** loopt tot de ster-/kruismarkering aan de westzijde van het afzonderlijke traject **3,34 m**. Deze markering ligt op de overgang waar de maatketen naar de centrale/oostelijke deelmaat verspringt. De markering is te onderscheiden van de gevelhoek erboven en van de verticale hulplijn die verder naar beneden doorloopt.
+
+De centrale eindmarkering is voorlopig gelokaliseerd op ongeveer **x≈1540 px, y≈5417 px** in de originele pagina-1-scan. Dit is een benadering van het midden van de handgetekende stermarkering, geen definitieve subpixelmeting. De maatlijn van 3,34 m begint bij deze markering en loopt oostwaarts naar de volgende stermarkering; die 3,34 m hoort niet bij de 47,80 m.
+
+Het westelijke eindpunt van de 47,80 m-maat is nog niet nauwkeurig genoeg vastgesteld. Daarom wordt geen totale pixelafstand of px/m-waarde berekend. De kandidaat-schaal 32,52 px/m blijft voorlopig en is nog niet horizontaal bevestigd. Geen GLB gegenereerd; het bron-GLB en de app-assets blijven ongewijzigd.
+
+Vervolg: het westelijke eindpunt op dezelfde onderste maatlijn identificeren en daarna pas de afstand tussen beide markeringen meten.
