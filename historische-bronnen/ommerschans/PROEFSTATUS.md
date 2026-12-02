@@ -86,3 +86,16 @@ Bij vergroting van de originele scan zijn de verticale maatteksten opnieuw gecon
 De maatlijn-eindpunten zijn in deze controle nog niet nauwkeurig genoeg vastgelegd om px/m te berekenen. Een eerste visuele pixelmeting van de twee verticale buitenmaten lijkt bovendien niet dezelfde schaal op te leveren als de eerder onderzochte horizontale maatlijnen. Dat kan wijzen op perspectief-/scanvervorming, maar ook op een nog verkeerd gekozen eindpunt. Ik trek daarom geen schaalconclusie uit deze benaderingen.
 
 Belangrijk: de eerder genoteerde kandidaatmetingen 45,60 m en 45,75 m blijven onbevestigd; de huidige zuidelijke uitsneden laten ook andere maatteksten zien, waaronder 47,80 m en 47,95 m. Deze lange maatlijnen moeten dus opnieuw vanaf de originele scan worden geïdentificeerd voordat ze voor kalibratie gebruikt worden. Er is geen nieuwe GLB gemaakt en het bron-GLB en de app-assets zijn ongewijzigd.
+
+
+## Onafhankelijke verticale controle op volledige scan – 2 december 2026
+
+De uitsneden van de zuidwest- en zuidoosthoek zijn met template matching teruggeplaatst op de originele pagina-1-scan. Daarmee zijn de uitsnedecoördinaten herleidbaar naar hetzelfde scanraster van 3660 × 6002 px; de uitsneden zelf zijn 2× vergroot, maar de meting hieronder is op de originele scan gedaan.
+
+Kandidaat-eindpunten van de verticale buitenmaatlijnen:
+- Zuidwest, maattekst 6,20 m: maatlijn ongeveer op x=290 px, van y=5060 tot y=5250 px. Pixelafstand circa 190 px; voorlopige lokale schaal circa 30,6 px/m.
+- Zuidoost, maattekst 6,34 m: maatlijn ongeveer op x=3375 px, van y=5250 tot y=5390 px. Pixelafstand circa 140 px; voorlopige lokale schaal circa 22,1 px/m.
+
+De lokale schaalverschillen zijn zeer groot (ongeveer 28%). De verticale maatlijnen zijn dus geen bevestiging van één uniforme px/m-factor. Mogelijke oorzaken zijn een verkeerd geïdentificeerd maatlijn-eindpunt, sterke papier-/scanvervorming of een verkeerde interpretatie van één van de maatteksten. De tekening is fotografisch/gescand en toont zichtbare randvervorming; daarom moet eerst de geometrische vervorming van het blad worden onderzocht en de maatlijn-eindpunten nauwkeuriger worden vastgesteld.
+
+Conclusie: de eerdere globale pixelkalibratie blijft verworpen. De scan kan niet zonder rectificatie als één uniform metrisch raster worden gebruikt. De volgende stap is het bepalen van de blad-/tekenvlakvervorming met rechte referentielijnen en de schaalnotitie 1:200, gevolgd door herhaalde meting van meerdere maatlijnen in verschillende delen van het blad. Er wordt nog geen nieuwe GLB gemaakt; het oorspronkelijke GLB en de app-assets blijven ongewijzigd.
