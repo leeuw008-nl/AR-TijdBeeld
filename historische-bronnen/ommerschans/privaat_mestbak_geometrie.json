@@ -1,0 +1,73 @@
+{
+  "bron": {
+    "bestand": "Hoofdgebouw-Ommerschans.pdf",
+    "pagina": 1,
+    "afbeelding": "originele ingesloten scan",
+    "gecontroleerde_detailuitsnede": "privaat-close.png",
+    "status": "plattegrondvorm en opgegeven hoofdmaten visueel gecontroleerd"
+  },
+  "eenheid": "meter",
+  "assenstelsel": {
+    "beschrijving": "lokaal assenstelsel per object; x langs de maat 3.65 m van het privaat en 4.60 m van de mestbak; y loodrecht daarop in de plattegrond",
+    "globale_orientatie": "nog te koppelen aan het assenstelsel van het volledige complex"
+  },
+  "privaat": {
+    "id": "privaat_3_cabines",
+    "buitenmaat": {
+      "x": 3.65,
+      "y": 2.75
+    },
+    "compartimenten": 3,
+    "tussenwanden": 2,
+    "toiletpotten": 3,
+    "maat_0_88_m": {
+      "waarde": 0.88,
+      "betekenis": "afstand tussen achterliggende referentielijn en achterzijde van cabineblok",
+      "onderdeel_van_buitenmaat": false
+    },
+    "geometrie": {
+      "buitencontour": "rechthoekig volgens plattegrond",
+      "tussenwanden": "positie en dikte rechtstreeks traceren uit de scan; niet gelijkmatig verdelen zonder pixelmeting",
+      "toiletpotten": "drie afzonderlijke cirkelvormige symbolen; exacte posities rechtstreeks traceren uit de scan",
+      "afvoer": "schematisch leiding-/aansluitsymbool aanwezig; technische uitvoering niet volledig bekend"
+    },
+    "onbekend": [
+      "wandhoogte",
+      "dakvorm",
+      "dakhoogte",
+      "materiaal",
+      "deur- en toegangsuitwerking",
+      "wanddiktes"
+    ]
+  },
+  "mestbak": {
+    "id": "mestbak_open_u",
+    "buitenmaat": {
+      "x": 4.6,
+      "y": 3.5
+    },
+    "contour": "open U-vorm zoals getekend; geen gesloten rechthoek",
+    "geometrie": {
+      "drie_zijden": "afzonderlijke wanden volgens broncontour",
+      "opening": "behouden aan de zijde die in de plattegrond open is",
+      "wanddikte": "rechtstreeks traceren indien scan dit betrouwbaar ondersteunt"
+    },
+    "onbekend": [
+      "wandhoogte",
+      "materiaal",
+      "fundering"
+    ]
+  },
+  "plaatsing": {
+    "relatie": "privaat en mestbak afzonderlijke objecten op de binnenplaats; onderlinge ligging volgens originele plattegrond",
+    "globale_xy_m": null,
+    "reden": "globale schaal en transformatie van de volledige plattegrond zijn nog niet gevalideerd"
+  },
+  "modelleerregels": [
+    "privaat en mestbak als afzonderlijke GLB-scene-objecten exporteren",
+    "drie compartimenten en drie toiletpotten afzonderlijk modelleren",
+    "mestbak als open U-vorm behouden",
+    "geen hoogte, dakvorm, materiaal of wanddikte verzinnen",
+    "bron-GLB en app-assets niet wijzigen; proefmodel als apart bestand opslaan"
+  ]
+}
