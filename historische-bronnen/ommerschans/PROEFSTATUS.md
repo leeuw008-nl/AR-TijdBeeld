@@ -21,3 +21,14 @@ Belangrijk voor de volgende modelleeriteratie:
 5. Eerst de volledige plattegrond op schaal kalibreren aan de gedrukte maatlijnen. De eerdere 92 m / 1160 px-transformatie in de proefscript is niet bewezen en wordt niet als maatbasis gebruikt.
 
 Het bestaande bron-GLB en de app-assets blijven ongewijzigd. De huidige proef-GLB wordt niet gepresenteerd als correcte eindversie. Eerst volgt een maatvaste vectortracering van de vier hoeken, daarna pas een nieuwe afzonderlijke GLB-proef en rendercontrole.
+
+## Codecontrole maatvoering en hoekreconstructie – 2 december 2026
+
+Bij controle van de actuele bouwscriptversie blijkt dat de bestaande proefcode de plattegrond nog niet maatvast kan reconstrueren:
+
+- De globale omzetting gebruikt `PLAN_SCALE = 92 / 1160` en een vast middelpunt (610, 600), terwijl in dezelfde code de hoek- en binnenwandcoördinaten uit andere uitsneden worden aangeleverd. Er is geen aantoonbare transformatie tussen die verschillende uitsneden en het globale plan.
+- De zuidvleugel gebruikt daarnaast een tweede pixeltransformatie (`south_plan_point`) die eerst pixelcoördinaten doorrekent naar de globale omzetting. De code documenteert niet met welke controlemaat deze omzetting is gevalideerd.
+- De vier buitenhoeken worden momenteel alleen als één diagonaal gevelsegment per hoek opgebouwd. De binnenzijde bestaat uit twee korte diagonale segmenten met standaard 1,4 m opening. Dit is niet de getekende reeks schuine binnenwanden, bergplaatsen en trappen.
+- De inventaris van het huidige bron-GLB bevestigt dat de vier hoofdvleugels nog rechthoekige blokken zijn; er zijn daarin geen afzonderlijke hoekvertrekken of binnenwanden aanwezig.
+
+Conclusie: de huidige proef-GLB en de bestaande hoekcode zijn niet geschikt als maatvaste reconstructie. Er wordt geen nieuwe hoekgeometrie op basis van deze coördinaten gebouwd. Eerst moet één eenduidig assenstelsel voor de volledige plattegrond worden vastgelegd en met meerdere onafhankelijke gedrukte maatlijnen worden gecontroleerd. Daarna worden de vier hoekuitsneden afzonderlijk gevectoriseerd in datzelfde assenstelsel, inclusief buitenwand, alle binnenwanden, deurbreedtes en trappen. Het bron-GLB en de app-assets blijven onaangeroerd.
