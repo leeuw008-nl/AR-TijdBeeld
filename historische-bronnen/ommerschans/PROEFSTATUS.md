@@ -99,3 +99,19 @@ Kandidaat-eindpunten van de verticale buitenmaatlijnen:
 De lokale schaalverschillen zijn zeer groot (ongeveer 28%). De verticale maatlijnen zijn dus geen bevestiging van één uniforme px/m-factor. Mogelijke oorzaken zijn een verkeerd geïdentificeerd maatlijn-eindpunt, sterke papier-/scanvervorming of een verkeerde interpretatie van één van de maatteksten. De tekening is fotografisch/gescand en toont zichtbare randvervorming; daarom moet eerst de geometrische vervorming van het blad worden onderzocht en de maatlijn-eindpunten nauwkeuriger worden vastgesteld.
 
 Conclusie: de eerdere globale pixelkalibratie blijft verworpen. De scan kan niet zonder rectificatie als één uniform metrisch raster worden gebruikt. De volgende stap is het bepalen van de blad-/tekenvlakvervorming met rechte referentielijnen en de schaalnotitie 1:200, gevolgd door herhaalde meting van meerdere maatlijnen in verschillende delen van het blad. Er wordt nog geen nieuwe GLB gemaakt; het oorspronkelijke GLB en de app-assets blijven ongewijzigd.
+
+
+## Controle op blad- en tekenvlakvervorming – 2 december 2026
+
+De originele scan (3660 × 6002 px) is opnieuw onderzocht met lange rechte lijnen in het plangebied. Dit is een controle van de geometrische vorm, niet van de metrische schaal.
+
+Waarnemingen uit de lijnanalyse:
+- Een lange horizontale lijn langs de zuidelijke buitenzijde is circa 2452 px lang en heeft in de scan een helling van praktisch 0°.
+- Lange verticale hoofdstructuurlijnen hebben hellingen van ongeveer 0,1° tot 0,2° ten opzichte van verticaal.
+- De hoofdstructuur is dus in het scanraster vrijwel haaks en de lange lijnen blijven recht. In deze controle is geen aanwijzing gevonden voor een sterke trapeziumvervorming van het tekenvlak die het eerder berekende schaalverschil van circa 28% kan verklaren.
+
+Dit betekent dat de eerdere hypothese van sterke perspectiefvervorming niet is aangetoond en niet als verklaring mag worden gebruikt. De afwijkende verticale schaaluitkomsten zijn waarschijnlijker het gevolg van onjuist gekozen maatlijn-eindpunten of het verwarren van buitenmaat- en binnenmaatlijnen. De eerdere verticale pixelafstanden van circa 190 px en 140 px zijn daarom niet geldig als schaalmetingen.
+
+De maatvoering wordt opnieuw geïnterpreteerd vanaf de volledige scan. Daarbij worden alleen maatlijnen gebruikt waarvan beide eindpunten zichtbaar aansluiten op de bijbehorende hulplijnen. Een maattekst die dicht bij een ruimte staat, wordt niet automatisch aan de buitencontour gekoppeld. De schaalnotitie 1:200 blijft een onafhankelijke kruiscontrole.
+
+Er is nog geen definitieve px/m-factor vastgesteld. Er wordt geen GLB gegenereerd totdat minimaal drie goed geïdentificeerde maatlijnen in beide hoofdrichtingen onderling overeenkomen. Het bron-GLB en de app-assets blijven ongewijzigd.
