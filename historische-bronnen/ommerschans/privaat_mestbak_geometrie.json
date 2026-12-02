@@ -47,7 +47,7 @@
       "x": 4.6,
       "y": 3.5
     },
-    "contour": "open U-vorm zoals getekend; geen gesloten rechthoek",
+    "contour": "twee tegenover elkaar liggende, afzonderlijke U-vormige wanddelen; bovenste U opent naar beneden en onderste U opent naar boven in de uitsnede",
     "geometrie": {
       "drie_zijden": "afzonderlijke wanden volgens broncontour",
       "opening": "behouden aan de zijde die in de plattegrond open is",
@@ -193,7 +193,7 @@
           ]
         ]
       ],
-      "interpretatie": "Twee tegenover elkaar liggende U-vormige wanddelen lijken in de uitsnede zichtbaar. Niet samenvoegen tot een gesloten rechthoek. De precieze openingen, uiteinden en wanddiktes moeten op de originele scan worden geverifieerd.",
+      "interpretatie": "De detailuitsnede toont twee afzonderlijke tegenover elkaar liggende U-vormige wanddelen. De centrale ruimte ertussen is open; er is geen gesloten rechthoek.",
       "maatlijnen_px": {
         "breedte": [
           [
@@ -216,6 +216,12 @@
           ]
         ]
       }
+    },
+    "validatie": {
+      "overlaycontrole": "De vastgelegde pixelcontouren zijn als overlay op privaat-close.png gelegd en visueel vergeleken met de getekende lijnen.",
+      "privaat": "Buitencontour, beide scheidingswanden en drie toiletpotcentra vallen op de bedoelde getekende onderdelen.",
+      "mestbak": "Bovenste U-vorm en onderste omgekeerde U-vorm volgen de twee afzonderlijke getekende wandcontouren; de centrale ruimte ertussen blijft open.",
+      "status": "contourregistratie visueel gecontroleerd binnen de detailuitsnede; niet metrisch gekalibreerd en niet globaal gepositioneerd"
     }
   },
   "correcties": [
